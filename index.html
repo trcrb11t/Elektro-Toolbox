@@ -102,7 +102,7 @@ table.t tr.rec td{background:color-mix(in srgb,var(--acc) 18%,transparent);font-
 .photos .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--chip)}
 .photos img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
 .photos .ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;cursor:pointer}
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--fg);max-height:calc(100vh - 40px)}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--fg);max-height:calc(100vh - 40px);overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog form{padding:18px;margin:0}
 dialog h3{margin:0 0 14px;font-size:18px}
@@ -153,11 +153,7 @@ dialog.img img{display:block;max-width:96vw;max-height:88vh}
 <div id="print"></div>
 <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
 <datalist id="cableTypes">
-  <option value="NYM-J 3x1,5"><option value="NYM-J 3x2,5"><option value="NYM-J 5x1,5"><option value="NYM-J 5x2,5">
-  <option value="NYM-J 5x4"><option value="NYM-J 5x6"><option value="NYM-J 5x10"><option value="NYM-J 5x16">
-  <option value="NYM-O 2x1,5"><option value="NYY-J 3x1,5"><option value="NYY-J 5x2,5"><option value="NYY-J 5x10">
-  <option value="NHXMH-J 3x1,5"><option value="H07RN-F 5x2,5"><option value="J-Y(St)Y 2x2x0,8"><option value="J-Y(St)Y 4x2x0,8">
-  <option value="Cat.7 S/FTP"><option value="Koax"><option value="H07V-K 1x16 gn/ge">
+  <option value="NYM-J 3x1,5"><option value="NYM-J 3x2,5"><option value="NYM-J 5x1,5"><option value="NYM-J 5x2,5"><option value="NYM-J 5x4"><option value="NYM-J 5x6"><option value="NYM-J 5x10"><option value="NYM-J 5x16"><option value="NYM-J 7x1,5"><option value="NYM-O 2x1,5"><option value="NYY-J 3x1,5"><option value="NYY-J 3x2,5"><option value="NYY-J 5x2,5"><option value="NYY-J 5x6"><option value="NYY-J 5x10"><option value="NYY-J 5x16"><option value="H07V-K 1x6 gn/ge"><option value="H07V-K 1x16 gn/ge"><option value="H07RN-F 5x2,5"><option value="J-Y(ST)Y 2x2x0,8"><option value="J-Y(ST)Y 4x2x0,8"><option value="J-Y(ST)Y 10x2x0,8"><option value="CAT6A S/FTP"><option value="CAT7 S/FTP"><option value="Koax SAT 120 dB"><option value="LiYY 3x0,75"><option value="LiYCY 4x0,75">
 </datalist>
 
 <script>
@@ -167,7 +163,7 @@ dialog.img img{display:block;max-width:96vw;max-height:88vh}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -202,6 +198,7 @@ const I = {
   imp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
   print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
   cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  xls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13l4 5M12 13l-4 5M15 13v5h2"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
   cable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>',
   site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>'
@@ -230,6 +227,7 @@ const DB = {
 function fieldHtml(f) {
   const v = esc(f.value ?? '');
   const lab = `<label class="fld"><span>${esc(f.label)}</span>`;
+  if (f.type === 'checkbox') return `<label class="chk"><input type="checkbox" name="${f.name}" ${f.value ? 'checked' : ''}><span>${esc(f.label)}</span></label>`;
   if (f.type === 'textarea') return lab + `<textarea name="${f.name}" rows="${f.rows || 4}" placeholder="${esc(f.ph || '')}">${v}</textarea></label>`;
   if (f.type === 'select') return lab + `<select name="${f.name}">${f.options.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(val) === String(f.value ?? '') ? 'selected' : ''}>${esc(txt)}</option>`; }).join('')}</select></label>`;
   const inp = `<input name="${f.name}" type="${f.type || 'text'}" value="${v}" ${f.im ? `inputmode="${f.im}"` : ''} ${f.req ? 'required' : ''} placeholder="${esc(f.ph || '')}" ${f.list ? `list="${f.list}"` : ''} autocomplete="off">`;
@@ -463,6 +461,8 @@ async function viewCableProject(id) {
           <div class="grow"><b>${esc(c.name)}</b>${c.ctype ? ` <span class="badge">${esc(c.ctype)}</span>` : ''}</div>
           <div class="big">${fmt(len(c), 1)} m</div>
         </div>
+        ${c.from || c.to || c.room || c.prio ? `<div class="small" style="margin-top:2px">${c.prio ? `<span class="prio ${c.prio === '1' ? 'h' : c.prio === '2' ? 'm' : 'l'}"></span>` : ''}${esc(c.from || '…')} → ${esc(c.to || '…')}${c.room ? ` <span class="muted">· ${esc(c.room)}</span>` : ''}</div>` : ''}
+        ${c.desc ? `<div class="muted small" style="white-space:pre-line;margin-top:2px">${esc(c.desc)}</div>` : ''}
         <div class="chips">
           ${(c.segs || []).map((sid, i) => segMap[sid] ? `<span class="chip">${esc(segMap[sid].name)} · ${fmt(+segMap[sid].length, 2)} m<button data-act="remSeg" data-c="${ci}" data-i="${i}" aria-label="Entfernen">×</button></span>` : '').join('')}
           ${+c.extra ? `<span class="chip extra">Zuschlag · ${fmt(+c.extra, 2)} m</span>` : ''}
@@ -484,6 +484,7 @@ async function viewCableProject(id) {
   </div>` : ''}
 
   <div class="btns">
+    ${p.cables.length ? `<button class="btn primary" data-act="excel">${I.xls} Excel-Kabelzugliste</button>` : ''}
     <button class="btn" data-act="editProj">${I.edit} Projekt bearbeiten</button>
     <button class="btn danger" data-act="delProj">${I.trash} Löschen</button>
   </div>`;
@@ -511,12 +512,19 @@ async function viewCableProject(id) {
     s.name = r.name.trim(); s.length = L; save();
   };
   const cableForm = (c = {}) => [
-    { name: 'name', label: 'Bezeichnung', value: c.name, req: true, ph: 'z. B. Kabel 1 – Steckdosen Büro 1' },
-    { name: 'ctype', label: 'Kabeltyp (optional)', value: c.ctype, list: 'cableTypes', ph: 'z. B. NYM-J 3x1,5' },
+    { name: 'name', label: 'Kabelnummer / Bezeichnung', value: c.name, req: true, ph: 'z. B. K-001' },
+    { name: 'ctype', label: 'Kabeltyp', value: c.ctype, list: 'cableTypes', ph: 'z. B. NYM-J 3x1,5' },
+    { name: 'from', label: 'Von', value: c.from, ph: 'z. B. UV EG' },
+    { name: 'to', label: 'Nach', value: c.to, ph: 'z. B. Steckdose Küche Arbeitsplatte' },
+    { name: 'room', label: 'Raum', value: c.room, ph: 'z. B. Küche' },
+    { name: 'prio', label: 'Priorität', type: 'select', value: c.prio ?? '', options: [['', '– keine –'], ['1', '1 = zuerst'], ['2', '2 = normal'], ['3', '3 = später']] },
+    { name: 'desc', label: 'Beschreibung', type: 'textarea', rows: 3, value: c.desc, ph: 'z. B. Steckdosenkreis Arbeitsplatte, Schlitz links neben Fenster' },
     { name: 'extra', label: 'Zuschlag für dieses Kabel (Anschluss, Schlaufe …)', value: c.extra ? fmtIn(+c.extra) : '', im: 'decimal', unit: 'm', ph: '0' }];
+  const applyCable = (c, r) => Object.assign(c, { name: r.name.trim(), ctype: r.ctype.trim(), from: r.from.trim(), to: r.to.trim(), room: r.room.trim(), prio: r.prio, desc: r.desc.trim(), extra: num(r.extra) || 0 });
+  const nextNo = () => { const n = p.cables.map(c => (c.name.match(/^K-(\d+)$/i) || [])[1]).filter(Boolean).map(Number); return 'K-' + String((n.length ? Math.max(...n) : 0) + 1).padStart(3, '0'); };
   ACT.addCable = async () => {
-    const r = await formDialog({ title: 'Neues Kabel', ok: 'Anlegen', fields: cableForm({ name: 'Kabel ' + (p.cables.length + 1) }) }); if (!r) return;
-    const c = { id: uid(), name: r.name.trim(), ctype: r.ctype.trim(), extra: num(r.extra) || 0, segs: [] };
+    const r = await formDialog({ title: 'Neues Kabel', ok: 'Anlegen', fields: cableForm({ name: nextNo() }) }); if (!r) return;
+    const c = applyCable({ id: uid(), segs: [] }, r);
     p.cables.push(c); await DB.put(p);
     if (p.segments.length) await pickSegments(p.cables.length - 1); else rerender();
   };
@@ -524,13 +532,15 @@ async function viewCableProject(id) {
     const c = p.cables[d.c];
     const r = await formDialog({ title: 'Kabel bearbeiten', fields: cableForm(c), del: true }); if (!r) return;
     if (r.__del) { if (!await confirmDlg('Kabel löschen?', `„${c.name}“ wirklich löschen?`)) return; p.cables.splice(d.c, 1); return save(); }
-    c.name = r.name.trim(); c.ctype = r.ctype.trim(); c.extra = num(r.extra) || 0; save();
+    applyCable(c, r); save();
   };
   ACT.dupCable = d => {
     const c = structuredClone(p.cables[d.c]); c.id = uid();
-    const m = c.name.match(/^(.*?)(\d+)$/); c.name = m ? m[1] + (+m[2] + 1) : c.name + ' (Kopie)';
+    const m = c.name.match(/^(.*?)(\d+)$/);
+    c.name = /^K-\d+$/i.test(c.name) ? nextNo() : m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : c.name + ' (Kopie)';
     p.cables.splice(+d.c + 1, 0, c); save(); toast('Kabel dupliziert');
   };
+  ACT.excel = () => exportKabelzugliste(p);
   ACT.remSeg = d => { p.cables[d.c].segs.splice(d.i, 1); save(); };
   ACT.pickSeg = d => pickSegments(+d.c);
 
@@ -566,17 +576,166 @@ async function viewCableProject(id) {
   ACT.delProj = async () => { if (await confirmDlg('Projekt löschen?', `„${p.name}“ mit allen Strecken und Kabeln löschen? Das kann nicht rückgängig gemacht werden.`)) { await DB.del(p.id); location.hash = '#/kabel'; } };
   ACT.copyMat = () => {
     const lines = Object.entries(mat).sort().map(([k, v]) => `${k}: ${fmt(Math.ceil(v * res), 0)} m`);
-    const det = p.cables.map(c => `• ${c.name}${c.ctype ? ' (' + c.ctype + ')' : ''}: ${fmt(len(c), 1)} m = ${(c.segs || []).map(s => segMap[s] ? `${segMap[s].name} ${fmt(+segMap[s].length, 2)}` : '').filter(Boolean).join(' + ')}${+c.extra ? ' + Zuschlag ' + fmt(+c.extra, 2) : ''}`);
+    const det = p.cables.map(c => `• ${c.name}${c.ctype ? ' (' + c.ctype + ')' : ''}${c.from || c.to ? ', ' + (c.from || '…') + ' → ' + (c.to || '…') : ''}${c.desc ? ' – ' + c.desc : ''}: ${fmt(len(c), 1)} m = ${(c.segs || []).map(s => segMap[s] ? `${segMap[s].name} ${fmt(+segMap[s].length, 2)}` : '').filter(Boolean).join(' + ')}${+c.extra ? ' + Zuschlag ' + fmt(+c.extra, 2) : ''}`);
     shareText(`Materialbedarf – ${p.name}\n(inkl. ${fmt(+p.reserve || 0, 1)} % Zuschlag)\n\n${lines.join('\n')}\nGesamt: ${fmt(Math.ceil(total * res), 0)} m\n\nKabel:\n${det.join('\n')}`, 'Materialbedarf ' + p.name);
   };
   ACT.share = async () => {
     const v = await choiceDialog('Kabelprojekt teilen', `„${p.name}“ an Kollegen senden. Der Empfänger öffnet den Link oder importiert die Datei in seiner Elektro Toolbox.`,
-      [['link', 'Als Link teilen', 'primary'], ['file', 'Als Datei teilen', ''], ['text', 'Materialliste als Text', ''], ['cancel', 'Abbrechen', '']]);
+      [['link', 'Als Link teilen', 'primary'], ['file', 'Als Datei teilen', ''], ['excel', 'Als Excel-Kabelzugliste', ''], ['text', 'Materialliste als Text', ''], ['cancel', 'Abbrechen', '']]);
     const pkg = makePackage('cable', [p]);
     if (v === 'link') shareLink(pkg, 'Kabelprojekt: ' + p.name);
     else if (v === 'file') shareFile(pkg, safeName(p.name), 'Kabelprojekt: ' + p.name);
     else if (v === 'text') ACT.copyMat();
+    else if (v === 'excel') exportKabelzugliste(p);
   };
+}
+
+/* ---------- Export in Excel-Vorlage „Kabelzugliste“ ----------
+   Die Vorlage (Kabelzugliste_Vorlage.xlsx) wird direkt als XML befüllt,
+   damit Formatierung, Auswahllisten, Formeln und das Blatt „Summen“ erhalten bleiben. */
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (window.JSZip) return res();
+    const s = document.createElement('script'); s.src = src;
+    s.onload = res; s.onerror = () => rej(new Error('JSZip konnte nicht geladen werden'));
+    document.head.appendChild(s);
+  });
+}
+const xesc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const xunesc = v => v.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const xStr = (ref, s, v) => (v == null || v === '') ? `<c r="${ref}" s="${s}"/>` : `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+const xNum = (ref, s, v) => (v == null || v === '' || !isFinite(v)) ? `<c r="${ref}" s="${s}"/>` : `<c r="${ref}" s="${s}"><v>${v}</v></c>`;
+function xSetStr(xml, ref, v) {
+  return xml.replace(new RegExp(`<c r="${ref}"([^>]*?)(/>|>[\\s\\S]*?</c>)`), (m, attrs) => xStr(ref, (attrs.match(/s="(\d+)"/) || [])[1] ?? 0, v));
+}
+async function sheetPaths(zip) {
+  const wb = await zip.file('xl/workbook.xml').async('string');
+  const rels = await zip.file('xl/_rels/workbook.xml.rels').async('string');
+  const out = {};
+  for (const m of wb.matchAll(/<sheet\b[^>]*?name="([^"]+)"[^>]*?r:id="([^"]+)"/g)) {
+    const t = rels.match(new RegExp(`<Relationship[^>]*Id="${m[2]}"[^>]*Target="([^"]+)"`)) || rels.match(new RegExp(`<Relationship[^>]*Target="([^"]+)"[^>]*Id="${m[2]}"`));
+    if (t) out[xunesc(m[1])] = 'xl/' + t[1].replace(/^\/?xl\//, '');
+  }
+  return out;
+}
+async function findTable(zip, name) {
+  for (const f of Object.keys(zip.files).filter(f => /^xl\/tables\/[^/]+\.xml$/.test(f))) {
+    const x = await zip.file(f).async('string');
+    if (new RegExp(`<table\\b[^>]*\\bname="${name}"`).test(x)) return [f, x];
+  }
+  return [null, null];
+}
+
+async function exportKabelzugliste(p) {
+  p = await DB.get(p.id) || p;
+  const { len } = cableCalc(p);
+  if (!p.cables.length) return toast('Noch keine Kabel erfasst');
+  const names = p.cables.map(c => c.name.trim());
+  const dup = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
+  const r = await formDialog({
+    title: 'Excel-Kabelzugliste', ok: 'Exportieren',
+    html: `<p class="muted small" style="margin-top:0">${p.cables.length} Kabel werden in die Vorlage „Kabelzugliste“ eingetragen (Kabelnummer, Prio, Kabeltyp, Von, Nach, Länge, Raum, Beschreibung).</p>
+      ${dup.length ? `<div class="note" style="border-color:var(--bad)">Doppelte Kabelnummern: ${esc(dup.join(', '))} – werden in Excel rot markiert.</div>` : ''}`,
+    fields: [
+      { name: 'site', label: 'Baustelle (Kopfzeile)', value: p.site || p.name },
+      { name: 'by', label: 'Erstellt von', value: LS.get('name', '') },
+      { name: 'reserve', label: `Verschnitt-Zuschlag (${fmt(+p.reserve || 0, 1)} %) auf jede Länge aufschlagen`, type: 'checkbox', value: false },
+      { name: 'ceil', label: 'Längen auf volle Meter aufrunden', type: 'checkbox', value: true }]
+  });
+  if (!r) return;
+  if (r.site.trim() && r.site.trim() !== p.site) { p.site = r.site.trim(); await DB.put(p); }
+  if (r.by.trim()) LS.set('name', r.by.trim());
+  toast('Excel-Datei wird erstellt …');
+  try {
+    await loadScript('jszip.min.js');
+    const resp = await fetch('Kabelzugliste_Vorlage.xlsx');
+    if (!resp.ok) throw new Error('Vorlage nicht gefunden');
+    const zip = await JSZip.loadAsync(await resp.arrayBuffer());
+    const paths = await sheetPaths(zip);
+    const pList = paths['Kabelzugliste'], pTypes = paths['Kabeltypen'];
+    if (!pList) throw new Error('Blatt „Kabelzugliste“ fehlt in der Vorlage');
+
+    // --- Kabeltypen: Schreibweise der Vorlage übernehmen, fehlende Typen ergänzen
+    const normT = t => t.toLowerCase().replace(/\s+/g, '');
+    let tx = pTypes ? await zip.file(pTypes).async('string') : null;
+    const known = new Map();
+    let lastTypeRow = 1, typeStyle = '0';
+    if (tx) {
+      for (const m of tx.matchAll(/<c r="A(\d+)"([^>]*)>\s*<is>\s*<t[^>]*>([^<]*)<\/t>/g)) {
+        if (+m[1] < 2) continue;
+        known.set(normT(xunesc(m[3])), xunesc(m[3]));
+        lastTypeRow = Math.max(lastTypeRow, +m[1]);
+        typeStyle = (m[2].match(/s="(\d+)"/) || [])[1] ?? typeStyle;
+      }
+    }
+    const added = [];
+    const typeOf = t => {
+      t = (t || '').trim(); if (!t) return '';
+      const k = normT(t); if (known.has(k)) return known.get(k);
+      known.set(k, t); added.push(t); return t;
+    };
+
+    // --- Zeilen der Kabelzugliste
+    let xml = await zip.file(pList).async('string');
+    const st = {};
+    const r8 = (xml.match(/<row r="8"[\s\S]*?<\/row>/) || [''])[0];
+    for (const m of r8.matchAll(/<c r="([A-I])8"[^>]*?s="(\d+)"/g)) st[m[1]] = m[2];
+    const S = k => st[k] ?? ({ A: 9, B: 9, I: 9, F: 11 }[k] || 10);
+    const fac = r.reserve ? 1 + (+p.reserve || 0) / 100 : 1;
+    const rowsN = Math.max(100, p.cables.length);
+    let rows = '';
+    for (let k = 0; k < rowsN; k++) {
+      const n = 7 + k, c = p.cables[k];
+      if (!c) { rows += `<row r="${n}" ht="18" customHeight="1">${'ABCDEFGHI'.split('').map(col => `<c r="${col}${n}" s="${S(col)}"/>`).join('')}</row>`; continue; }
+      let L = len(c) * fac; L = r.ceil ? Math.ceil(L - 1e-9) : Math.round(L * 10) / 10;
+      const tall = (c.desc || '').length > 38 || (c.from || '').length > 22 || (c.to || '').length > 22 || /\n/.test(c.desc || '');
+      rows += `<row r="${n}" ht="${tall ? 30 : 18}" customHeight="1">`
+        + xStr('A' + n, S('A'), c.name.trim()) + xNum('B' + n, S('B'), c.prio ? +c.prio : '')
+        + xStr('C' + n, S('C'), typeOf(c.ctype)) + xStr('D' + n, S('D'), c.from) + xStr('E' + n, S('E'), c.to)
+        + xNum('F' + n, S('F'), L) + xStr('G' + n, S('G'), c.room) + xStr('H' + n, S('H'), (c.desc || '').replace(/\s*\n\s*/g, ' / '))
+        + `<c r="I${n}" s="${S('I')}"/></row>`;
+    }
+    const last = 6 + rowsN;
+    xml = xml.replace(/<row r="7"[\s\S]*<\/sheetData>/, rows + '</sheetData>')
+      .replace(/<dimension ref="A1:I\d+"\/>/, `<dimension ref="A1:I${last}"/>`);
+    xml = xSetStr(xml, 'B2', r.site.trim() || p.name);
+    if (r.by.trim()) xml = xSetStr(xml, 'B3', r.by.trim());
+    zip.file(pList, xml);
+
+    const [t1, t1x] = await findTable(zip, 'Kabel');
+    if (t1) zip.file(t1, t1x.replace(/ref="A6:I\d+"/g, `ref="A6:I${last}"`));
+    let wb = await zip.file('xl/workbook.xml').async('string');
+    wb = wb.replace(/('Kabelzugliste'!\$A\$1:\$I\$)\d+/, `$1${last}`);
+    zip.file('xl/workbook.xml', wb);
+
+    if (tx && added.length) {
+      let rr = lastTypeRow, extra = '';
+      for (const t of added) { rr++; extra += `<row r="${rr}">${xStr('A' + rr, typeStyle, t)}${xStr('B' + rr, typeStyle, 'aus Elektro Toolbox')}</row>`; }
+      tx = tx.replace('</sheetData>', extra + '</sheetData>')
+        .replace(/<dimension ref="A1:([A-Z]+)(\d+)"\/>/, (m, col, n) => `<dimension ref="A1:${col}${Math.max(+n, rr)}"/>`);
+      zip.file(pTypes, tx);
+      const [t2, t2x] = await findTable(zip, 'Typen');
+      if (t2) zip.file(t2, t2x.replace(/ref="A1:B\d+"/g, `ref="A1:B${rr}"`));
+    }
+
+    // zwischengespeicherte Formelergebnisse der Vorlage entfernen -> Excel/LibreOffice rechnen beim Öffnen neu
+    for (const f of Object.values(paths)) {
+      const zf = zip.file(f); if (!zf) continue;
+      zip.file(f, (await zf.async('string')).replace(/(<\/f>)<v>[^<]*<\/v>/g, '$1'));
+    }
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const fname = `Kabelzugliste_${safeName(r.site.trim() || p.name)}_${todayISO()}.xlsx`;
+    const file = new File([blob], fname, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: fname }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    download(blob, fname);
+    toast(`Excel gespeichert (Downloads)${added.length ? ` · ${added.length} neue Kabeltypen ergänzt` : ''}`, 3500);
+  } catch (e) {
+    console.error(e);
+    toast('Export fehlgeschlagen: ' + e.message, 4000);
+  }
 }
 
 /* =========================================================
