@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elektro Toolbox</title>
+<meta name="theme-color" content="#1d232b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f3f4f6;--card:#fff;--fg:#1b1f24;--muted:#5d6670;--line:#dde1e6;--chip:#eef1f4;
+  --acc:#f2b705;--acc-fg:#1b1f24;--ok:#1f8a4c;--warn:#a76200;--bad:#c62828;--hdr:#1d232b;--hdr-fg:#fff;
+  --r:14px;--sh:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121519;--card:#1c2127;--fg:#e9edf1;--muted:#9aa4ae;--line:#2c333b;--chip:#262d35;
+  --ok:#4cc27e;--warn:#f0a43a;--bad:#ff6b6b;--hdr:#0d1013;--sh:none;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.grow{flex:1;min-width:0}
+.btn svg{width:18px;height:18px;flex:none}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:20;background:var(--hdr);color:var(--hdr-fg);display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px}
+header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .ib{color:var(--hdr-fg)}
+main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--fg)}
+nav.tabs a.on svg{color:var(--acc);filter:drop-shadow(0 0 0 var(--acc))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 .sp{flex:1}
+.muted{color:var(--muted)}.small{font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.row .grow{flex:1;min-width:0}
+.btn{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+.btn.danger{color:var(--bad)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;min-height:36px;font-size:14px}
+.btn.block{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ib{appearance:none;border:0;background:transparent;color:var(--fg);width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib svg{width:22px;height:22px}
+.ib:active,.btn:active{opacity:.7}
+.list-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.list-item:first-of-type{border-top:0}
+a.tile{display:block;color:inherit;text-decoration:none}
+.big{font-size:22px;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;font-size:14px}
+.chip button{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;width:26px;height:26px;border-radius:50%;cursor:pointer}
+.chip.extra{padding-right:10px;border-style:dashed}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+label.fld{display:block;margin-bottom:10px}
+label.fld>span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+input.calc{background:color-mix(in srgb,var(--acc) 16%,var(--bg));font-weight:700}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+.unit{position:relative}.unit input{padding-right:46px}.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:14px;pointer-events:none}
+details.calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh)}
+details.calc-card>summary{list-style:none;padding:14px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer}
+details.calc-card>summary::-webkit-details-marker{display:none}
+details.calc-card>summary small{font-weight:400;color:var(--muted);display:block;font-size:13px}
+details.calc-card>summary:after{content:"›";margin-left:auto;font-size:24px;color:var(--muted);transition:transform .15s}
+details.calc-card[open]>summary:after{transform:rotate(90deg)}
+details.calc-card>.body{padding:0 14px 14px}
+.res{background:var(--chip);border-radius:10px;padding:10px 12px;margin-top:4px}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.res b{font-variant-numeric:tabular-nums}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);margin-top:8px}
+.hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hero .val{font-size:40px;font-weight:800;line-height:1}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
+.chk .ic{flex:none;width:22px;text-align:center;font-weight:800}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t tr.rec td{background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:700}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button,.seg a{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:9px 4px;border-radius:8px;cursor:pointer;text-align:center;text-decoration:none}
+.seg .on{background:var(--card);color:var(--fg);box-shadow:var(--sh)}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.empty svg{width:48px;height:48px;color:var(--acc)}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.todo:first-child{border-top:0}
+.todo .txt{flex:1;min-width:0;cursor:pointer}
+.todo.done .txt>div:first-child{text-decoration:line-through;color:var(--muted)}
+.prio{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.prio.h{background:var(--bad)}.prio.m{background:var(--warn)}.prio.l{background:var(--line)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:8px 0}
+.photos .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--chip)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.photos .ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;cursor:pointer}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--fg);max-height:calc(100vh - 40px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog form{padding:18px;margin:0}
+dialog h3{margin:0 0 14px;font-size:18px}
+.dlg-btns{display:flex;flex-direction:row-reverse;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dlg-btns .btn{flex:1}
+.pick{max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.pick label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.pick label:first-child{border-top:0}
+.pick label span{flex:1}
+dialog.img{width:auto;max-width:96vw;background:#000}
+dialog.img img{display:block;max-width:96vw;max-height:88vh}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--acc);padding:6px 10px;margin:10px 0;background:var(--chip);border-radius:0 8px 8px 0}
+.entry h4{margin:0}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  header,nav.tabs,main,#toast,dialog{display:none!important}
+  #print{display:block;font:11pt/1.4 system-ui,sans-serif;color:#000}
+  #print h1{font-size:18pt;margin:0 0 4px}
+  #print h2{font-size:13pt;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}
+  #print .pe{break-inside:avoid;border:1px solid #bbb;border-radius:6px;padding:8px 10px;margin:8px 0}
+  #print .pe p{margin:4px 0;white-space:pre-line}
+  #print .pp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  #print .pp img{width:30%;max-height:160px;object-fit:cover;border:1px solid #ccc}
+  #print table{border-collapse:collapse;width:100%}
+  #print td,#print th{border:1px solid #bbb;padding:4px 6px;text-align:left;font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="ib" id="backBtn" hidden aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <h1 id="title">Elektro Toolbox</h1>
+  <span id="hdrActions"></span>
+  <a class="ib" href="#/einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+</header>
+<main id="main"></main>
+<nav class="tabs">
+  <a href="#/kabel" data-tab="kabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>Kabelwege</a>
+  <a href="#/formeln" data-tab="formeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>Formeln</a>
+  <a href="#/querschnitt" data-tab="querschnitt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><circle cx="12" cy="15.5" r="2"/></svg>Querschnitt</a>
+  <a href="#/baustelle" data-tab="baustelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Baustelle</a>
+</nav>
+<div id="toast"></div>
+<div id="print"></div>
+<input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
+<datalist id="cableTypes">
+  <option value="NYM-J 3x1,5"><option value="NYM-J 3x2,5"><option value="NYM-J 5x1,5"><option value="NYM-J 5x2,5">
+  <option value="NYM-J 5x4"><option value="NYM-J 5x6"><option value="NYM-J 5x10"><option value="NYM-J 5x16">
+  <option value="NYM-O 2x1,5"><option value="NYY-J 3x1,5"><option value="NYY-J 5x2,5"><option value="NYY-J 5x10">
+  <option value="NHXMH-J 3x1,5"><option value="H07RN-F 5x2,5"><option value="J-Y(St)Y 2x2x0,8"><option value="J-Y(St)Y 4x2x0,8">
+  <option value="Cat.7 S/FTP"><option value="Koax"><option value="H07V-K 1x16 gn/ge">
+</datalist>
+
+<script>
+'use strict';
+/* =========================================================
+   Elektro Toolbox – PWA
+   Alle Daten liegen lokal auf dem Gerät (IndexedDB).
+   Teilen per Datei oder Link (ohne Server).
+   ========================================================= */
+const APP_VERSION = '1.0.0';
+
+/* ---------- Helfer ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const num = v => { if (v == null) return NaN; const s = String(v).trim().replace(/\s/g, '').replace(',', '.'); return s === '' ? NaN : Number(s); };
+const fmt = (n, d = 2) => (n != null && isFinite(n)) ? n.toLocaleString('de-DE', { maximumFractionDigits: d }) : '–';
+const fmtIn = n => (n != null && isFinite(n)) ? n.toLocaleString('de-DE', { maximumSignificantDigits: 5, useGrouping: false }) : '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const fmtDate = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+const fmtStamp = t => t ? new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+const safeName = s => (s || 'export').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().replace(/\s+/g, '_').slice(0, 60) || 'export';
+const debounce = (fn, ms = 400) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('etb_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('etb_' + k, JSON.stringify(v)); } catch {} }
+};
+
+function toast(msg, ms = 2200) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+/* ---------- Icons ---------- */
+const I = {
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  imp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+  print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+  cable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>',
+  site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>'
+};
+
+/* ---------- Datenbank (IndexedDB) ---------- */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('etoolbox', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('items', { keyPath: 'id' });
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  store(mode) { return this.db.transaction('items', mode).objectStore('items'); },
+  req(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async all(type) { const a = await this.req(this.store('readonly').getAll()); return (type ? a.filter(x => x.type === type) : a).sort((x, y) => (y.updated || 0) - (x.updated || 0)); },
+  get(id) { return this.req(this.store('readonly').get(id)); },
+  put(o, keepStamp) { if (!keepStamp) o.updated = Date.now(); return this.req(this.store('readwrite').put(o)); },
+  del(id) { return this.req(this.store('readwrite').delete(id)); }
+};
+
+/* ---------- Dialoge ---------- */
+function fieldHtml(f) {
+  const v = esc(f.value ?? '');
+  const lab = `<label class="fld"><span>${esc(f.label)}</span>`;
+  if (f.type === 'textarea') return lab + `<textarea name="${f.name}" rows="${f.rows || 4}" placeholder="${esc(f.ph || '')}">${v}</textarea></label>`;
+  if (f.type === 'select') return lab + `<select name="${f.name}">${f.options.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(val) === String(f.value ?? '') ? 'selected' : ''}>${esc(txt)}</option>`; }).join('')}</select></label>`;
+  const inp = `<input name="${f.name}" type="${f.type || 'text'}" value="${v}" ${f.im ? `inputmode="${f.im}"` : ''} ${f.req ? 'required' : ''} placeholder="${esc(f.ph || '')}" ${f.list ? `list="${f.list}"` : ''} autocomplete="off">`;
+  return lab + (f.unit ? `<div class="unit">${inp}<i>${esc(f.unit)}</i></div>` : inp) + '</label>';
+}
+function openDialog(inner, onClose) {
+  const d = document.createElement('dialog');
+  d.innerHTML = inner;
+  document.body.appendChild(d);
+  d.addEventListener('close', () => { onClose(d); d.remove(); });
+  d.addEventListener('click', e => { if (e.target === d) d.close('cancel'); });
+  d.showModal();
+  return d;
+}
+function formDialog({ title, fields, ok = 'Speichern', del = false, html = '' }) {
+  return new Promise(res => {
+    const d = openDialog(`<form method="dialog"><h3>${esc(title)}</h3>${html}${fields.map(fieldHtml).join('')}
+      <div class="dlg-btns"><button value="ok" class="btn primary">${esc(ok)}</button><button value="cancel" formnovalidate class="btn">Abbrechen</button>${del ? '<button value="del" formnovalidate class="btn danger">Löschen</button>' : ''}</div></form>`,
+      d => {
+        if (d.returnValue === 'del') return res({ __del: true });
+        if (d.returnValue !== 'ok') return res(null);
+        const out = {};
+        fields.forEach(f => { const el = d.querySelector(`[name="${f.name}"]`); out[f.name] = f.type === 'checkbox' ? el.checked : el.value; });
+        res(out);
+      });
+    const first = d.querySelector('input:not([type=hidden]),textarea');
+    if (first && !first.value) setTimeout(() => first.focus(), 50);
+  });
+}
+function choiceDialog(title, text, buttons) {
+  // buttons: [[value,label,cls]]  (erster = Standard)
+  return new Promise(res => {
+    openDialog(`<form method="dialog"><h3>${esc(title)}</h3><p class="muted" style="margin-top:0;white-space:pre-line">${esc(text)}</p>
+      <div class="dlg-btns" style="flex-direction:column">${buttons.map(([v, l, c]) => `<button value="${v}" class="btn ${c || ''}">${esc(l)}</button>`).join('')}</div></form>`,
+      d => res(d.returnValue || 'cancel'));
+  });
+}
+const confirmDlg = (title, text, ok = 'Löschen', cls = 'danger primary') =>
+  choiceDialog(title, text, [['ok', ok, cls], ['cancel', 'Abbrechen', '']]).then(v => v === 'ok');
+
+function showImage(src) {
+  openDialog(`<form method="dialog" class="img" style="padding:0"><img src="${src}" alt=""></form>`, () => {}).classList.add('img');
+  $('dialog.img form img').addEventListener('click', e => e.target.closest('dialog').close());
+}
+
+/* ---------- Teilen / Import / Export ---------- */
+function b64u(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; const bin = atob(str); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+async function packLink(obj) {
+  let bytes = new TextEncoder().encode(JSON.stringify(obj)); let p = 'j';
+  if ('CompressionStream' in window) {
+    const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    bytes = new Uint8Array(await new Response(s).arrayBuffer()); p = 'z';
+  }
+  return location.origin + location.pathname + '#import=' + p + b64u(bytes);
+}
+async function unpackLink(code) {
+  const p = code[0]; let bytes = unb64u(code.slice(1));
+  if (p === 'z') { const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); bytes = new Uint8Array(await new Response(s).arrayBuffer()); }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function makePackage(kind, items) { return { app: 'etoolbox', v: 1, kind, exported: Date.now(), by: LS.get('name', ''), items }; }
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+async function shareFile(pkg, baseName, label) {
+  const json = JSON.stringify(pkg);
+  // Android teilt nur bestimmte Dateitypen – .txt (text/plain) wird überall akzeptiert
+  const file = new File([json], baseName + '.etoolbox.txt', { type: 'text/plain' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: label, text: label + ' – in der Elektro Toolbox über „Importieren“ öffnen.' }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  download(new Blob([json], { type: 'application/json' }), baseName + '.etoolbox.json');
+  toast('Datei gespeichert (Downloads)');
+}
+async function shareLink(pkg, label) {
+  const url = await packLink(pkg);
+  if (url.length > 60000) { toast('Zu groß für einen Link – bitte als Datei teilen', 3500); return; }
+  if (navigator.share) {
+    try { await navigator.share({ title: label, text: label + ' (Elektro Toolbox)', url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link kopiert'); }
+  catch { prompt('Link kopieren:', url); }
+}
+async function shareText(text, title) {
+  if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('In Zwischenablage kopiert'); } catch { prompt('Text kopieren:', text); }
+}
+const TYPE_LABEL = { cable: 'Kabelprojekt', site: 'Baustelle' };
+
+async function importPackage(pkg) {
+  if (!pkg || pkg.app !== 'etoolbox' || !Array.isArray(pkg.items)) { toast('Keine gültige Elektro-Toolbox-Datei', 3000); return; }
+  let added = 0, lastId = null, lastType = null, bulk = null;
+  for (const it of pkg.items) {
+    if (!it || !it.id || !TYPE_LABEL[it.type]) continue;
+    const ex = await DB.get(it.id);
+    let mode = 'new';
+    if (ex) {
+      if (pkg.items.length > 1 && bulk) mode = bulk;
+      else {
+        mode = await choiceDialog(`${TYPE_LABEL[it.type]} existiert schon`,
+          `„${it.name}“ ist bereits auf diesem Gerät.\nDein Stand: ${fmtStamp(ex.updated)}\nImport-Stand: ${fmtStamp(it.updated)}${pkg.by ? '\nGeteilt von: ' + pkg.by : ''}`,
+          [['over', 'Überschreiben (Import übernehmen)', 'primary'], ['copy', 'Als Kopie speichern', ''], ['skip', 'Überspringen', '']]);
+        if (pkg.items.length > 1) bulk = mode;
+      }
+    }
+    if (mode === 'skip' || mode === 'cancel') continue;
+    const obj = structuredClone(it);
+    if (mode === 'copy') { obj.id = uid(); obj.name = (obj.name || '') + ' (Kopie)'; }
+    await DB.put(obj, true);
+    added++; lastId = obj.id; lastType = obj.type;
+  }
+  if (!added) { toast('Nichts importiert'); return; }
+  toast(added === 1 ? `${TYPE_LABEL[lastType]} importiert` : `${added} Einträge importiert`);
+  if (added === 1) location.hash = lastType === 'cable' ? `#/kabel/${lastId}` : `#/baustelle/${lastId}`;
+  else route();
+}
+function pickImportFile() { $('#importFile').value = ''; $('#importFile').click(); }
+$('#importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { await importPackage(JSON.parse(await f.text())); }
+  catch { toast('Datei konnte nicht gelesen werden', 3000); }
+});
+
+/* ---------- Router & Events ---------- */
+let ACT = {}, CHG = {}, INP = {};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const fn = ACT[b.dataset.act]; if (fn) { e.preventDefault(); fn(b.dataset, b, e); }
+});
+document.addEventListener('change', e => { const k = e.target.dataset.chg; if (k && CHG[k]) CHG[k](e.target, e); });
+document.addEventListener('input', e => { const k = e.target.dataset.inp; if (k && INP[k]) INP[k](e.target, e); });
+
+function setHeader(title, back, actions = '') {
+  $('#title').textContent = title;
+  const bb = $('#backBtn'); bb.hidden = !back; bb.onclick = () => { location.hash = back; };
+  $('#hdrActions').innerHTML = actions;
+}
+function setTab(t) { $$('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === t)); }
+const main = () => $('#main');
+
+async function route() {
+  const h = location.hash.slice(1) || '/kabel';
+  if (h.startsWith('import=')) {
+    const code = h.slice(7);
+    history.replaceState(null, '', location.pathname + '#/kabel');
+    try { await importPackage(await unpackLink(code)); } catch { toast('Link ist ungültig oder beschädigt', 3000); route(); }
+    return;
+  }
+  const p = h.split('/').filter(Boolean);
+  ACT = {}; CHG = {}; INP = {};
+  setTab(p[0]);
+  window.scrollTo(0, 0);
+  switch (p[0]) {
+    case 'kabel': p[1] ? await viewCableProject(p[1]) : await viewCableList(); break;
+    case 'formeln': viewFormulas(); break;
+    case 'querschnitt': viewXsec(); break;
+    case 'baustelle':
+      if (p[2] === 'eintrag') await viewDiaryEntry(p[1], p[3]);
+      else if (p[1]) await viewSite(p[1], p[2] || 'tagebuch');
+      else await viewSiteList();
+      break;
+    case 'einstellungen': await viewSettings(); break;
+    default: location.hash = '#/kabel';
+  }
+}
+// Re-Render ohne nach oben zu springen
+async function rerender() { const y = window.scrollY; const h = location.hash; await route(); if (location.hash === h) window.scrollTo(0, y); }
+
+/* =========================================================
+   1) KABELWEGE
+   ========================================================= */
+function cableCalc(p) {
+  const segMap = Object.fromEntries((p.segments || []).map(s => [s.id, s]));
+  const len = c => (c.segs || []).reduce((a, sid) => a + (segMap[sid] ? (+segMap[sid].length || 0) : 0), 0) + (+c.extra || 0);
+  const total = (p.cables || []).reduce((a, c) => a + len(c), 0);
+  return { segMap, len, total };
+}
+async function viewCableList() {
+  setHeader('Kabelwege', null, `<button class="ib" data-act="imp" aria-label="Importieren">${I.imp}</button>`);
+  const list = await DB.all('cable');
+  main().innerHTML = `
+    <button class="btn primary block" data-act="new">${I.plus} Neues Kabelprojekt</button>
+    <div style="height:12px"></div>
+    ${list.length ? `<div class="card">${list.map(p => { const c = cableCalc(p); return `
+      <a class="tile list-item" href="#/kabel/${p.id}">
+        <div class="grow"><b>${esc(p.name)}</b>
+          <div class="muted small">${(p.segments || []).length} Teilstrecken · ${(p.cables || []).length} Kabel · ${fmtStamp(p.updated)}</div></div>
+        <div class="big">${fmt(c.total, 1)} m</div>
+      </a>`; }).join('')}</div>`
+    : `<div class="empty">${I.cable}<p><b>Noch keine Kabelprojekte</b></p><p class="small">Lege Teilstrecken einmal an (z.&nbsp;B. „Kabelweg im Büro 1: 5 m“) und setze daraus beliebig viele Kabel zusammen. Änderst du eine Teilstrecke, rechnen alle Kabel automatisch neu.</p></div>`}`;
+  ACT.imp = pickImportFile;
+  ACT.new = async () => {
+    const r = await formDialog({ title: 'Neues Kabelprojekt', ok: 'Anlegen', fields: [
+      { name: 'name', label: 'Projektname', req: true, ph: 'z. B. Bürogebäude Müller, EG' },
+      { name: 'reserve', label: 'Zuschlag für Verschnitt', value: '10', im: 'decimal', unit: '%' }] });
+    if (!r) return;
+    const p = { id: uid(), type: 'cable', name: r.name.trim() || 'Projekt', reserve: num(r.reserve) || 0, segments: [], cables: [], created: Date.now() };
+    await DB.put(p); location.hash = `#/kabel/${p.id}`;
+  };
+}
+
+async function viewCableProject(id) {
+  const p = await DB.get(id);
+  if (!p) { location.hash = '#/kabel'; return; }
+  p.segments ||= []; p.cables ||= [];
+  const save = async () => { await DB.put(p); await rerender(); };
+  const { segMap, len, total } = cableCalc(p);
+  const usage = sid => p.cables.filter(c => (c.segs || []).includes(sid)).length;
+  const res = 1 + (+p.reserve || 0) / 100;
+  const mat = {};
+  p.cables.forEach(c => { const k = (c.ctype || '').trim() || 'ohne Kabeltyp'; mat[k] = (mat[k] || 0) + len(c); });
+
+  setHeader(p.name, '#/kabel', `<button class="ib" data-act="share" aria-label="Teilen">${I.share}</button>`);
+  main().innerHTML = `
+  <div class="card">
+    <h2>Teilstrecken <span class="sp"></span><button class="btn sm primary" data-act="addSeg">${I.plus} Strecke</button></h2>
+    ${p.segments.length ? p.segments.map(s => `
+      <div class="list-item">
+        <div class="grow"><b>${esc(s.name)}</b><div class="muted small">in ${usage(s.id)} Kabel${usage(s.id) === 1 ? '' : 'n'} verwendet</div></div>
+        <div class="big" style="font-size:18px">${fmt(+s.length, 2)} m</div>
+        <button class="ib" data-act="editSeg" data-id="${s.id}" aria-label="Bearbeiten">${I.edit}</button>
+      </div>`).join('') : `<p class="muted small">Lege hier wiederkehrende Abschnitte an, z.&nbsp;B. „Kabelweg im Büro 1“, „Büro 1 → UV“.</p>`}
+  </div>
+
+  <div class="card">
+    <h2>Kabel <span class="sp"></span><button class="btn sm primary" data-act="addCable">${I.plus} Kabel</button></h2>
+    ${p.cables.length ? p.cables.map((c, ci) => `
+      <div class="list-item" style="display:block">
+        <div class="row">
+          <div class="grow"><b>${esc(c.name)}</b>${c.ctype ? ` <span class="badge">${esc(c.ctype)}</span>` : ''}</div>
+          <div class="big">${fmt(len(c), 1)} m</div>
+        </div>
+        <div class="chips">
+          ${(c.segs || []).map((sid, i) => segMap[sid] ? `<span class="chip">${esc(segMap[sid].name)} · ${fmt(+segMap[sid].length, 2)} m<button data-act="remSeg" data-c="${ci}" data-i="${i}" aria-label="Entfernen">×</button></span>` : '').join('')}
+          ${+c.extra ? `<span class="chip extra">Zuschlag · ${fmt(+c.extra, 2)} m</span>` : ''}
+          ${!(c.segs || []).length && !+c.extra ? '<span class="muted small">Noch keine Teilstrecken zugeordnet</span>' : ''}
+        </div>
+        <div class="btns" style="margin-top:4px">
+          <button class="btn sm" data-act="pickSeg" data-c="${ci}">${I.plus} Strecke</button>
+          <button class="btn sm" data-act="editCable" data-c="${ci}">${I.edit} Bearbeiten</button>
+          <button class="btn sm" data-act="dupCable" data-c="${ci}">${I.copy} Duplizieren</button>
+        </div>
+      </div>`).join('') : `<p class="muted small">Ein Kabel besteht aus mehreren Teilstrecken. Beispiel: Kabel 1 = „Büro 1“ (5 m) + „Büro 1 → UV“ (10 m) = 15 m.</p>`}
+  </div>
+
+  ${p.cables.length ? `<div class="card">
+    <h2>Materialbedarf <span class="sp"></span><button class="btn sm" data-act="copyMat">${I.copy} Liste</button></h2>
+    ${Object.entries(mat).sort().map(([k, v]) => `<div class="list-item"><div class="grow">${esc(k)}</div><div class="muted small">${fmt(v, 1)} m +${fmt(+p.reserve || 0, 0)} %</div><div class="big" style="font-size:18px">${fmt(Math.ceil(v * res), 0)} m</div></div>`).join('')}
+    <div class="list-item"><div class="grow"><b>Gesamt</b></div><div class="big">${fmt(Math.ceil(total * res), 0)} m</div></div>
+    <p class="muted small" style="margin:6px 0 0">Netto ${fmt(total, 1)} m · Zuschlag ${fmt(+p.reserve || 0, 1)} % (aufgerundet je Kabeltyp)</p>
+  </div>` : ''}
+
+  <div class="btns">
+    <button class="btn" data-act="editProj">${I.edit} Projekt bearbeiten</button>
+    <button class="btn danger" data-act="delProj">${I.trash} Löschen</button>
+  </div>`;
+
+  const segForm = (s = {}) => [
+    { name: 'name', label: 'Bezeichnung', value: s.name, req: true, ph: 'z. B. Büro 1 → UV' },
+    { name: 'length', label: 'Länge', value: s.length != null ? fmtIn(+s.length) : '', im: 'decimal', req: true, unit: 'm' }];
+  ACT.addSeg = async () => {
+    const r = await formDialog({ title: 'Neue Teilstrecke', ok: 'Anlegen', fields: segForm() }); if (!r) return;
+    const L = num(r.length); if (!isFinite(L)) return toast('Bitte eine gültige Länge eingeben');
+    p.segments.push({ id: uid(), name: r.name.trim(), length: L }); save();
+  };
+  ACT.editSeg = async d => {
+    const s = p.segments.find(x => x.id === d.id);
+    const r = await formDialog({ title: 'Teilstrecke bearbeiten', fields: segForm(s), del: true,
+      html: usage(s.id) ? `<div class="note">Änderungen gelten für alle ${usage(s.id)} Kabel, die diese Strecke nutzen.</div>` : '' });
+    if (!r) return;
+    if (r.__del) {
+      if (usage(s.id) && !await confirmDlg('Teilstrecke löschen?', `„${s.name}“ wird auch aus ${usage(s.id)} Kabel(n) entfernt.`)) return;
+      p.segments = p.segments.filter(x => x.id !== s.id);
+      p.cables.forEach(c => c.segs = (c.segs || []).filter(x => x !== s.id));
+      return save();
+    }
+    const L = num(r.length); if (!isFinite(L)) return toast('Bitte eine gültige Länge eingeben');
+    s.name = r.name.trim(); s.length = L; save();
+  };
+  const cableForm = (c = {}) => [
+    { name: 'name', label: 'Bezeichnung', value: c.name, req: true, ph: 'z. B. Kabel 1 – Steckdosen Büro 1' },
+    { name: 'ctype', label: 'Kabeltyp (optional)', value: c.ctype, list: 'cableTypes', ph: 'z. B. NYM-J 3x1,5' },
+    { name: 'extra', label: 'Zuschlag für dieses Kabel (Anschluss, Schlaufe …)', value: c.extra ? fmtIn(+c.extra) : '', im: 'decimal', unit: 'm', ph: '0' }];
+  ACT.addCable = async () => {
+    const r = await formDialog({ title: 'Neues Kabel', ok: 'Anlegen', fields: cableForm({ name: 'Kabel ' + (p.cables.length + 1) }) }); if (!r) return;
+    const c = { id: uid(), name: r.name.trim(), ctype: r.ctype.trim(), extra: num(r.extra) || 0, segs: [] };
+    p.cables.push(c); await DB.put(p);
+    if (p.segments.length) await pickSegments(p.cables.length - 1); else rerender();
+  };
+  ACT.editCable = async d => {
+    const c = p.cables[d.c];
+    const r = await formDialog({ title: 'Kabel bearbeiten', fields: cableForm(c), del: true }); if (!r) return;
+    if (r.__del) { if (!await confirmDlg('Kabel löschen?', `„${c.name}“ wirklich löschen?`)) return; p.cables.splice(d.c, 1); return save(); }
+    c.name = r.name.trim(); c.ctype = r.ctype.trim(); c.extra = num(r.extra) || 0; save();
+  };
+  ACT.dupCable = d => {
+    const c = structuredClone(p.cables[d.c]); c.id = uid();
+    const m = c.name.match(/^(.*?)(\d+)$/); c.name = m ? m[1] + (+m[2] + 1) : c.name + ' (Kopie)';
+    p.cables.splice(+d.c + 1, 0, c); save(); toast('Kabel dupliziert');
+  };
+  ACT.remSeg = d => { p.cables[d.c].segs.splice(d.i, 1); save(); };
+  ACT.pickSeg = d => pickSegments(+d.c);
+
+  async function pickSegments(ci) {
+    const c = p.cables[ci];
+    const r = await new Promise(res => {
+      openDialog(`<form method="dialog"><h3>Strecken zu „${esc(c.name)}“</h3>
+        ${p.segments.length ? `<div class="pick">${p.segments.map(s => `<label><input type="checkbox" value="${s.id}"><span>${esc(s.name)}</span><b>${fmt(+s.length, 2)} m</b></label>`).join('')}</div>` : ''}
+        <p class="muted small" style="margin:0 0 6px">Oder neue Teilstrecke anlegen und direkt hinzufügen:</p>
+        <div class="grid2"><label class="fld"><span>Bezeichnung</span><input name="nn" autocomplete="off"></label>
+        <label class="fld"><span>Länge (m)</span><input name="nl" inputmode="decimal" autocomplete="off"></label></div>
+        <div class="dlg-btns"><button value="ok" class="btn primary">Hinzufügen</button><button value="cancel" class="btn">Abbrechen</button></div></form>`,
+        d => {
+          if (d.returnValue !== 'ok') return res(null);
+          res({ ids: $$('.pick input:checked', d).map(x => x.value), nn: d.querySelector('[name=nn]').value.trim(), nl: num(d.querySelector('[name=nl]').value) });
+        });
+    });
+    if (r) {
+      c.segs ||= [];
+      c.segs.push(...r.ids);
+      if (r.nn && isFinite(r.nl)) { const s = { id: uid(), name: r.nn, length: r.nl }; p.segments.push(s); c.segs.push(s.id); }
+      else if (r.nn || isFinite(r.nl)) toast('Neue Strecke braucht Bezeichnung und Länge');
+    }
+    save();
+  }
+
+  ACT.editProj = async () => {
+    const r = await formDialog({ title: 'Projekt bearbeiten', fields: [
+      { name: 'name', label: 'Projektname', value: p.name, req: true },
+      { name: 'reserve', label: 'Zuschlag für Verschnitt', value: fmtIn(+p.reserve || 0), im: 'decimal', unit: '%' }] });
+    if (!r) return; p.name = r.name.trim(); p.reserve = num(r.reserve) || 0; save();
+  };
+  ACT.delProj = async () => { if (await confirmDlg('Projekt löschen?', `„${p.name}“ mit allen Strecken und Kabeln löschen? Das kann nicht rückgängig gemacht werden.`)) { await DB.del(p.id); location.hash = '#/kabel'; } };
+  ACT.copyMat = () => {
+    const lines = Object.entries(mat).sort().map(([k, v]) => `${k}: ${fmt(Math.ceil(v * res), 0)} m`);
+    const det = p.cables.map(c => `• ${c.name}${c.ctype ? ' (' + c.ctype + ')' : ''}: ${fmt(len(c), 1)} m = ${(c.segs || []).map(s => segMap[s] ? `${segMap[s].name} ${fmt(+segMap[s].length, 2)}` : '').filter(Boolean).join(' + ')}${+c.extra ? ' + Zuschlag ' + fmt(+c.extra, 2) : ''}`);
+    shareText(`Materialbedarf – ${p.name}\n(inkl. ${fmt(+p.reserve || 0, 1)} % Zuschlag)\n\n${lines.join('\n')}\nGesamt: ${fmt(Math.ceil(total * res), 0)} m\n\nKabel:\n${det.join('\n')}`, 'Materialbedarf ' + p.name);
+  };
+  ACT.share = async () => {
+    const v = await choiceDialog('Kabelprojekt teilen', `„${p.name}“ an Kollegen senden. Der Empfänger öffnet den Link oder importiert die Datei in seiner Elektro Toolbox.`,
+      [['link', 'Als Link teilen', 'primary'], ['file', 'Als Datei teilen', ''], ['text', 'Materialliste als Text', ''], ['cancel', 'Abbrechen', '']]);
+    const pkg = makePackage('cable', [p]);
+    if (v === 'link') shareLink(pkg, 'Kabelprojekt: ' + p.name);
+    else if (v === 'file') shareFile(pkg, safeName(p.name), 'Kabelprojekt: ' + p.name);
+    else if (v === 'text') ACT.copyMat();
+  };
+}
+
+/* =========================================================
+   2) FORMELRECHNER
+   ========================================================= */
+const KAPPA = { cu: 56, al: 35 };
+function u(name, unit, attrs = '') { return `<div class="unit"><input data-k="${name}" inputmode="decimal" autocomplete="off" ${attrs}><i>${unit}</i></div>`; }
+function viewFormulas() {
+  setHeader('Formelrechner');
+  const open = LS.get('fopen', ['ohm']);
+  const card = (id, title, sub, body) => `<details class="calc-card" data-id="${id}" ${open.includes(id) ? 'open' : ''}><summary><div>${title}<small>${sub}</small></div></summary><div class="body" id="f-${id}">${body}</div></details>`;
+  main().innerHTML = `
+  ${card('ohm', 'Ohmsches Gesetz &amp; Leistung', 'U · I · R · P – zwei Werte eingeben', `
+    <div class="grid2">
+      <label class="fld"><span>Spannung U</span>${u('U', 'V')}</label>
+      <label class="fld"><span>Strom I</span>${u('I', 'A')}</label>
+      <label class="fld"><span>Widerstand R</span>${u('R', 'Ω')}</label>
+      <label class="fld"><span>Leistung P</span>${u('P', 'W')}</label>
+    </div>
+    <div class="row"><span class="muted small grow">Gelb = berechnet. Die zwei zuletzt eingegebenen Werte zählen.</span><button class="btn sm" data-act="ohmReset">Leeren</button></div>
+    <div class="formula">U = R·I · P = U·I = I²·R = U²/R</div>`)}
+
+  ${card('ac', 'Wechsel- &amp; Drehstrom', 'Strom ↔ Leistung, mit cos φ und η', `
+    <div class="seg" id="acNetz"><button data-v="1" class="on">1~ 230 V</button><button data-v="3">3~ 400 V</button></div>
+    <div class="grid2">
+      <label class="fld"><span>Spannung U</span>${u('U', 'V', 'value="230"')}</label>
+      <label class="fld"><span>cos φ</span>${u('cos', '', 'value="1"')}</label>
+      <label class="fld"><span>Gegeben</span><select data-k="mode"><option value="P">Leistung P</option><option value="I">Strom I</option></select></label>
+      <label class="fld"><span id="acValLab">Leistung P</span>${u('val', 'kW')}</label>
+      <label class="fld"><span>Wirkungsgrad η (Motor)</span>${u('eta', '', 'value="1"')}</label>
+    </div>
+    <div class="res" id="acRes"></div>
+    <div class="formula" id="acF"></div>`)}
+
+  ${card('du', 'Spannungsfall', 'ΔU auf einer Leitung', `
+    <div class="seg" id="duNetz"><button data-v="1" class="on">1~ 230 V</button><button data-v="3">3~ 400 V</button></div>
+    <div class="grid2">
+      <label class="fld"><span>Länge (einfach)</span>${u('L', 'm')}</label>
+      <label class="fld"><span>Querschnitt</span>${u('A', 'mm²')}</label>
+      <label class="fld"><span>Strom I</span>${u('I', 'A')}</label>
+      <label class="fld"><span>cos φ</span>${u('cos', '', 'value="1"')}</label>
+      <label class="fld"><span>Leiter</span><select data-k="mat"><option value="cu">Kupfer (κ = 56)</option><option value="al">Aluminium (κ = 35)</option></select></label>
+    </div>
+    <div class="res" id="duRes"></div>
+    <div class="formula" id="duF"></div>`)}
+
+  ${card('rl', 'Leitungswiderstand', 'R aus Länge, Querschnitt, Material', `
+    <div class="grid2">
+      <label class="fld"><span>Länge (einfach)</span>${u('L', 'm')}</label>
+      <label class="fld"><span>Querschnitt</span>${u('A', 'mm²')}</label>
+      <label class="fld"><span>Leiter</span><select data-k="mat"><option value="cu">Kupfer</option><option value="al">Aluminium</option></select></label>
+      <label class="fld"><span>Temperatur</span><select data-k="t"><option value="20">20 °C</option><option value="70">70 °C (Betrieb)</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" data-k="loop" checked><span>Hin- und Rückleiter (2 × Länge)</span></label>
+    <div class="res" id="rlRes"></div>
+    <div class="formula">R = L / (κ · A) · κCu = 56, κAl = 35 m/(Ω·mm²) bei 20 °C</div>`)}
+
+  ${card('rr', 'Widerstände Reihe / Parallel', 'Mehrere Werte, getrennt mit ; oder Leerzeichen', `
+    <label class="fld"><span>Widerstände (Ω)</span><input data-k="list" placeholder="z. B. 100; 220; 470" autocomplete="off"></label>
+    <div class="res" id="rrRes"></div>
+    <div class="formula">Reihe: R = R1+R2+… · Parallel: 1/R = 1/R1+1/R2+…</div>`)}
+
+  ${card('en', 'Energie &amp; Kosten', 'Verbrauch und Stromkosten', `
+    <div class="grid2">
+      <label class="fld"><span>Leistung</span>${u('P', 'W')}</label>
+      <label class="fld"><span>Betrieb pro Tag</span>${u('h', 'h', 'value="1"')}</label>
+      <label class="fld"><span>Tage</span>${u('d', 'Tage', 'value="365"')}</label>
+      <label class="fld"><span>Strompreis</span>${u('ct', 'ct/kWh', 'value="35"')}</label>
+    </div>
+    <div class="res" id="enRes"></div>`)}
+  `;
+  $$('details.calc-card').forEach(d => d.addEventListener('toggle', () => LS.set('fopen', $$('details.calc-card[open]').map(x => x.dataset.id))));
+
+  const val = (root, k) => { const el = root.querySelector(`[data-k="${k}"]`); return el.type === 'checkbox' ? el.checked : (el.tagName === 'SELECT' ? el.value : num(el.value)); };
+  const R = (rows) => rows.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('');
+  const segBind = (id, root, cb) => $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+  // Ohm
+  { const root = $('#f-ohm'), keys = ['U', 'I', 'R', 'P']; let order = [];
+    const el = k => root.querySelector(`[data-k="${k}"]`);
+    root.addEventListener('input', e => {
+      const k = e.target.dataset.k; if (!k) return;
+      order = order.filter(x => x !== k); if (e.target.value.trim() !== '') order.push(k);
+      e.target.classList.remove('calc'); compute();
+    });
+    function compute() {
+      const src = order.slice(-2); const v = {}; src.forEach(k => v[k] = num(el(k).value));
+      const clearCalc = () => keys.forEach(k => { if (el(k).classList.contains('calc')) { el(k).value = ''; el(k).classList.remove('calc'); } });
+      if (src.length < 2 || src.some(k => !isFinite(v[k]))) return clearCalc();
+      let { U, I: Ii, R: Rr, P } = v; const has = (a, b) => src.includes(a) && src.includes(b);
+      if (has('U', 'I')) { Rr = U / Ii; P = U * Ii; }
+      else if (has('U', 'R')) { Ii = U / Rr; P = U * U / Rr; }
+      else if (has('U', 'P')) { Ii = P / U; Rr = U * U / P; }
+      else if (has('I', 'R')) { U = Ii * Rr; P = Ii * Ii * Rr; }
+      else if (has('I', 'P')) { U = P / Ii; Rr = P / (Ii * Ii); }
+      else { U = Math.sqrt(P * Rr); Ii = Math.sqrt(P / Rr); }
+      const out = { U, I: Ii, R: Rr, P };
+      keys.forEach(k => { if (src.includes(k)) return; el(k).value = fmtIn(out[k]); el(k).classList.add('calc'); order = order.filter(x => x !== k); });
+    }
+    ACT.ohmReset = () => { keys.forEach(k => { el(k).value = ''; el(k).classList.remove('calc'); }); order = []; };
+  }
+  // Wechsel-/Drehstrom
+  { const root = $('#f-ac'); let ph = '1';
+    segBind('acNetz', root, v => { ph = v; root.querySelector('[data-k="U"]').value = v === '3' ? '400' : '230'; calc(); });
+    function calc() {
+      const U = val(root, 'U'), cos = val(root, 'cos'), eta = val(root, 'eta') || 1, mode = val(root, 'mode'), x = val(root, 'val');
+      $('#acValLab').textContent = mode === 'P' ? (eta < 1 ? 'Leistung P (Abgabe/Typenschild)' : 'Leistung P') : 'Strom I';
+      root.querySelector('[data-k="val"]').nextElementSibling.textContent = mode === 'P' ? 'kW' : 'A';
+      const k = ph === '3' ? Math.sqrt(3) : 1;
+      let I, Pauf, Pab;
+      if (mode === 'P') { Pab = x * 1000; Pauf = Pab / eta; I = Pauf / (k * U * cos); }
+      else { I = x; Pauf = k * U * I * cos; Pab = Pauf * eta; }
+      const S = k * U * I, Q = Math.sqrt(Math.max(0, S * S - Pauf * Pauf));
+      if (![U, cos, x].every(isFinite)) { $('#acRes').innerHTML = '<span class="muted small">Werte eingeben …</span>'; $('#acF').textContent = ''; return; }
+      $('#acRes').innerHTML = R([
+        ['Strom I', fmt(I, 2) + ' A'],
+        ['Wirkleistung P (Aufnahme)', fmt(Pauf / 1000, 3) + ' kW'],
+        ...(eta < 1 ? [['Abgabeleistung (P · η)', fmt(Pab / 1000, 3) + ' kW']] : []),
+        ['Scheinleistung S', fmt(S / 1000, 3) + ' kVA'],
+        ['Blindleistung Q', fmt(Q / 1000, 3) + ' kvar']]);
+      $('#acF').textContent = ph === '3' ? 'P = √3 · U · I · cos φ (· η)' : 'P = U · I · cos φ (· η)';
+    }
+    root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+  }
+  // Spannungsfall
+  { const root = $('#f-du'); let ph = '1';
+    segBind('duNetz', root, v => { ph = v; calc(); });
+    function calc() {
+      const L = val(root, 'L'), A = val(root, 'A'), I = val(root, 'I'), cos = val(root, 'cos'), k = KAPPA[val(root, 'mat')];
+      if (![L, A, I, cos].every(isFinite) || A <= 0) { $('#duRes').innerHTML = '<span class="muted small">Werte eingeben …</span>'; $('#duF').textContent = ''; return; }
+      const U = ph === '3' ? 400 : 230, f = ph === '3' ? Math.sqrt(3) : 2;
+      const dU = f * L * I * cos / (k * A), p = dU / U * 100;
+      const cls = p <= 3 ? 'ok' : p <= 5 ? 'warn' : 'bad';
+      $('#duRes').innerHTML = R([['Spannungsfall ΔU', fmt(dU, 2) + ' V'], ['Relativ', `<span class="${cls}">${fmt(p, 2)} %</span>`], ['Spannung am Ende', fmt(U - dU, 1) + ' V']]);
+      $('#duF').textContent = (ph === '3' ? 'ΔU = √3 · L · I · cos φ / (κ · A)' : 'ΔU = 2 · L · I · cos φ / (κ · A)') + ' · Richtwert nach DIN 18015-1: ≤ 3 %';
+    }
+    root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+  }
+  // Leitungswiderstand
+  { const root = $('#f-rl');
+    function calc() {
+      const L = val(root, 'L'), A = val(root, 'A'), mat = val(root, 'mat'), t = +val(root, 't'), loop = val(root, 'loop');
+      if (![L, A].every(isFinite) || A <= 0) { $('#rlRes').innerHTML = '<span class="muted small">Werte eingeben …</span>'; return; }
+      const alpha = mat === 'cu' ? 0.00393 : 0.00403;
+      const Rv = (loop ? 2 : 1) * L / (KAPPA[mat] * A) * (1 + alpha * (t - 20));
+      $('#rlRes').innerHTML = R([['Widerstand R', fmt(Rv, 4) + ' Ω'], ['Leiterlänge gesamt', fmt((loop ? 2 : 1) * L, 1) + ' m']]);
+    }
+    root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+  }
+  // Reihe/Parallel
+  { const root = $('#f-rr');
+    function calc() {
+      const vals = root.querySelector('[data-k="list"]').value.split(/[;\s]+/).map(num).filter(x => isFinite(x) && x > 0);
+      if (!vals.length) { $('#rrRes').innerHTML = '<span class="muted small">Werte eingeben …</span>'; return; }
+      const s = vals.reduce((a, b) => a + b, 0), par = 1 / vals.reduce((a, b) => a + 1 / b, 0);
+      $('#rrRes').innerHTML = R([['Anzahl', vals.length], ['Reihenschaltung', fmt(s, 3) + ' Ω'], ['Parallelschaltung', fmt(par, 3) + ' Ω']]);
+    }
+    root.addEventListener('input', calc); calc();
+  }
+  // Energie
+  { const root = $('#f-en');
+    function calc() {
+      const P = val(root, 'P'), h = val(root, 'h'), d = val(root, 'd'), ct = val(root, 'ct');
+      if (![P, h, d].every(isFinite)) { $('#enRes').innerHTML = '<span class="muted small">Werte eingeben …</span>'; return; }
+      const kwh = P * h * d / 1000;
+      $('#enRes').innerHTML = R([['Energie', fmt(kwh, 2) + ' kWh'], ['Kosten', isFinite(ct) ? fmt(kwh * ct / 100, 2) + ' €' : '–'], ['pro Tag', fmt(P * h / 1000, 3) + ' kWh']]);
+    }
+    root.addEventListener('input', calc); calc();
+  }
+}
+
+/* =========================================================
+   3) QUERSCHNITTSRECHNER
+   Werte: Strombelastbarkeit PVC-isolierte Cu-Leitungen, 70 °C Leitertemp.,
+   30 °C Umgebung – nach IEC 60364-5-52 Tab. B.52.2/B.52.4 bzw. DIN VDE 0298-4.
+   ========================================================= */
+const XS = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+const IZ = { // [2 belastete Adern (1~), 3 belastete Adern (3~)]
+  A1: [[15.5, 19.5, 26, 34, 46, 61, 80, 99, 119, 151, 182, 210, 240, 273, 321], [13.5, 18, 24, 31, 42, 56, 73, 89, 108, 136, 164, 188, 216, 245, 286]],
+  A2: [[15.5, 18.5, 25, 32, 43, 57, 75, 92, 110, 139, 167, 192, 219, 248, 291], [13, 17.5, 23, 29, 39, 52, 68, 83, 99, 125, 150, 172, 196, 223, 261]],
+  B1: [[17.5, 24, 32, 41, 57, 76, 101, 125, 151, 192, 232, 269], [15.5, 21, 28, 36, 50, 68, 89, 110, 134, 171, 207, 239]],
+  B2: [[16.5, 23, 30, 38, 52, 69, 90, 111, 133, 168, 201, 232], [15, 20, 27, 34, 46, 62, 80, 99, 118, 149, 179, 206]],
+  C: [[19.5, 27, 36, 46, 63, 85, 112, 138, 168, 213, 258, 299, 344, 392, 461], [17.5, 24, 32, 41, 57, 76, 96, 119, 144, 184, 223, 259, 299, 341, 403]],
+  E: [[22, 30, 40, 51, 70, 94, 119, 148, 180, 232, 282, 328, 379, 434, 514], [18.5, 25, 34, 43, 60, 80, 101, 126, 153, 196, 238, 276, 319, 364, 430]]
+};
+const VA_TXT = {
+  A1: 'A1 – Aderleitungen im Rohr in wärmegedämmter Wand',
+  A2: 'A2 – Mehradrige Leitung im Rohr in wärmegedämmter Wand',
+  B1: 'B1 – Aderleitungen im Rohr / Kanal auf oder in der Wand',
+  B2: 'B2 – Mehradrige Leitung im Rohr / Kanal auf der Wand',
+  C: 'C – Leitung direkt auf / in der Wand (z. B. NYM unter Putz)',
+  E: 'E – Mehradrige Leitung frei in Luft (gelochte Kabelrinne)'
+};
+const TEMP_F = [[10, 1.22], [15, 1.17], [20, 1.12], [25, 1.06], [30, 1.00], [35, 0.94], [40, 0.87], [45, 0.79], [50, 0.71], [55, 0.61], [60, 0.50]];
+const GRP = {
+  bundle: [[1, 1], [2, 0.80], [3, 0.70], [4, 0.65], [5, 0.60], [6, 0.57], [7, 0.54], [8, 0.52], [9, 0.50], [12, 0.45], [16, 0.41], [20, 0.38]],
+  wall: [[1, 1], [2, 0.85], [3, 0.79], [4, 0.75], [5, 0.73], [6, 0.72], [7, 0.72], [8, 0.71], [9, 0.70]]
+};
+const GG_IA5 = { 6: 28, 10: 47, 16: 65, 20: 85, 25: 110, 32: 150, 35: 173, 40: 190, 50: 260, 63: 320, 80: 440, 100: 580, 125: 750, 160: 930 };
+const IN_LIST = [6, 10, 13, 16, 20, 25, 32, 35, 40, 50, 63, 80, 100, 125, 160];
+
+function tempFactor(t) {
+  if (t <= TEMP_F[0][0]) return TEMP_F[0][1];
+  for (let i = 1; i < TEMP_F.length; i++) if (t <= TEMP_F[i][0]) { const [t0, f0] = TEMP_F[i - 1], [t1, f1] = TEMP_F[i]; return f0 + (f1 - f0) * (t - t0) / (t1 - t0); }
+  return NaN;
+}
+function groupFactor(n, arr) { const tb = GRP[arr]; for (const [k, f] of tb) if (n <= k) return f; return tb[tb.length - 1][1]; }
+
+function calcXsec(i) {
+  const ph3 = i.netz === '3', U = ph3 ? 400 : 230, U0 = 230;
+  const Ib = ph3 ? i.p * 1000 / (Math.sqrt(3) * U * i.cos) : i.p * 1000 / (U * i.cos);
+  const fT = tempFactor(i.temp), fH = groupFactor(i.n, i.arr);
+  const kap = KAPPA[i.mat], kapH = kap / 1.24; // Leitertemperatur ~80 °C für Abschaltprüfung
+  const kU = ph3 ? Math.sqrt(3) : 2;
+  const Ia = i.typ === 'B' ? 5 * i.in : i.typ === 'C' ? 10 * i.in : i.typ === 'D' ? 20 * i.in : i.ia;
+  const rows = [];
+  XS.forEach((A, idx) => {
+    let base = IZ[i.va][ph3 ? 1 : 0][idx];
+    if (base == null) return;
+    if (i.mat === 'al') { if (A < 16) return; base *= 0.78; }
+    const Iz = base * fT * fH;
+    const dU = kU * i.len * Ib * i.cos / (kap * A), dUp = dU / U * 100;
+    const okIz = Iz >= i.in, okDU = dUp <= i.du;
+    let Ik = null, okIk = null;
+    if (i.chk) { const Zs = i.zv + 2 * i.len / (kapH * A); Ik = U0 / Zs; okIk = isFinite(Ia) && Ia > 0 ? Ik >= Ia : null; }
+    rows.push({ A, Iz, dU, dUp, okIz, okDU, Ik, okIk, ok: okIz && okDU && okIk !== false });
+  });
+  const rec = rows.find(r => r.ok);
+  let Lmax = null;
+  if (rec) {
+    const lDU = i.du / 100 * U * kap * rec.A / (kU * Ib * i.cos);
+    const lIk = i.chk && isFinite(Ia) && Ia > 0 ? (U0 / Ia - i.zv) * kapH * rec.A / 2 : Infinity;
+    Lmax = { du: lDU, ik: lIk };
+  }
+  return { Ib, U, fT, fH, Ia, rows, rec, Lmax, ph3 };
+}
+
+function viewXsec() {
+  setHeader('Querschnittsrechner');
+  const d = Object.assign({ netz: '1', p: '3,5', cos: '1', len: '25', typ: 'B', in: '16', mat: 'cu', va: 'C', temp: '30', n: '1', arr: 'bundle', du: '3', chk: true, zv: '0,35', ia: '' }, LS.get('xs', {}));
+  const opt = (arr, v) => arr.map(([k, t]) => `<option value="${k}" ${String(k) === String(v) ? 'selected' : ''}>${t}</option>`).join('');
+  main().innerHTML = `
+  <div class="card" id="xsForm">
+    <h2>Last &amp; Leitung</h2>
+    <div class="seg" id="xsNetz"><button data-v="1" class="${d.netz === '1' ? 'on' : ''}">1~ 230 V</button><button data-v="3" class="${d.netz === '3' ? 'on' : ''}">3~ 400 V</button></div>
+    <div class="grid2">
+      <label class="fld"><span>Angeschlossene Leistung</span><div class="unit"><input data-x="p" inputmode="decimal" value="${esc(d.p)}"><i>kW</i></div></label>
+      <label class="fld"><span>cos φ</span><input data-x="cos" inputmode="decimal" value="${esc(d.cos)}"></label>
+      <label class="fld"><span>Leitungslänge (einfach)</span><div class="unit"><input data-x="len" inputmode="decimal" value="${esc(d.len)}"><i>m</i></div></label>
+      <label class="fld"><span>Leitermaterial</span><select data-x="mat">${opt([['cu', 'Kupfer'], ['al', 'Aluminium (ab 16 mm²)']], d.mat)}</select></label>
+      <label class="fld"><span>Schutzorgan</span><select data-x="typ">${opt([['B', 'LS Typ B'], ['C', 'LS Typ C'], ['D', 'LS Typ D'], ['gG', 'Schmelzsicherung gG']], d.typ)}</select></label>
+      <label class="fld"><span>Nennstrom In</span><select data-x="in">${opt(IN_LIST.map(x => [x, x + ' A']), d.in)}</select></label>
+    </div>
+    <h2 style="margin-top:6px">Verlegung</h2>
+    <label class="fld"><span>Verlegeart</span><select data-x="va">${opt(Object.entries(VA_TXT), d.va)}</select></label>
+    <div class="grid2">
+      <label class="fld"><span>Umgebungstemperatur</span><div class="unit"><input data-x="temp" inputmode="decimal" value="${esc(d.temp)}"><i>°C</i></div></label>
+      <label class="fld"><span>Stromkreise gehäuft</span><input data-x="n" inputmode="numeric" value="${esc(d.n)}"></label>
+    </div>
+    <label class="fld"><span>Anordnung bei Häufung</span><select data-x="arr">${opt([['bundle', 'Gebündelt / im Rohr / im Kanal'], ['wall', 'Einlagig auf Wand, sich berührend']], d.arr)}</select></label>
+    <h2 style="margin-top:6px">Grenzwerte</h2>
+    <div class="grid2">
+      <label class="fld"><span>Max. Spannungsfall</span><div class="unit"><input data-x="du" inputmode="decimal" value="${esc(d.du)}"><i>%</i></div></label>
+      <label class="fld"><span>Vorimpedanz Zv</span><div class="unit"><input data-x="zv" inputmode="decimal" value="${esc(d.zv)}"><i>Ω</i></div></label>
+    </div>
+    <label class="chk"><input type="checkbox" data-x="chk" ${d.chk ? 'checked' : ''}><span>Abschaltbedingung prüfen (Schleifenimpedanz L–PE)</span></label>
+    <label class="fld" id="iaWrap" hidden><span id="iaLab">Abschaltstrom Ia</span><div class="unit"><input data-x="ia" inputmode="decimal" value="${esc(d.ia)}"><i>A</i></div></label>
+  </div>
+  <div class="card" id="xsOut"></div>
+  <div class="note">Rechenhilfe nach DIN VDE 0298-4 / IEC 60364-5-52 (PVC, 70 °C, Bezug 30 °C), Spannungsfall ohne Blindanteil, κCu = 56 / κAl = 35. Ersetzt keine Planung nach VDE 0100-430/-520/-410 und keine Messung der Schleifenimpedanz.</div>`;
+
+  let netz = d.netz;
+  const form = $('#xsForm');
+  $('#xsNetz').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; netz = b.dataset.v; $$('#xsNetz button').forEach(x => x.classList.toggle('on', x === b)); calc(); });
+  form.addEventListener('input', calc); form.addEventListener('change', calc);
+
+  function read() {
+    const g = k => form.querySelector(`[data-x="${k}"]`);
+    const raw = { netz }; ['p', 'cos', 'len', 'typ', 'in', 'mat', 'va', 'temp', 'n', 'arr', 'du', 'zv', 'ia'].forEach(k => raw[k] = g(k).value); raw.chk = g('chk').checked;
+    LS.set('xs', raw);
+    return { raw, netz, p: num(raw.p), cos: num(raw.cos), len: num(raw.len), typ: raw.typ, in: +raw.in, mat: raw.mat, va: raw.va, temp: num(raw.temp), n: Math.max(1, Math.round(num(raw.n) || 1)), arr: raw.arr, du: num(raw.du), zv: num(raw.zv) || 0, ia: num(raw.ia), chk: raw.chk };
+  }
+  function calc() {
+    const i = read();
+    // Ia-Feld nur bei gG
+    const gg = i.typ === 'gG' && i.chk; $('#iaWrap').hidden = !gg;
+    if (gg) {
+      const iaEl = form.querySelector('[data-x="ia"]');
+      if (!iaEl.value && GG_IA5[i.in]) { iaEl.placeholder = 'Richtwert 5 s: ' + GG_IA5[i.in]; }
+      if (!isFinite(i.ia)) i.ia = i.in > 32 ? (GG_IA5[i.in] ?? NaN) : NaN;
+      $('#iaLab').textContent = i.in <= 32 ? 'Ia für 0,4 s aus Herstellerkennlinie' : 'Ia (leer = Richtwert 5 s)';
+    }
+    const out = $('#xsOut');
+    const bad = [];
+    if (!(i.p > 0)) bad.push('Leistung'); if (!(i.cos > 0 && i.cos <= 1)) bad.push('cos φ (0–1)'); if (!(i.len > 0)) bad.push('Länge');
+    if (!(i.du > 0)) bad.push('max. Spannungsfall'); if (!isFinite(tempFactor(i.temp))) bad.push('Temperatur (≤ 60 °C)');
+    if (bad.length) { out.innerHTML = `<p class="muted">Bitte prüfen: ${bad.join(', ')}</p>`; return; }
+    const r = calcXsec(i);
+    const ck = (ok, txt) => `<div class="chk"><span class="ic ${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ok === true ? '✓' : ok === false ? '✗' : '!'}</span><span>${txt}</span></div>`;
+    const warns = [];
+    if (r.Ib > i.in) warns.push(ck(false, `<b>Betriebsstrom ${fmt(r.Ib, 1)} A ist größer als In = ${i.in} A</b> – Schutzorgan zu klein für diese Last (Ib ≤ In ≤ Iz).`));
+    if (i.typ === 'gG' && i.chk && !isFinite(r.Ia)) warns.push(ck(null, 'Für die Abschaltprüfung bei gG ≤ 32 A (Endstromkreis, 0,4 s) bitte Ia aus der Kennlinie eintragen.'));
+    if (i.typ === 'gG') warns.push(ck(null, 'gG-Sicherung: bei I2 = 1,6 · In gilt strenger In ≤ 0,9 · Iz – bitte Reserve beachten.'));
+    if (i.va === 'E' && i.n > 1) warns.push(ck(null, 'Häufung auf Kabelrinnen hat eigene Faktoren (DIN VDE 0298-4 Tab. 22) – hier vereinfacht.'));
+    const rec = r.rec;
+    out.innerHTML = `
+      <div class="hero">${rec ? `<span class="val">${fmt(rec.A, 1)} mm²</span><span class="muted">${i.mat === 'al' ? 'Al' : 'Cu'} · ${r.ph3 ? '5' : '3'}-adrig · ${i.typ === 'gG' ? 'gG' : i.typ} ${i.in} A</span>` : `<span class="val bad" style="font-size:24px">Kein Querschnitt bis 240 mm² erfüllt alle Bedingungen</span>`}</div>
+      <div class="res" style="margin-top:10px">
+        <div><span>Betriebsstrom Ib</span><b>${fmt(r.Ib, 2)} A</b></div>
+        <div><span>Faktor Temperatur · Häufung</span><b>${fmt(r.fT, 2)} · ${fmt(r.fH, 2)}</b></div>
+        ${rec ? `<div><span>Belastbarkeit Iz (korrigiert)</span><b>${fmt(rec.Iz, 1)} A</b></div>
+        <div><span>Spannungsfall</span><b>${fmt(rec.dU, 2)} V = ${fmt(rec.dUp, 2)} %</b></div>
+        ${i.chk ? `<div><span>Kurzschlussstrom Ik min. / Ia</span><b>${fmt(rec.Ik, 0)} A / ${isFinite(r.Ia) ? fmt(r.Ia, 0) + ' A' : '?'}</b></div>` : ''}
+        <div><span>Max. Länge bei diesem Querschnitt</span><b>${fmt(Math.min(r.Lmax.du, r.Lmax.ik), 0)} m</b></div>` : ''}
+      </div>
+      ${rec ? ck(rec.okIz, `Überlast: In ${i.in} A ≤ Iz ${fmt(rec.Iz, 1)} A`) + ck(rec.okDU, `Spannungsfall ${fmt(rec.dUp, 2)} % ≤ ${fmt(i.du, 1)} %`) + (i.chk ? ck(rec.okIk, `Abschaltung: Ik ${fmt(rec.Ik, 0)} A ≥ Ia ${isFinite(r.Ia) ? fmt(r.Ia, 0) + ' A' : '(unbekannt)'}`) : '') : ''}
+      ${warns.join('')}
+      <h2 style="margin-top:14px">Alle Querschnitte</h2>
+      <div style="overflow-x:auto"><table class="t">
+        <tr><th>mm²</th><th>Iz</th><th>ΔU %</th>${i.chk ? '<th>Ik</th>' : ''}<th></th></tr>
+        ${r.rows.map(x => `<tr class="${rec && x.A === rec.A ? 'rec' : ''}"><td>${fmt(x.A, 1)}</td>
+          <td class="${x.okIz ? '' : 'bad'}">${fmt(x.Iz, 1)}</td><td class="${x.okDU ? '' : 'bad'}">${fmt(x.dUp, 2)}</td>
+          ${i.chk ? `<td class="${x.okIk === false ? 'bad' : ''}">${fmt(x.Ik, 0)}</td>` : ''}<td>${x.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</td></tr>`).join('')}
+      </table></div>`;
+  }
+  calc();
+}
+
+/* =========================================================
+   4) BAUSTELLE: BAUTAGEBUCH & TO-DOS
+   ========================================================= */
+async function viewSiteList() {
+  setHeader('Baustellen', null, `<button class="ib" data-act="imp" aria-label="Importieren">${I.imp}</button>`);
+  const list = await DB.all('site');
+  main().innerHTML = `
+    <button class="btn primary block" data-act="new">${I.plus} Neue Baustelle</button>
+    <div style="height:12px"></div>
+    ${list.length ? `<div class="card">${list.map(s => { const open = (s.todos || []).filter(t => !t.done).length; return `
+      <a class="tile list-item" href="#/baustelle/${s.id}">
+        <div class="grow"><b>${esc(s.name)}</b><div class="muted small">${esc(s.address || '')}${s.address ? ' · ' : ''}${(s.diary || []).length} Einträge · ${fmtStamp(s.updated)}</div></div>
+        ${open ? `<span class="badge">${open} offen</span>` : ''}
+      </a>`; }).join('')}</div>`
+    : `<div class="empty">${I.site}<p><b>Noch keine Baustellen</b></p><p class="small">Führe pro Baustelle ein Bautagebuch mit Fotos und eine To-Do-Liste – und teile beides mit Kollegen.</p></div>`}`;
+  ACT.imp = pickImportFile;
+  ACT.new = async () => {
+    const r = await formDialog({ title: 'Neue Baustelle', ok: 'Anlegen', fields: [
+      { name: 'name', label: 'Bezeichnung', req: true, ph: 'z. B. EFH Schmidt – Neubau' },
+      { name: 'address', label: 'Adresse', ph: 'Straße, Ort' },
+      { name: 'client', label: 'Auftraggeber' }] });
+    if (!r) return;
+    const s = { id: uid(), type: 'site', name: r.name.trim(), address: r.address.trim(), client: r.client.trim(), contact: '', notes: '', diary: [], todos: [], created: Date.now() };
+    await DB.put(s); location.hash = `#/baustelle/${s.id}`;
+  };
+}
+
+async function viewSite(id, tab) {
+  const s = await DB.get(id);
+  if (!s) { location.hash = '#/baustelle'; return; }
+  s.diary ||= []; s.todos ||= [];
+  const save = async (re = true) => { await DB.put(s); if (re) await rerender(); };
+  setHeader(s.name, '#/baustelle', `<button class="ib" data-act="print" aria-label="Drucken / PDF">${I.print}</button><button class="ib" data-act="share" aria-label="Teilen">${I.share}</button>`);
+  const tabs = `<div class="seg">${[['tagebuch', 'Tagebuch'], ['todos', `To-Dos${s.todos.filter(t => !t.done).length ? ' (' + s.todos.filter(t => !t.done).length + ')' : ''}`], ['infos', 'Infos']].map(([k, l]) => `<a href="#/baustelle/${s.id}/${k}" class="${tab === k ? 'on' : ''}">${l}</a>`).join('')}</div>`;
+
+  if (tab === 'tagebuch') {
+    const entries = [...s.diary].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.created || 0) - (a.created || 0));
+    main().innerHTML = tabs + `
+      <button class="btn primary block" data-act="newEntry">${I.plus} Neuer Tagesbericht</button><div style="height:12px"></div>
+      ${entries.length ? entries.map(e => `
+        <a class="tile card entry" href="#/baustelle/${s.id}/eintrag/${e.id}">
+          <div class="row"><h4 class="grow">${fmtDate(e.date)}</h4>${e.hours ? `<span class="badge">${fmt(+e.hours, 2)} h</span>` : ''}${(e.photos || []).length ? `<span class="badge">${I.cam.replace('<svg', '<svg width="12" height="12" style="vertical-align:-1px"')} ${(e.photos || []).length}</span>` : ''}</div>
+          ${e.staff || e.weather ? `<div class="muted small">${esc([e.staff, e.weather].filter(Boolean).join(' · '))}</div>` : ''}
+          <div class="clamp small" style="margin-top:6px">${esc(e.work || e.issues || '—')}</div>
+        </a>`).join('') : `<div class="empty"><p>Noch keine Tagesberichte.</p></div>`}`;
+    ACT.newEntry = async () => {
+      const e = { id: uid(), date: todayISO(), staff: LS.get('name', ''), hours: '', weather: '', work: '', material: '', issues: '', photos: [], author: LS.get('name', ''), created: Date.now() };
+      s.diary.push(e); await save(false); location.hash = `#/baustelle/${s.id}/eintrag/${e.id}`;
+    };
+  }
+
+  if (tab === 'todos') {
+    const pr = { h: 0, m: 1, l: 2 };
+    const sortT = (a, b) => (pr[a.prio || 'm'] - pr[b.prio || 'm']) || ((a.due || '9999').localeCompare(b.due || '9999')) || (a.created || 0) - (b.created || 0);
+    const open = s.todos.filter(t => !t.done).sort(sortT), done = s.todos.filter(t => t.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+    const today = todayISO();
+    const item = t => `<div class="todo ${t.done ? 'done' : ''}">
+      <input type="checkbox" data-chg="tog" data-id="${t.id}" ${t.done ? 'checked' : ''} aria-label="Erledigt">
+      <div class="txt" data-act="editTodo" data-id="${t.id}"><div><span class="prio ${t.prio || 'm'}"></span>${esc(t.text)}</div>
+        ${t.assignee || t.due || t.note ? `<div class="muted small">${[t.assignee ? '👤 ' + esc(t.assignee) : '', t.due ? `<span class="${!t.done && t.due < today ? 'bad' : ''}">📅 ${fmtDate(t.due)}</span>` : '', t.note ? esc(t.note) : ''].filter(Boolean).join(' · ')}</div>` : ''}
+        ${t.done && t.doneBy ? `<div class="muted small">erledigt von ${esc(t.doneBy)} · ${fmtStamp(t.doneAt)}</div>` : ''}</div></div>`;
+    main().innerHTML = tabs + `
+      <div class="card"><form id="quickTodo" class="row"><input id="qt" placeholder="Neue Aufgabe …" autocomplete="off" class="grow"><button class="btn primary" aria-label="Hinzufügen">${I.plus}</button></form></div>
+      <div class="card">${open.length ? open.map(item).join('') : '<p class="muted" style="margin:0">Keine offenen Aufgaben 👍</p>'}</div>
+      ${done.length ? `<details class="card"><summary><b>Erledigt (${done.length})</b></summary><div style="margin-top:8px">${done.map(item).join('')}</div>
+        <button class="btn sm danger" data-act="clearDone" style="margin-top:8px">${I.trash} Erledigte löschen</button></details>` : ''}`;
+    $('#quickTodo').addEventListener('submit', async ev => {
+      ev.preventDefault(); const v = $('#qt').value.trim(); if (!v) return;
+      s.todos.push({ id: uid(), text: v, done: false, prio: 'm', assignee: '', due: '', note: '', created: Date.now() });
+      await save(); setTimeout(() => $('#qt') && $('#qt').focus(), 30);
+    });
+    CHG.tog = async el => { const t = s.todos.find(x => x.id === el.dataset.id); t.done = el.checked; t.doneAt = t.done ? Date.now() : null; t.doneBy = t.done ? LS.get('name', '') : ''; await save(); };
+    ACT.editTodo = async d => {
+      const t = s.todos.find(x => x.id === d.id);
+      const r = await formDialog({ title: 'Aufgabe', del: true, fields: [
+        { name: 'text', label: 'Aufgabe', value: t.text, req: true },
+        { name: 'assignee', label: 'Zuständig', value: t.assignee },
+        { name: 'due', label: 'Fällig am', type: 'date', value: t.due },
+        { name: 'prio', label: 'Priorität', type: 'select', value: t.prio || 'm', options: [['h', 'Hoch'], ['m', 'Normal'], ['l', 'Niedrig']] },
+        { name: 'note', label: 'Notiz', type: 'textarea', rows: 2, value: t.note }] });
+      if (!r) return;
+      if (r.__del) { s.todos = s.todos.filter(x => x.id !== t.id); return save(); }
+      Object.assign(t, { text: r.text.trim(), assignee: r.assignee.trim(), due: r.due, prio: r.prio, note: r.note.trim() }); save();
+    };
+    ACT.clearDone = async () => { if (await confirmDlg('Erledigte löschen?', `${done.length} erledigte Aufgabe(n) endgültig löschen?`)) { s.todos = s.todos.filter(t => !t.done); save(); } };
+  }
+
+  if (tab === 'infos') {
+    const f = (k, l, t = 'text', ph = '') => t === 'textarea'
+      ? `<label class="fld"><span>${l}</span><textarea data-inp="info" data-k="${k}" rows="5" placeholder="${ph}">${esc(s[k] || '')}</textarea></label>`
+      : `<label class="fld"><span>${l}</span><input data-inp="info" data-k="${k}" value="${esc(s[k] || '')}" placeholder="${ph}" autocomplete="off"></label>`;
+    main().innerHTML = tabs + `<div class="card">
+      ${f('name', 'Bezeichnung')}${f('address', 'Adresse')}${f('client', 'Auftraggeber')}${f('contact', 'Ansprechpartner / Telefon')}
+      ${f('notes', 'Notizen (Zugang, Schlüssel, Besonderheiten …)', 'textarea')}
+      <p class="muted small" style="margin:0">Wird automatisch gespeichert.</p></div>
+      <button class="btn danger" data-act="delSite">${I.trash} Baustelle löschen</button>`;
+    const saveInfo = debounce(async () => { await DB.put(s); setHeader(s.name, '#/baustelle', $('#hdrActions').innerHTML); }, 500);
+    INP.info = el => { s[el.dataset.k] = el.value; saveInfo(); };
+    ACT.delSite = async () => { if (await confirmDlg('Baustelle löschen?', `„${s.name}“ mit Bautagebuch, Fotos und To-Dos löschen? Das kann nicht rückgängig gemacht werden.`)) { await DB.del(s.id); location.hash = '#/baustelle'; } };
+  }
+
+  ACT.share = async () => {
+    const fresh = await DB.get(s.id);
+    const nPh = fresh.diary.reduce((a, e) => a + (e.photos || []).length, 0);
+    const v = await choiceDialog('Baustelle teilen', `„${fresh.name}“ mit Bautagebuch (${fresh.diary.length}) und To-Dos (${fresh.todos.length}) an Kollegen senden.${nPh ? `\nEnthält ${nPh} Foto(s).` : ''}`,
+      [['file', nPh ? 'Als Datei (mit Fotos)' : 'Als Datei teilen', 'primary'], ...(nPh ? [['filenp', 'Als Datei (ohne Fotos)', '']] : []), ['link', 'Als Link (ohne Fotos)', ''], ['todo', 'Offene To-Dos als Text', ''], ['cancel', 'Abbrechen', '']]);
+    const strip = o => { const c = structuredClone(o); c.diary.forEach(e => e.photos = []); return c; };
+    if (v === 'file') shareFile(makePackage('site', [fresh]), safeName(fresh.name), 'Baustelle: ' + fresh.name);
+    else if (v === 'filenp') shareFile(makePackage('site', [strip(fresh)]), safeName(fresh.name), 'Baustelle: ' + fresh.name);
+    else if (v === 'link') shareLink(makePackage('site', [strip(fresh)]), 'Baustelle: ' + fresh.name);
+    else if (v === 'todo') {
+      const open = fresh.todos.filter(t => !t.done);
+      shareText(`To-Dos – ${fresh.name}\n\n${open.map(t => `☐ ${t.text}${t.assignee ? ' (' + t.assignee + ')' : ''}${t.due ? ' – bis ' + fmtDate(t.due) : ''}`).join('\n') || 'Keine offenen Aufgaben'}`, 'To-Dos ' + fresh.name);
+    }
+  };
+  ACT.print = async () => printSite(await DB.get(s.id));
+}
+
+function printSite(s) {
+  const entries = [...(s.diary || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const open = (s.todos || []).filter(t => !t.done);
+  const hours = entries.reduce((a, e) => a + (num(e.hours) || 0), 0);
+  $('#print').innerHTML = `
+    <h1>Bautagebuch – ${esc(s.name)}</h1>
+    <div>${esc([s.address, s.client ? 'Auftraggeber: ' + s.client : '', s.contact].filter(Boolean).join(' · '))}</div>
+    <div style="color:#555;font-size:9pt">Stand: ${fmtStamp(Date.now())} · ${entries.length} Tagesberichte · ${fmt(hours, 2)} Arbeitsstunden</div>
+    <h2>Tagesberichte</h2>
+    ${entries.map(e => `<div class="pe"><b>${fmtDate(e.date)}</b>${e.hours ? ' · ' + fmt(num(e.hours), 2) + ' h' : ''}${e.weather ? ' · ' + esc(e.weather) : ''}
+      ${e.staff ? `<p><b>Personal:</b> ${esc(e.staff)}</p>` : ''}
+      ${e.work ? `<p><b>Ausgeführte Arbeiten:</b>\n${esc(e.work)}</p>` : ''}
+      ${e.material ? `<p><b>Material:</b>\n${esc(e.material)}</p>` : ''}
+      ${e.issues ? `<p><b>Besonderheiten / Behinderungen:</b>\n${esc(e.issues)}</p>` : ''}
+      ${(e.photos || []).length ? `<div class="pp">${e.photos.map(p => `<img src="${p}">`).join('')}</div>` : ''}
+      ${e.author ? `<p style="color:#666;font-size:9pt">Erfasst von: ${esc(e.author)}</p>` : ''}</div>`).join('') || '<p>Keine Einträge.</p>'}
+    ${open.length ? `<h2>Offene Aufgaben</h2><table><tr><th>Aufgabe</th><th>Zuständig</th><th>Fällig</th></tr>${open.map(t => `<tr><td>${esc(t.text)}</td><td>${esc(t.assignee || '')}</td><td>${t.due ? fmtDate(t.due) : ''}</td></tr>`).join('')}</table>` : ''}
+    <p style="margin-top:30px">Unterschrift: ______________________________</p>`;
+  setTimeout(() => window.print(), 300);
+}
+
+function shrinkImage(file, max = 1280, q = 0.72) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight; const sc = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w * sc); h = Math.round(h * sc);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Bild konnte nicht gelesen werden')); };
+    img.src = url;
+  });
+}
+
+async function viewDiaryEntry(sid, eid) {
+  const s = await DB.get(sid);
+  const e = s && (s.diary || []).find(x => x.id === eid);
+  if (!e) { location.hash = sid ? `#/baustelle/${sid}` : '#/baustelle'; return; }
+  e.photos ||= [];
+  setHeader('Tagesbericht', `#/baustelle/${sid}/tagebuch`);
+  const weather = ['', 'sonnig', 'heiter', 'bewölkt', 'Regen', 'Schnee', 'Frost', 'Sturm', 'Innenarbeiten'];
+  main().innerHTML = `<div class="card">
+    <div class="grid2">
+      <label class="fld"><span>Datum</span><input type="date" data-inp="e" data-k="date" value="${esc(e.date)}"></label>
+      <label class="fld"><span>Arbeitsstunden</span><div class="unit"><input data-inp="e" data-k="hours" inputmode="decimal" value="${esc(e.hours)}"><i>h</i></div></label>
+    </div>
+    <label class="fld"><span>Personal</span><input data-inp="e" data-k="staff" value="${esc(e.staff)}" placeholder="z. B. S. Endres, M. Becker" autocomplete="off"></label>
+    <label class="fld"><span>Wetter</span><input data-inp="e" data-k="weather" value="${esc(e.weather)}" list="wx" placeholder="z. B. bewölkt, 4 °C" autocomplete="off">
+      <datalist id="wx">${weather.filter(Boolean).map(w => `<option value="${w}">`).join('')}</datalist></label>
+    <label class="fld"><span>Ausgeführte Arbeiten</span><textarea data-inp="e" data-k="work" rows="6" placeholder="Was wurde heute gemacht?">${esc(e.work)}</textarea></label>
+    <label class="fld"><span>Verbautes Material</span><textarea data-inp="e" data-k="material" rows="3">${esc(e.material)}</textarea></label>
+    <label class="fld"><span>Besonderheiten / Behinderungen / Anordnungen</span><textarea data-inp="e" data-k="issues" rows="3">${esc(e.issues)}</textarea></label>
+  </div>
+  <div class="card">
+    <h2>Fotos <span class="sp"></span><label class="btn sm primary">${I.cam} Foto<input type="file" accept="image/*" multiple hidden id="phIn"></label></h2>
+    <div class="photos" id="phList"></div>
+    <p class="muted small" style="margin:0">Fotos werden verkleinert (max. 1280 px) und lokal gespeichert.</p>
+  </div>
+  <p class="muted small" id="saveState">Wird automatisch gespeichert.</p>
+  <button class="btn danger" data-act="delEntry">${I.trash} Tagesbericht löschen</button>`;
+
+  const persist = async () => {
+    const fresh = await DB.get(sid); const idx = fresh.diary.findIndex(x => x.id === eid);
+    if (idx < 0) return; fresh.diary[idx] = e; await DB.put(fresh);
+    $('#saveState') && ($('#saveState').textContent = 'Gespeichert ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }));
+  };
+  const saveDeb = debounce(persist, 500);
+  INP.e = el => { e[el.dataset.k] = el.value; saveDeb(); };
+  function renderPhotos() {
+    $('#phList').innerHTML = e.photos.map((p, i) => `<div class="ph"><img src="${p}" data-act="viewPh" data-i="${i}" alt="Foto ${i + 1}"><button data-act="delPh" data-i="${i}" aria-label="Foto löschen">×</button></div>`).join('');
+  }
+  renderPhotos();
+  $('#phIn').addEventListener('change', async ev => {
+    const files = [...ev.target.files]; if (!files.length) return;
+    toast('Fotos werden verarbeitet …');
+    for (const f of files) { try { e.photos.push(await shrinkImage(f)); } catch (err) { toast(err.message); } }
+    ev.target.value = ''; renderPhotos(); await persist(); toast(files.length + ' Foto(s) hinzugefügt');
+  });
+  ACT.viewPh = d => showImage(e.photos[d.i]);
+  ACT.delPh = async d => { if (await confirmDlg('Foto löschen?', 'Dieses Foto aus dem Tagesbericht entfernen?')) { e.photos.splice(d.i, 1); renderPhotos(); persist(); } };
+  ACT.delEntry = async () => {
+    if (!await confirmDlg('Tagesbericht löschen?', `Bericht vom ${fmtDate(e.date)} löschen?`)) return;
+    const fresh = await DB.get(sid); fresh.diary = fresh.diary.filter(x => x.id !== eid); await DB.put(fresh);
+    location.hash = `#/baustelle/${sid}/tagebuch`;
+  };
+}
+
+/* =========================================================
+   EINSTELLUNGEN
+   ========================================================= */
+async function viewSettings() {
+  setTab('');
+  setHeader('Einstellungen', '#/kabel');
+  const all = await DB.all();
+  let est = '';
+  try { const e = await navigator.storage.estimate(); est = `${fmt(e.usage / 1048576, 1)} MB belegt`; } catch {}
+  const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
+  main().innerHTML = `
+  <div class="card"><h2>Mein Name</h2>
+    <input id="myName" value="${esc(LS.get('name', ''))}" placeholder="z. B. Sebastian E." autocomplete="off">
+    <p class="muted small" style="margin:6px 0 0">Wird in neuen Tagesberichten als Personal/Verfasser vorgeschlagen, bei erledigten To-Dos vermerkt und beim Teilen mitgeschickt.</p></div>
+  <div class="card"><h2>Datensicherung</h2>
+    <p class="muted small" style="margin-top:0">${all.filter(x => x.type === 'cable').length} Kabelprojekte · ${all.filter(x => x.type === 'site').length} Baustellen${est ? ' · ' + est : ''}${persisted ? ' · dauerhaft gespeichert' : ''}</p>
+    <div class="btns">
+      <button class="btn" data-act="backup">${I.share} Alles sichern / teilen</button>
+      <button class="btn" data-act="imp">${I.imp} Datei importieren</button>
+    </div>
+    <div class="note">Alle Daten liegen nur auf diesem Gerät. Wenn du den Browser-Speicher löschst oder die App deinstallierst, sind sie weg – sichere regelmäßig.</div></div>
+  <div class="card"><h2>So funktioniert das Teilen</h2>
+    <p class="small" style="margin:0">Über das Teilen-Symbol schickst du ein Kabelprojekt oder eine Baustelle als <b>Link</b> oder <b>Datei</b> (z.&nbsp;B. per WhatsApp, Mail). Der Kollege öffnet den Link bzw. tippt in seiner App auf <b>Importieren</b> und wählt die Datei. Gibt es das Projekt schon, kann er überschreiben oder eine Kopie anlegen.</p></div>
+  <p class="muted small" style="text-align:center">Elektro Toolbox ${APP_VERSION}</p>`;
+  $('#myName').addEventListener('input', debounce(e => { LS.set('name', e.target.value.trim()); toast('Gespeichert'); }, 600));
+  ACT.imp = pickImportFile;
+  ACT.backup = async () => { const items = await DB.all(); if (!items.length) return toast('Noch keine Daten vorhanden'); shareFile(makePackage('backup', items), 'Elektro-Toolbox-Sicherung_' + todayISO(), 'Elektro Toolbox Sicherung'); };
+}
+
+/* ---------- Start ---------- */
+(async () => {
+  try { await DB.open(); }
+  catch { main().innerHTML = '<div class="card bad">Speicher (IndexedDB) nicht verfügbar. Bitte nicht im privaten Modus öffnen.</div>'; return; }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
+  window.addEventListener('hashchange', route);
+  route();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
