@@ -28,7 +28,7 @@ header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text
 header .ib{color:var(--hdr-fg)}
 main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600}
+nav.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a.on{color:var(--fg)}
 nav.tabs a.on svg{color:var(--acc);filter:drop-shadow(0 0 0 var(--acc))}
@@ -119,6 +119,40 @@ dialog.img img{display:block;max-width:96vw;max-height:88vh}
 .note{font-size:13px;color:var(--muted);border-left:3px solid var(--acc);padding:6px 10px;margin:10px 0;background:var(--chip);border-radius:0 8px 8px 0}
 .entry h4{margin:0}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.fgrid>.full{grid-column:1/-1}
+.fsec{grid-column:1/-1;margin:4px 0 10px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+.seg.sm a,.seg.sm button{font-size:13px;padding:9px 1px}
+.badge.ok{color:var(--ok)}.badge.bad{color:var(--bad)}.badge.warn{color:var(--warn)}
+.xchk{margin-top:8px;font-size:13px;line-height:1.5;border-radius:8px;padding:6px 9px;background:var(--chip);cursor:pointer;border-left:3px solid var(--line)}
+.xchk.ok{border-left-color:var(--ok)}.xchk.bad{border-left-color:var(--bad)}.xchk.warn{border-left-color:var(--warn)}
+.mv{display:inline-flex;gap:4px;align-items:center;font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--chip);margin:4px 4px 0 0;font-variant-numeric:tabular-nums}
+.mv.ok{color:var(--ok)}.mv.bad{color:var(--bad);font-weight:700}.mv.warn{color:var(--warn)}
+.tri{display:flex;gap:4px;flex:none}
+.tri button{width:40px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-weight:800;font-size:16px;cursor:pointer}
+.tri button.on.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.tri button.on.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.tri button.on.na{background:var(--muted);color:var(--card);border-color:var(--muted)}
+.cnt{display:flex;align-items:center;gap:6px;flex:none}
+.cnt button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font-size:20px;font-weight:700;cursor:pointer}
+.cnt b{min-width:30px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
+.photos .ph button.mk{right:auto;left:4px;font-size:14px}
+dialog.pe{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;background:#111;color:#fff;margin:0;padding:0;overflow:hidden}
+.pe-wrap{display:flex;flex-direction:column;height:100%}
+.pe-bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;padding-top:calc(8px + env(safe-area-inset-top));align-items:center;background:#1d232b}
+.pe-bar button{min-width:40px;height:40px;border-radius:10px;border:1px solid #3a434d;background:#262d35;color:#fff;font:inherit;font-weight:700;font-size:17px;padding:0 10px;cursor:pointer}
+.pe-bar button.on{outline:3px solid var(--acc);outline-offset:1px}
+.pe-bar .sw{width:32px;min-width:32px;height:32px;border-radius:50%;padding:0;border:2px solid #555}
+.pe-bar .txtb{font-size:15px}
+.pe-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px}
+.pe-stage canvas{max-width:100%;max-height:100%;touch-action:none;background:#000}
+.zones svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+table.k{width:100%;border-collapse:collapse;font-size:14px}
+table.k td,table.k th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.k th{color:var(--muted);font-size:12.5px}
+table.k td:first-child{white-space:nowrap}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid rgba(127,127,127,.5);margin-right:5px}
+.kb ul{margin:6px 0;padding-left:20px}.kb li{margin:3px 0}.kb h4{margin:12px 0 4px;font-size:14px}
 #print{display:none}
 @media print{
   body{background:#fff;color:#000}
@@ -131,6 +165,10 @@ dialog.img img{display:block;max-width:96vw;max-height:88vh}
   #print .pp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   #print .pp img{width:30%;max-height:160px;object-fit:cover;border:1px solid #ccc}
   #print table{border-collapse:collapse;width:100%}
+  #print .m td,#print .m th{font-size:8.5pt;padding:3px 4px}
+  #print .hd th{background:#eee;width:17%}
+  #print .bad{color:#c00;font-weight:700}
+  #print .ok{color:#080}
   #print td,#print th{border:1px solid #bbb;padding:4px 6px;text-align:left;font-size:10pt}
 }
 </style>
@@ -148,6 +186,7 @@ dialog.img img{display:block;max-width:96vw;max-height:88vh}
   <a href="#/formeln" data-tab="formeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>Formeln</a>
   <a href="#/querschnitt" data-tab="querschnitt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><circle cx="12" cy="15.5" r="2"/></svg>Querschnitt</a>
   <a href="#/baustelle" data-tab="baustelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Baustelle</a>
+  <a href="#/wissen" data-tab="wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Wissen</a>
 </nav>
 <div id="toast"></div>
 <div id="print"></div>
@@ -163,7 +202,7 @@ dialog.img img{display:block;max-width:96vw;max-height:88vh}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -242,15 +281,17 @@ function openDialog(inner, onClose) {
   d.showModal();
   return d;
 }
-function formDialog({ title, fields, ok = 'Speichern', del = false, html = '' }) {
+function formDialog({ title, fields, ok = 'Speichern', del = false, html = '', more = [] }) {
   return new Promise(res => {
-    const d = openDialog(`<form method="dialog"><h3>${esc(title)}</h3>${html}${fields.map(fieldHtml).join('')}
-      <div class="dlg-btns"><button value="ok" class="btn primary">${esc(ok)}</button><button value="cancel" formnovalidate class="btn">Abbrechen</button>${del ? '<button value="del" formnovalidate class="btn danger">Löschen</button>' : ''}</div></form>`,
+    const d = openDialog(`<form method="dialog"><h3>${esc(title)}</h3>${html}<div class="fgrid">${fields.map(f => f.type === 'section' ? `<div class="fsec">${esc(f.label)}</div>` : `<div class="${f.half ? '' : 'full'}">${fieldHtml(f)}</div>`).join('')}</div>
+      <div class="dlg-btns"><button value="ok" class="btn primary">${esc(ok)}</button>${more.map(([v, l]) => `<button value="${v}" class="btn">${esc(l)}</button>`).join('')}<button value="cancel" formnovalidate class="btn">Abbrechen</button>${del ? '<button value="del" formnovalidate class="btn danger">Löschen</button>' : ''}</div></form>`,
       d => {
         if (d.returnValue === 'del') return res({ __del: true });
-        if (d.returnValue !== 'ok') return res(null);
+        const btn = more.find(([v]) => v === d.returnValue);
+        if (d.returnValue !== 'ok' && !btn) return res(null);
         const out = {};
-        fields.forEach(f => { const el = d.querySelector(`[name="${f.name}"]`); out[f.name] = f.type === 'checkbox' ? el.checked : el.value; });
+        fields.forEach(f => { if (f.type === 'section') return; const el = d.querySelector(`[name="${f.name}"]`); out[f.name] = f.type === 'checkbox' ? el.checked : el.value; });
+        if (btn) out.__btn = btn[0];
         res(out);
       });
     const first = d.querySelector('input:not([type=hidden]),textarea');
@@ -387,9 +428,11 @@ async function route() {
     case 'querschnitt': viewXsec(); break;
     case 'baustelle':
       if (p[2] === 'eintrag') await viewDiaryEntry(p[1], p[3]);
+      else if (p[2] === 'pruefung' && p[3]) await viewTest(p[1], p[3]);
       else if (p[1]) await viewSite(p[1], p[2] || 'tagebuch');
       else await viewSiteList();
       break;
+    case 'wissen': viewKnowledge(); break;
     case 'einstellungen': await viewSettings(); break;
     default: location.hash = '#/kabel';
   }
@@ -406,6 +449,51 @@ function cableCalc(p) {
   const total = (p.cables || []).reduce((a, c) => a + len(c), 0);
   return { segMap, len, total };
 }
+/* Querschnittsprüfung je Kabel (nutzt calcXsec aus dem Querschnittsrechner) */
+const XS_DEF = { va: 'C', temp: 30, n: 1, arr: 'bundle', du: 3, zv: 0.35 };
+function parseCableType(t) {
+  const m = [...String(t || '').matchAll(/(\d+)\s*[xX×]\s*(?:\d+\s*[xX×]\s*)?(\d+(?:[.,]\d+)?)/g)];
+  if (!m.length) return null;
+  const l = m[m.length - 1];
+  return { cores: +l[1], A: num(l[2]), al: /^\s*NA/i.test(t) };
+}
+function cableCheck(p, c, L) {
+  if (!c.netz || !(num(c.pkw) > 0)) return null;
+  const xs = Object.assign({}, XS_DEF, p.xs || {});
+  const pt = parseCableType(c.ctype);
+  const i = { netz: c.netz, p: num(c.pkw), cos: num(c.cos) > 0 && num(c.cos) <= 1 ? num(c.cos) : 1, len: L, typ: c.ptyp || 'B', in: +c.pin || 16,
+    mat: pt && pt.al ? 'al' : 'cu', va: xs.va, temp: +xs.temp, n: +xs.n || 1, arr: xs.arr, du: +xs.du, zv: +xs.zv || 0, ia: NaN, chk: true };
+  if (i.typ === 'gG' && i.in > 32) i.ia = GG_IA5[i.in] ?? NaN;
+  if (!(L > 0)) return { i, err: 'keine Länge (Teilstrecken zuordnen)', status: 'warn' };
+  const r = calcXsec(i);
+  const row = pt ? r.rows.find(x => Math.abs(x.A - pt.A) < 1e-6) : null;
+  const ibOk = r.Ib <= i.in;
+  let status = 'ok';
+  if (!row) status = 'warn';
+  else if (!row.ok || !ibOk) status = 'bad';
+  else if (row.okIk === null) status = 'warn';
+  if (!ibOk) status = 'bad';
+  return { i, r, row, pt, ibOk, status };
+}
+function cableCheckHtml(ck, ci) {
+  if (!ck) return '';
+  const { i } = ck;
+  const head = `⚡ ${i.typ === 'gG' ? 'gG ' : i.typ}${i.in} A · ${fmt(i.p, 2)} kW${ck.r ? ` · Ib ${fmt(ck.r.Ib, 1)} A` : ''}`;
+  const ic = ck.status === 'ok' ? '✓' : ck.status === 'bad' ? '✗' : '!';
+  if (ck.err) return `<div class="xchk warn"><b class="warn">!</b> ${head}<br>${ck.err}</div>`;
+  const { r, row, pt } = ck, parts = [];
+  if (!ck.ibOk) parts.push(`<span class="bad">Ib &gt; In</span>`);
+  if (!row) parts.push(`<span class="warn">${pt ? fmt(pt.A, 1) + ' mm² nicht in Tabelle' : 'Querschnitt im Kabeltyp nicht erkennbar'}</span>`);
+  else {
+    parts.push(`${fmt(pt.A, 1)} mm²`);
+    parts.push(`<span class="${row.okDU ? '' : 'bad'}">ΔU ${fmt(row.dUp, 2)} %</span>`);
+    parts.push(`<span class="${row.okIz ? '' : 'bad'}">Iz ${fmt(row.Iz, 1)} A</span>`);
+    parts.push(`<span class="${row.okIk === false ? 'bad' : row.okIk === null ? 'warn' : ''}">Ik ${fmt(row.Ik, 0)} A${row.okIk === null ? ' (Ia?)' : ''}</span>`);
+  }
+  const rec = ck.status !== 'ok' && (!row || !row.ok || !ck.ibOk) ? (r.rec && (!row || r.rec.A !== row.A) ? ` → <b>empfohlen ${fmt(r.rec.A, 1)} mm²</b>` : !r.rec ? ' → <b class="bad">kein Querschnitt reicht</b>' : '') : '';
+  return `<div class="xchk ${ck.status}" data-act="toXs" data-c="${ci}"><b class="${ck.status}">${ic}</b> ${head}<br>${parts.join(' · ')}${rec}</div>`;
+}
+
 async function viewCableList() {
   setHeader('Kabelwege', null, `<button class="ib" data-act="imp" aria-label="Importieren">${I.imp}</button>`);
   const list = await DB.all('cable');
@@ -440,6 +528,8 @@ async function viewCableProject(id) {
   const res = 1 + (+p.reserve || 0) / 100;
   const mat = {};
   p.cables.forEach(c => { const k = (c.ctype || '').trim() || 'ohne Kabeltyp'; mat[k] = (mat[k] || 0) + len(c); });
+  const checks = p.cables.map(c => cableCheck(p, c, len(c)));
+  const nBad = checks.filter(x => x && x.status === 'bad').length;
 
   setHeader(p.name, '#/kabel', `<button class="ib" data-act="share" aria-label="Teilen">${I.share}</button>`);
   main().innerHTML = `
@@ -454,7 +544,7 @@ async function viewCableProject(id) {
   </div>
 
   <div class="card">
-    <h2>Kabel <span class="sp"></span><button class="btn sm primary" data-act="addCable">${I.plus} Kabel</button></h2>
+    <h2>Kabel ${nBad ? `<span class="badge bad">${nBad} Problem${nBad > 1 ? 'e' : ''}</span>` : ''}<span class="sp"></span><button class="btn sm primary" data-act="addCable">${I.plus} Kabel</button></h2>
     ${p.cables.length ? p.cables.map((c, ci) => `
       <div class="list-item" style="display:block">
         <div class="row">
@@ -463,6 +553,7 @@ async function viewCableProject(id) {
         </div>
         ${c.from || c.to || c.room || c.prio ? `<div class="small" style="margin-top:2px">${c.prio ? `<span class="prio ${c.prio === '1' ? 'h' : c.prio === '2' ? 'm' : 'l'}"></span>` : ''}${esc(c.from || '…')} → ${esc(c.to || '…')}${c.room ? ` <span class="muted">· ${esc(c.room)}</span>` : ''}</div>` : ''}
         ${c.desc ? `<div class="muted small" style="white-space:pre-line;margin-top:2px">${esc(c.desc)}</div>` : ''}
+        ${cableCheckHtml(checks[ci], ci)}
         <div class="chips">
           ${(c.segs || []).map((sid, i) => segMap[sid] ? `<span class="chip">${esc(segMap[sid].name)} · ${fmt(+segMap[sid].length, 2)} m<button data-act="remSeg" data-c="${ci}" data-i="${i}" aria-label="Entfernen">×</button></span>` : '').join('')}
           ${+c.extra ? `<span class="chip extra">Zuschlag · ${fmt(+c.extra, 2)} m</span>` : ''}
@@ -514,13 +605,20 @@ async function viewCableProject(id) {
   const cableForm = (c = {}) => [
     { name: 'name', label: 'Kabelnummer / Bezeichnung', value: c.name, req: true, ph: 'z. B. K-001' },
     { name: 'ctype', label: 'Kabeltyp', value: c.ctype, list: 'cableTypes', ph: 'z. B. NYM-J 3x1,5' },
-    { name: 'from', label: 'Von', value: c.from, ph: 'z. B. UV EG' },
-    { name: 'to', label: 'Nach', value: c.to, ph: 'z. B. Steckdose Küche Arbeitsplatte' },
-    { name: 'room', label: 'Raum', value: c.room, ph: 'z. B. Küche' },
-    { name: 'prio', label: 'Priorität', type: 'select', value: c.prio ?? '', options: [['', '– keine –'], ['1', '1 = zuerst'], ['2', '2 = normal'], ['3', '3 = später']] },
+    { name: 'from', label: 'Von', value: c.from, ph: 'z. B. UV EG', half: true },
+    { name: 'to', label: 'Nach', value: c.to, ph: 'z. B. Steckdose Küche', half: true },
+    { name: 'room', label: 'Raum', value: c.room, ph: 'z. B. Küche', half: true },
+    { name: 'prio', label: 'Priorität', type: 'select', value: c.prio ?? '', half: true, options: [['', '– keine –'], ['1', '1 = zuerst'], ['2', '2 = normal'], ['3', '3 = später']] },
     { name: 'desc', label: 'Beschreibung', type: 'textarea', rows: 3, value: c.desc, ph: 'z. B. Steckdosenkreis Arbeitsplatte, Schlitz links neben Fenster' },
-    { name: 'extra', label: 'Zuschlag für dieses Kabel (Anschluss, Schlaufe …)', value: c.extra ? fmtIn(+c.extra) : '', im: 'decimal', unit: 'm', ph: '0' }];
-  const applyCable = (c, r) => Object.assign(c, { name: r.name.trim(), ctype: r.ctype.trim(), from: r.from.trim(), to: r.to.trim(), room: r.room.trim(), prio: r.prio, desc: r.desc.trim(), extra: num(r.extra) || 0 });
+    { name: 'extra', label: 'Zuschlag für dieses Kabel (Anschluss, Schlaufe …)', value: c.extra ? fmtIn(+c.extra) : '', im: 'decimal', unit: 'm', ph: '0' },
+    { type: 'section', label: 'Querschnittsprüfung (optional)' },
+    { name: 'netz', label: 'Stromkreis', type: 'select', half: true, value: c.netz ?? '', options: [['', '– keine –'], ['1', '1~ 230 V'], ['3', '3~ 400 V']] },
+    { name: 'pkw', label: 'Leistung', half: true, value: c.pkw ?? '', im: 'decimal', unit: 'kW' },
+    { name: 'ptyp', label: 'Schutzorgan', type: 'select', half: true, value: c.ptyp || 'B', options: [['B', 'LS B'], ['C', 'LS C'], ['D', 'LS D'], ['gG', 'gG']] },
+    { name: 'pin', label: 'Nennstrom', type: 'select', half: true, value: String(c.pin || '16'), options: IN_LIST.map(x => [String(x), x + ' A']) },
+    { name: 'cos', label: 'cos φ', half: true, value: c.cos ?? '1', im: 'decimal' }];
+  const applyCable = (c, r) => Object.assign(c, { name: r.name.trim(), ctype: r.ctype.trim(), from: r.from.trim(), to: r.to.trim(), room: r.room.trim(), prio: r.prio, desc: r.desc.trim(), extra: num(r.extra) || 0,
+    netz: r.netz, pkw: r.pkw.trim(), ptyp: r.ptyp, pin: r.pin, cos: r.cos.trim() });
   const nextNo = () => { const n = p.cables.map(c => (c.name.match(/^K-(\d+)$/i) || [])[1]).filter(Boolean).map(Number); return 'K-' + String((n.length ? Math.max(...n) : 0) + 1).padStart(3, '0'); };
   ACT.addCable = async () => {
     const r = await formDialog({ title: 'Neues Kabel', ok: 'Anlegen', fields: cableForm({ name: nextNo() }) }); if (!r) return;
@@ -541,6 +639,11 @@ async function viewCableProject(id) {
     p.cables.splice(+d.c + 1, 0, c); save(); toast('Kabel dupliziert');
   };
   ACT.excel = () => exportKabelzugliste(p);
+  ACT.toXs = d => {
+    const ck = checks[d.c]; if (!ck || !ck.i) return; const i = ck.i;
+    LS.set('xs', { netz: i.netz, p: fmtIn(i.p), cos: fmtIn(i.cos), len: fmtIn(i.len), typ: i.typ, in: String(i.in), mat: i.mat, va: i.va, temp: fmtIn(i.temp), n: String(i.n), arr: i.arr, du: fmtIn(i.du), chk: true, zv: fmtIn(i.zv), ia: '' });
+    location.hash = '#/querschnitt';
+  };
   ACT.remSeg = d => { p.cables[d.c].segs.splice(d.i, 1); save(); };
   ACT.pickSeg = d => pickSegments(+d.c);
 
@@ -568,10 +671,21 @@ async function viewCableProject(id) {
   }
 
   ACT.editProj = async () => {
+    const xs = Object.assign({}, XS_DEF, p.xs || {});
     const r = await formDialog({ title: 'Projekt bearbeiten', fields: [
       { name: 'name', label: 'Projektname', value: p.name, req: true },
-      { name: 'reserve', label: 'Zuschlag für Verschnitt', value: fmtIn(+p.reserve || 0), im: 'decimal', unit: '%' }] });
-    if (!r) return; p.name = r.name.trim(); p.reserve = num(r.reserve) || 0; save();
+      { name: 'reserve', label: 'Zuschlag für Verschnitt', value: fmtIn(+p.reserve || 0), im: 'decimal', unit: '%' },
+      { type: 'section', label: 'Vorgaben für die Querschnittsprüfung' },
+      { name: 'va', label: 'Verlegeart', type: 'select', value: xs.va, options: Object.entries(VA_TXT) },
+      { name: 'temp', label: 'Umgebungstemperatur', half: true, value: fmtIn(xs.temp), im: 'decimal', unit: '°C' },
+      { name: 'n', label: 'Stromkreise gehäuft', half: true, value: String(xs.n), im: 'numeric' },
+      { name: 'arr', label: 'Anordnung bei Häufung', type: 'select', value: xs.arr, options: [['bundle', 'Gebündelt / im Rohr / im Kanal'], ['wall', 'Einlagig auf Wand, sich berührend']] },
+      { name: 'du', label: 'Max. Spannungsfall', half: true, value: fmtIn(xs.du), im: 'decimal', unit: '%' },
+      { name: 'zv', label: 'Vorimpedanz Zv', half: true, value: fmtIn(xs.zv), im: 'decimal', unit: 'Ω' }] });
+    if (!r) return; p.name = r.name.trim(); p.reserve = num(r.reserve) || 0;
+    const T = num(r.temp);
+    p.xs = { va: r.va, temp: isFinite(T) && T <= 60 ? T : 30, n: Math.max(1, Math.round(num(r.n) || 1)), arr: r.arr, du: num(r.du) > 0 ? num(r.du) : 3, zv: num(r.zv) >= 0 ? num(r.zv) : 0.35 };
+    save();
   };
   ACT.delProj = async () => { if (await confirmDlg('Projekt löschen?', `„${p.name}“ mit allen Strecken und Kabeln löschen? Das kann nicht rückgängig gemacht werden.`)) { await DB.del(p.id); location.hash = '#/kabel'; } };
   ACT.copyMat = () => {
@@ -806,6 +920,16 @@ function viewFormulas() {
       <label class="fld"><span>Strompreis</span>${u('ct', 'ct/kWh', 'value="35"')}</label>
     </div>
     <div class="res" id="enRes"></div>`)}
+
+  ${card('fill', 'Rohr- &amp; Kanalfüllung', 'Passen die Leitungen ins Rohr oder in den Kanal?', `
+    <div class="seg" id="fillKind"><button data-v="rohr">Rohr</button><button data-v="kanal">Kabelkanal</button></div>
+    <div id="fillBox"></div>
+    <div id="fillRows"></div>
+    <button class="btn sm" data-act="fillAdd" style="margin:2px 0 10px">${I.plus} Leitung</button>
+    <div class="res" id="fillRes"></div>
+    <div class="formula">Füllgrad = Σ Leitungsquerschnitte (π·d²/4) / Innenquerschnitt. Richtwerte: Rohr 53 % (1 Leitung), 31 % (2), 40 % (ab 3) · Kanal 60 %. Außen-Ø und Rohr-Innen-Ø sind typische Werte – Herstellerangaben haben Vorrang.</div>`)}
+
+  ${card('unit', 'Einheiten umrechnen', 'AWG ↔ mm², kW ↔ PS, kVA ↔ A, Zoll, °F …', `<div id="unitBox"></div>`)}
   `;
   $$('details.calc-card').forEach(d => d.addEventListener('toggle', () => LS.set('fopen', $$('details.calc-card[open]').map(x => x.dataset.id))));
 
@@ -905,7 +1029,146 @@ function viewFormulas() {
     }
     root.addEventListener('input', calc); calc();
   }
+  // Rohr- & Kanalfüllung
+  { const root = $('#f-fill');
+    const st = Object.assign({ kind: 'rohr', art: 'flex', size: 'M25', di: '', w: '40', h: '40', lim: '60', rows: [{ t: 'NYM-J 3x1,5', n: '3', d: '' }] }, LS.get('fill', {}));
+    const typeOpts = Object.keys(CABLE_OD).map(k => `<option value="${esc(k)}">${esc(k)} (≈ ${fmt(CABLE_OD[k], 1)} mm)</option>`).join('') + '<option value="_">Eigener Außen-Ø</option>';
+    function renderBox() {
+      $$('#fillKind button').forEach(b => b.classList.toggle('on', b.dataset.v === st.kind));
+      $('#fillBox').innerHTML = st.kind === 'rohr'
+        ? `<div class="grid2"><label class="fld"><span>Rohrart</span><select data-f="art"><option value="flex" ${st.art === 'flex' ? 'selected' : ''}>Flexrohr (Wellrohr)</option><option value="starr" ${st.art === 'starr' ? 'selected' : ''}>Steckrohr (starr)</option></select></label>
+           <label class="fld"><span>Größe</span><select data-f="size">${Object.keys(TUBE_ID.flex).map(k => `<option ${k === st.size ? 'selected' : ''}>${k}</option>`).join('')}<option value="_" ${st.size === '_' ? 'selected' : ''}>eigener Innen-Ø</option></select></label></div>
+           ${st.size === '_' ? `<label class="fld"><span>Innen-Ø</span><div class="unit"><input data-f="di" inputmode="decimal" value="${esc(st.di)}"><i>mm</i></div></label>` : ''}`
+        : `<div class="grid3"><label class="fld"><span>Breite innen</span><div class="unit"><input data-f="w" inputmode="decimal" value="${esc(st.w)}"><i>mm</i></div></label>
+           <label class="fld"><span>Höhe innen</span><div class="unit"><input data-f="h" inputmode="decimal" value="${esc(st.h)}"><i>mm</i></div></label>
+           <label class="fld"><span>Max. Füllung</span><div class="unit"><input data-f="lim" inputmode="decimal" value="${esc(st.lim)}"><i>%</i></div></label></div>`;
+    }
+    function renderRows() {
+      $('#fillRows').innerHTML = st.rows.map((r, i) => `<div class="row" style="gap:6px;margin-bottom:8px">
+        <select data-r="${i}" data-rf="t" class="grow" aria-label="Leitung">${typeOpts}</select>
+        ${r.t === '_' ? `<div class="unit" style="width:88px;flex:none"><input data-r="${i}" data-rf="d" inputmode="decimal" value="${esc(r.d)}" placeholder="Ø" aria-label="Außendurchmesser"><i>mm</i></div>` : ''}
+        <div class="unit" style="width:72px;flex:none"><input data-r="${i}" data-rf="n" inputmode="numeric" value="${esc(r.n)}" aria-label="Anzahl"><i>×</i></div>
+        <button class="ib" data-act="fillDel" data-i="${i}" aria-label="Entfernen">${I.trash}</button></div>`).join('');
+      $$('#fillRows select').forEach((s, i) => { s.value = st.rows[i].t; });
+    }
+    function calc() {
+      LS.set('fill', st);
+      let nTot = 0, aTot = 0, dMax = 0;
+      st.rows.forEach(r => { const d = r.t === '_' ? num(r.d) : CABLE_OD[r.t]; const n = Math.round(num(r.n)); if (!(d > 0) || !(n > 0)) return; nTot += n; aTot += n * Math.PI * d * d / 4; dMax = Math.max(dMax, d); });
+      const out = $('#fillRes');
+      if (!nTot) { out.innerHTML = '<span class="muted small">Leitungen eingeben …</span>'; return; }
+      const head = ['Leitungen', `${nTot} Stk. · Σ ${fmt(aTot, 0)} mm²`];
+      if (st.kind === 'rohr') {
+        const lim = nTot === 1 ? 53 : nTot === 2 ? 31 : 40;
+        const di = st.size === '_' ? num(st.di) : TUBE_ID[st.art][st.size];
+        if (!(di > 0)) { out.innerHTML = '<span class="muted small">Innen-Ø eingeben …</span>'; return; }
+        const A = Math.PI * di * di / 4, f = aTot / A * 100, ok = f <= lim && dMax < di;
+        const fit = Object.entries(TUBE_ID[st.art]).find(([, d]) => aTot / (Math.PI * d * d / 4) * 100 <= lim && dMax < d);
+        out.innerHTML = R([head, ['Innenquerschnitt Rohr', `Ø ${fmt(di, 1)} mm = ${fmt(A, 0)} mm²`],
+          ['Füllgrad', `<span class="${ok ? 'ok' : 'bad'}">${fmt(f, 0)} % ${ok ? '✓' : '✗'} (max. ${lim} %)</span>`],
+          ['Kleinstes passendes Rohr', fit ? `${fit[0]} ${st.art === 'flex' ? 'Flexrohr' : 'Steckrohr'}` : '<span class="bad">größer als M63</span>']]);
+      } else {
+        const w = num(st.w), h = num(st.h), lim = num(st.lim) > 0 ? num(st.lim) : 60;
+        if (!(w > 0 && h > 0)) { out.innerHTML = '<span class="muted small">Kanalmaße eingeben …</span>'; return; }
+        const A = w * h, f = aTot / A * 100, ok = f <= lim && dMax <= Math.min(w, h);
+        out.innerHTML = R([head, ['Innenquerschnitt Kanal', `${fmt(w, 0)} × ${fmt(h, 0)} mm = ${fmt(A, 0)} mm²`],
+          ['Füllgrad', `<span class="${ok ? 'ok' : 'bad'}">${fmt(f, 0)} % ${ok ? '✓' : '✗'} (max. ${fmt(lim, 0)} %)</span>`],
+          ['Nötiger Innenquerschnitt', `≥ ${fmt(aTot / (lim / 100), 0)} mm²`]])
+          + (dMax > Math.min(w, h) ? `<div class="bad small">Dickste Leitung (Ø ${fmt(dMax, 1)} mm) passt nicht in den Kanal.</div>` : '');
+      }
+    }
+    $('#fillKind').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.kind = b.dataset.v; renderBox(); calc(); });
+    const onEdit = e => {
+      const el = e.target;
+      if (el.dataset.f) { st[el.dataset.f] = el.value; if (e.type === 'change' && (el.dataset.f === 'size' || el.dataset.f === 'art')) renderBox(); }
+      else if (el.dataset.rf) { st.rows[+el.dataset.r][el.dataset.rf] = el.value; if (e.type === 'change' && el.dataset.rf === 't') renderRows(); }
+      else return;
+      calc();
+    };
+    root.addEventListener('input', onEdit); root.addEventListener('change', onEdit);
+    ACT.fillAdd = () => { const last = st.rows[st.rows.length - 1]; st.rows.push({ t: last ? last.t : 'NYM-J 3x1,5', n: '1', d: '' }); renderRows(); calc(); };
+    ACT.fillDel = d => { st.rows.splice(+d.i, 1); renderRows(); calc(); };
+    renderBox(); renderRows(); calc();
+  }
+  // Einheiten
+  { const root = $('#f-unit');
+    const awgParse = s => { s = String(s).trim(); let m; if ((m = s.match(/^(\d)\s*\/\s*0$/))) return 1 - (+m[1]); if (/^0+$/.test(s)) return 1 - s.length; const n = num(s); return Number.isInteger(n) && n >= -3 && n <= 40 ? n : NaN; };
+    const awgD = n => 0.127 * Math.pow(92, (36 - n) / 39);
+    const awgFmt = n => n <= 0 ? `${1 - n}/0` : String(n);
+    const NORM = [0.5, 0.75, 1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+    let kPh = '3', kU = 400;
+    const K = () => kPh === '3' ? Math.sqrt(3) : 1;
+    const id = x => x;
+    const G = [
+      { t: 'Drahtquerschnitt AWG ↔ mm²', f: [
+        { k: 'awg', l: 'AWG', u: '', raw: true, to: n => Math.PI / 4 * awgD(n) ** 2, from: a => awgFmt(Math.round(36 - 39 * Math.log(Math.sqrt(4 * a / Math.PI) / 0.127) / Math.log(92))) },
+        { k: 'mm2', l: 'Querschnitt', u: 'mm²', to: id, from: id },
+        { k: 'dia', l: 'Ø (eindrähtig)', u: 'mm', to: d => Math.PI * d * d / 4, from: a => Math.sqrt(4 * a / Math.PI) }],
+        info: a => { const n = NORM.find(x => x >= a * 0.97); return n ? `Nächster Normquerschnitt: <b>${fmt(n, 2)} mm²</b>` : ''; } },
+      { t: 'Leistung', f: [
+        { k: 'kw', l: 'Kilowatt', u: 'kW', to: id, from: id },
+        { k: 'w', l: 'Watt', u: 'W', to: x => x / 1000, from: x => x * 1000 },
+        { k: 'ps', l: 'Pferdestärke', u: 'PS', to: x => x * 0.73549875, from: x => x / 0.73549875 },
+        { k: 'hp', l: 'Horsepower', u: 'hp', to: x => x * 0.745699872, from: x => x / 0.745699872 }] },
+      { t: 'Scheinleistung ↔ Strom', extra: `<div class="grid2"><label class="fld"><span>Netz</span><select data-u="ph"><option value="3">3~ (√3 · U · I)</option><option value="1">1~ (U · I)</option></select></label>
+          <label class="fld"><span>Spannung</span><div class="unit"><input data-u="U" inputmode="decimal" value="400"><i>V</i></div></label></div>`, f: [
+        { k: 'kva', l: 'Scheinleistung', u: 'kVA', to: id, from: id },
+        { k: 'amp', l: 'Strom', u: 'A', to: a => a * K() * kU / 1000, from: s => s * 1000 / (K() * kU) }] },
+      { t: 'Länge', f: [
+        { k: 'mm', l: 'Millimeter', u: 'mm', to: id, from: id },
+        { k: 'in', l: 'Zoll', u: 'in', to: x => x * 25.4, from: x => x / 25.4 },
+        { k: 'm', l: 'Meter', u: 'm', to: x => x * 1000, from: x => x / 1000 },
+        { k: 'ft', l: 'Fuß', u: 'ft', to: x => x * 304.8, from: x => x / 304.8 }] },
+      { t: 'Temperatur', f: [
+        { k: 'c', l: 'Celsius', u: '°C', to: id, from: id },
+        { k: 'f', l: 'Fahrenheit', u: '°F', to: f => (f - 32) * 5 / 9, from: c => c * 9 / 5 + 32 },
+        { k: 'k', l: 'Kelvin', u: 'K', to: k => k - 273.15, from: c => c + 273.15 }] },
+      { t: 'Energie', f: [
+        { k: 'kwh', l: 'Kilowattstunden', u: 'kWh', to: id, from: id },
+        { k: 'mj', l: 'Megajoule', u: 'MJ', to: x => x / 3.6, from: x => x * 3.6 },
+        { k: 'kcal', l: 'Kilokalorien', u: 'kcal', to: x => x / 859.845, from: x => x * 859.845 }] }
+    ];
+    $('#unitBox').innerHTML = G.map((g, gi) => `<h4 style="margin:${gi ? 14 : 2}px 0 6px;font-size:14px">${g.t}</h4>${g.extra || ''}
+      <div class="grid${g.f.length === 3 ? 3 : 2}">${g.f.map(f => `<label class="fld"><span>${f.l}</span><div class="unit"><input data-g="${gi}" data-k="${f.k}" inputmode="${f.raw ? 'text' : 'decimal'}" autocomplete="off"><i>${f.u}</i></div></label>`).join('')}</div>
+      ${g.info ? `<div class="muted small" id="uinfo${gi}" style="margin:-4px 0 4px"></div>` : ''}`).join('');
+    const inp = (gi, k) => root.querySelector(`[data-g="${gi}"][data-k="${k}"]`);
+    function update(gi) {
+      const g = G[gi]; if (!g.last) return;
+      const src = g.f.find(x => x.k === g.last), el = inp(gi, src.k);
+      const v = src.raw ? awgParse(el.value) : num(el.value);
+      const base = isFinite(v) ? src.to(v) : NaN;
+      g.f.forEach(f => {
+        if (f === src) return;
+        const o = inp(gi, f.k);
+        if (!isFinite(base)) { o.value = ''; o.classList.remove('calc'); return; }
+        const out = f.from(base);
+        o.value = typeof out === 'string' ? out : fmtIn(out); o.classList.add('calc');
+      });
+      if (g.info) $('#uinfo' + gi).innerHTML = isFinite(base) ? g.info(base) : '';
+    }
+    const onU = e => {
+      const el = e.target;
+      if (el.dataset.u === 'ph') { kPh = el.value; root.querySelector('[data-u="U"]').value = kPh === '3' ? '400' : '230'; kU = kPh === '3' ? 400 : 230; update(2); return; }
+      if (el.dataset.u === 'U') { kU = num(el.value); update(2); return; }
+      if (el.dataset.g == null) return;
+      el.classList.remove('calc'); G[+el.dataset.g].last = el.dataset.k; update(+el.dataset.g);
+    };
+    root.addEventListener('input', onU); root.addEventListener('change', e => { if (e.target.dataset.u === 'ph') onU(e); });
+  }
 }
+
+/* Typische Außendurchmesser (mm) – Herstellerangaben schwanken etwa ±1 mm */
+const CABLE_OD = {
+  'NYM-J 3x1,5': 8.5, 'NYM-J 3x2,5': 9.5, 'NYM-J 5x1,5': 10, 'NYM-J 5x2,5': 11, 'NYM-J 5x4': 12.5, 'NYM-J 5x6': 14, 'NYM-J 5x10': 17, 'NYM-J 5x16': 20,
+  'NYM-J 7x1,5': 11, 'NYM-O 2x1,5': 8, 'NYY-J 3x1,5': 11, 'NYY-J 3x2,5': 12, 'NYY-J 5x2,5': 13.5, 'NYY-J 5x6': 16, 'NYY-J 5x10': 19, 'NYY-J 5x16': 21,
+  'H07V-K 1x1,5': 3, 'H07V-K 1x2,5': 3.6, 'H07V-K 1x6': 5.3, 'H07V-K 1x16': 8, 'H07RN-F 3x1,5': 10, 'H07RN-F 5x2,5': 13.5,
+  'J-Y(ST)Y 2x2x0,8': 5, 'J-Y(ST)Y 4x2x0,8': 6, 'J-Y(ST)Y 10x2x0,8': 8.5, 'CAT6A S/FTP': 7.5, 'CAT7 S/FTP': 8, 'Koax SAT 120 dB': 7, 'LiYY 3x0,75': 5.5, 'LiYCY 4x0,75': 6.5
+};
+/* Typische Innendurchmesser Elektro-Installationsrohre (mm) */
+const TUBE_ID = {
+  flex: { M16: 10.7, M20: 14.1, M25: 18.3, M32: 24.3, M40: 31.2, M50: 39.6, M63: 50.6 },
+  starr: { M16: 12.8, M20: 16.9, M25: 21.4, M32: 27.8, M40: 35.4, M50: 44.3, M63: 57.0 }
+};
 
 /* =========================================================
    3) QUERSCHNITTSRECHNER
@@ -1097,7 +1360,8 @@ async function viewSite(id, tab) {
   s.diary ||= []; s.todos ||= [];
   const save = async (re = true) => { await DB.put(s); if (re) await rerender(); };
   setHeader(s.name, '#/baustelle', `<button class="ib" data-act="print" aria-label="Drucken / PDF">${I.print}</button><button class="ib" data-act="share" aria-label="Teilen">${I.share}</button>`);
-  const tabs = `<div class="seg">${[['tagebuch', 'Tagebuch'], ['todos', `To-Dos${s.todos.filter(t => !t.done).length ? ' (' + s.todos.filter(t => !t.done).length + ')' : ''}`], ['infos', 'Infos']].map(([k, l]) => `<a href="#/baustelle/${s.id}/${k}" class="${tab === k ? 'on' : ''}">${l}</a>`).join('')}</div>`;
+  const nOpen = s.todos.filter(t => !t.done).length;
+  const tabs = `<div class="seg sm">${[['tagebuch', 'Tagebuch'], ['todos', `To-Dos${nOpen ? ' (' + nOpen + ')' : ''}`], ['pruefung', 'Prüfung'], ['aufmass', 'Aufmaß'], ['infos', 'Infos']].map(([k, l]) => `<a href="#/baustelle/${s.id}/${k}" class="${tab === k ? 'on' : ''}">${l}</a>`).join('')}</div>`;
 
   if (tab === 'tagebuch') {
     const entries = [...s.diary].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.created || 0) - (a.created || 0));
@@ -1151,6 +1415,9 @@ async function viewSite(id, tab) {
     ACT.clearDone = async () => { if (await confirmDlg('Erledigte löschen?', `${done.length} erledigte Aufgabe(n) endgültig löschen?`)) { s.todos = s.todos.filter(t => !t.done); save(); } };
   }
 
+  if (tab === 'pruefung') siteTests(s, tabs);
+  if (tab === 'aufmass') siteAufmass(s, tabs, save);
+
   if (tab === 'infos') {
     const f = (k, l, t = 'text', ph = '') => t === 'textarea'
       ? `<label class="fld"><span>${l}</span><textarea data-inp="info" data-k="${k}" rows="5" placeholder="${ph}">${esc(s[k] || '')}</textarea></label>`
@@ -1182,11 +1449,417 @@ async function viewSite(id, tab) {
   ACT.print = async () => printSite(await DB.get(s.id));
 }
 
+/* ---------- Drucken (PDF) ---------- */
+function printHtml(html, landscape) {
+  $('#print').innerHTML = `<style>@page{size:A4 ${landscape ? 'landscape' : 'portrait'};margin:12mm}</style>` + html;
+  setTimeout(() => window.print(), 300);
+}
+
+/* =========================================================
+   PRÜFPROTOKOLL (DIN VDE 0100-600)
+   ========================================================= */
+const TEST_KIND = { erst: 'Erstprüfung nach DIN VDE 0100-600', wdh: 'Wiederholungsprüfung nach DIN VDE 0105-100', dguv: 'Prüfung nach DGUV Vorschrift 3' };
+const TEST_KIND_SHORT = { erst: 'Erstprüfung', wdh: 'Wiederholungsprüfung', dguv: 'DGUV V3' };
+const INSP_ITEMS = [
+  ['b1', 'Schutz gegen direktes Berühren (Abdeckungen, Isolierung)'],
+  ['b2', 'Kabel/Leitungen richtig ausgewählt (Typ, Querschnitt, Verlegung)'],
+  ['b3', 'Schutz- und Überwachungseinrichtungen richtig ausgewählt und eingestellt'],
+  ['b4', 'Neutral- und Schutzleiter richtig gekennzeichnet (Aderfarben)'],
+  ['b5', 'Stromkreise und Betriebsmittel beschriftet'],
+  ['b6', 'Leitungsverbindungen fest, Klemmen angezogen'],
+  ['b7', 'Schutz- und Potentialausgleichsleiter vorhanden und angeschlossen'],
+  ['b8', 'Brandabschottungen / Brandschutz beachtet'],
+  ['b9', 'Zugänglichkeit für Bedienung und Wartung'],
+  ['b10', 'Dokumentation / Schaltpläne vorhanden']
+];
+const ERPR_ITEMS = [
+  ['e1', 'Drehfeld rechtsdrehend'],
+  ['e2', 'RCD-Prüftaste: Auslösung in Ordnung'],
+  ['e3', 'Funktion der Schalt-, Steuer- und Verriegelungseinrichtungen']
+];
+const mnum = v => num(String(v ?? '').replace(/^\s*[<>≥≤]\s*/, ''));
+function iaOf(typ, In, ia) {
+  if (isFinite(ia) && ia > 0) return ia;
+  return typ === 'B' ? 5 * In : typ === 'C' ? 10 * In : typ === 'D' ? 20 * In : NaN;
+}
+function evalCircuit(c, t) {
+  const r = { items: [], zsMax: NaN };
+  const U0 = 230, add = (k, label, val, unit, st, lim) => r.items.push({ k, label, val, unit, st, lim });
+  const rlo = mnum(c.rlo), riso = mnum(c.riso), zs = mnum(c.zs), idn = num(c.rcdIdn), ta = mnum(c.rcdT), ia = mnum(c.rcdIa), ub = mnum(c.rcdUb);
+  if (isFinite(rlo)) add('rlo', 'RLO', c.rlo, 'Ω', rlo > 1 ? 'warn' : 'ok', rlo > 1 ? 'auffällig hoch – Leitungslänge prüfen' : 'niederohmig');
+  if (isFinite(riso)) add('riso', 'RISO', c.riso, 'MΩ', riso >= 1 ? 'ok' : 'bad', '≥ 1 MΩ');
+  if (isFinite(zs)) {
+    let st = 'warn', lim = 'Ia unbekannt – Kennlinie prüfen';
+    const Ia = iaOf(c.typ, +c.in, num(c.ia));
+    if (t.netz === 'TT') {
+      if (idn > 0) { r.zsMax = 50 / (idn / 1000); st = zs <= r.zsMax ? 'ok' : 'bad'; lim = `≤ ${fmt(r.zsMax, 0)} Ω (50 V / IΔn)`; }
+      else lim = 'TT-System ohne RCD';
+    } else if (isFinite(Ia)) {
+      r.zsMax = 2 / 3 * U0 / Ia;
+      if (zs <= r.zsMax) { st = 'ok'; lim = `≤ ${fmt(r.zsMax, 2)} Ω`; }
+      else if (idn > 0 && zs <= 2 / 3 * U0 / (idn / 1000)) { st = 'ok'; lim = `> ${fmt(r.zsMax, 2)} Ω, Abschaltung über RCD`; }
+      else { st = 'bad'; lim = `≤ ${fmt(r.zsMax, 2)} Ω`; }
+    } else if (idn > 0) { r.zsMax = 2 / 3 * U0 / (idn / 1000); st = zs <= r.zsMax ? 'ok' : 'bad'; lim = `über RCD ≤ ${fmt(r.zsMax, 0)} Ω`; }
+    add('zs', 'Zs', c.zs, 'Ω', st, lim);
+  }
+  if (idn > 0) {
+    const sel = /S/.test(c.rcdTyp || '');
+    if (isFinite(ta)) add('ta', 'tA', c.rcdT, 'ms', (sel ? ta >= 130 && ta <= 500 : ta <= 300) ? 'ok' : 'bad', sel ? '130–500 ms (selektiv)' : '≤ 300 ms');
+    if (isFinite(ia)) add('ia', 'IA', c.rcdIa, 'mA', ia >= 0.5 * idn && ia <= idn ? 'ok' : 'bad', `${fmt(0.5 * idn, 1)}–${fmt(idn, 0)} mA`);
+    if (isFinite(ub)) add('ub', 'UB', c.rcdUb, 'V', ub <= 50 ? 'ok' : 'bad', '≤ 50 V');
+  }
+  r.bad = r.items.some(x => x.st === 'bad') || !!c.defect;
+  r.warn = !r.bad && r.items.some(x => x.st === 'warn');
+  r.empty = !r.items.length && !c.defect;
+  r.cls = r.bad ? 'bad' : r.empty ? '' : r.warn ? 'warn' : 'ok';
+  r.txt = r.bad ? '✗ Mangel' : r.empty ? 'offen' : r.warn ? '! prüfen' : '✓ i. O.';
+  return r;
+}
+function testSummary(t) {
+  const ev = (t.circuits || []).map(c => evalCircuit(c, t));
+  const insp = t.insp || {};
+  const nBadC = ev.filter(e => e.bad).length;
+  const nNok = [...INSP_ITEMS, ...ERPR_ITEMS].filter(([k]) => insp[k] === 'nok').length;
+  const nOpenI = [...INSP_ITEMS, ...ERPR_ITEMS].filter(([k]) => !insp[k]).length;
+  const nOpenC = ev.filter(e => e.empty).length;
+  const n = nBadC + nNok;
+  if (n) return { cls: 'bad', txt: `✗ ${n} ${n === 1 ? 'Mangel' : 'Mängel'}`, long: 'Mängel festgestellt', nBadC, nNok, nOpenI, nOpenC };
+  if (!ev.length || nOpenI || nOpenC) return { cls: '', txt: 'in Arbeit', long: 'Prüfung noch unvollständig', nBadC, nNok, nOpenI, nOpenC };
+  return { cls: 'ok', txt: '✓ i. O.', long: 'Keine Mängel festgestellt', nBadC, nNok, nOpenI, nOpenC };
+}
+const nextNo = (prev, def) => { const m = String(prev || '').match(/^(.*?)(\d+)$/); return m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : def; };
+
+function siteTests(s, tabs) {
+  s.tests ||= [];
+  const list = [...s.tests].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  main().innerHTML = tabs + `<button class="btn primary block" data-act="newTest">${I.plus} Neues Prüfprotokoll</button><div style="height:12px"></div>` +
+    (list.length ? `<div class="card">${list.map(t => { const sm = testSummary(t); return `
+      <a class="tile list-item" href="#/baustelle/${s.id}/pruefung/${t.id}">
+        <div class="grow"><b>${esc(t.name)}</b><div class="muted small">${fmtDate(t.date)} · ${(t.circuits || []).length} Stromkreise · ${esc(TEST_KIND_SHORT[t.kind] || '')}</div></div>
+        <span class="badge ${sm.cls}">${sm.txt}</span></a>`; }).join('')}</div>`
+    : `<div class="empty"><p><b>Noch keine Prüfprotokolle</b></p><p class="small">Ein Protokoll je Verteiler oder Anlagenteil: Besichtigung, Erprobung und Messwerte je Stromkreis mit Grenzwert-Ampel – am Ende als PDF.</p></div>`);
+  ACT.newTest = async () => {
+    const r = await formDialog({ title: 'Neues Prüfprotokoll', ok: 'Anlegen', fields: [
+      { name: 'name', label: 'Verteiler / Anlagenteil', req: true, ph: 'z. B. UV EG' },
+      { name: 'kind', label: 'Prüfart', type: 'select', value: 'erst', options: Object.entries(TEST_KIND) },
+      { name: 'netz', label: 'Netzform', type: 'select', half: true, value: LS.get('netz', 'TN-C-S'), options: ['TN-C-S', 'TN-S', 'TN-C', 'TT'] },
+      { name: 'date', label: 'Datum', type: 'date', half: true, value: todayISO() }] });
+    if (!r) return;
+    LS.set('netz', r.netz);
+    const t = { id: uid(), name: r.name.trim(), kind: r.kind, netz: r.netz, date: r.date, inspector: LS.get('name', ''), device: LS.get('device', ''), insp: {}, circuits: [], notes: '', created: Date.now() };
+    s.tests.push(t); await DB.put(s); location.hash = `#/baustelle/${s.id}/pruefung/${t.id}`;
+  };
+}
+
+async function viewTest(sid, tid) {
+  const s = await DB.get(sid), t = s && (s.tests || []).find(x => x.id === tid);
+  if (!t) { location.hash = sid ? `#/baustelle/${sid}/pruefung` : '#/baustelle'; return; }
+  t.insp ||= {}; t.circuits ||= [];
+  const persist = async () => { const f = await DB.get(sid); const i = (f.tests || []).findIndex(x => x.id === tid); if (i < 0) return; f.tests[i] = t; await DB.put(f); };
+  const save = async () => { await persist(); await rerender(); };
+  const saveDeb = debounce(persist, 500);
+  const sm = testSummary(t);
+  setHeader(t.name, `#/baustelle/${sid}/pruefung`, `<button class="ib" data-act="print" aria-label="Als PDF">${I.print}</button>`);
+  const tri = k => { const v = t.insp[k] || ''; return `<div class="tri">
+    <button class="${v === 'ok' ? 'on ok' : ''}" data-act="insp" data-k="${k}" data-v="ok" aria-label="in Ordnung">✓</button>
+    <button class="${v === 'nok' ? 'on bad' : ''}" data-act="insp" data-k="${k}" data-v="nok" aria-label="Mangel">✗</button>
+    <button class="${v === 'na' ? 'on na' : ''}" data-act="insp" data-k="${k}" data-v="na" aria-label="entfällt">–</button></div>`; };
+  const chk = items => items.map(([k, l]) => `<div class="list-item"><div class="grow small">${esc(l)}</div>${tri(k)}</div>`).join('');
+  const sel = (k, opts) => `<select data-chg="tsel" data-k="${k}">${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${t[k] === v ? 'selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
+  const circ = (c, ci) => { const ev = evalCircuit(c, t); const off = ev.items.filter(x => x.st !== 'ok'); return `
+    <div class="list-item" style="display:block">
+      <div class="row">
+        <div class="grow" data-act="editC" data-i="${ci}" style="cursor:pointer"><b>${esc(c.no || '?')}</b> ${esc(c.desc || '')}
+          <div class="muted small">${[c.typ && c.typ !== '-' ? `${c.typ === 'gG' ? 'gG ' : c.typ}${c.in} A` : '', c.cable, +c.rcdIdn ? `RCD ${c.rcdIdn} mA ${c.rcdTyp || ''}` : ''].filter(Boolean).map(esc).join(' · ')}</div></div>
+        <span class="badge ${ev.cls}">${ev.txt}</span>
+        <button class="ib" data-act="dupC" data-i="${ci}" aria-label="Duplizieren">${I.copy}</button>
+      </div>
+      <div data-act="editC" data-i="${ci}" style="cursor:pointer">${ev.items.map(x => `<span class="mv ${x.st}">${x.label} ${esc(x.val)} ${x.unit}</span>`).join('')}</div>
+      ${off.length ? `<div class="small muted" style="margin-top:4px">${off.map(x => `${x.label}: ${esc(x.lim)}`).join(' · ')}</div>` : ''}
+      ${c.defect || c.note ? `<div class="small ${c.defect ? 'bad' : ''}" style="margin-top:4px">${c.defect ? '⚠ Mangel' + (c.note ? ': ' : '') : ''}${esc(c.note || '')}</div>` : ''}
+    </div>`; };
+
+  main().innerHTML = `
+  <div class="card"><div class="row"><div class="grow"><b>${sm.long}</b>
+    <div class="muted small">${t.circuits.length} Stromkreise${sm.nOpenC ? ` · ${sm.nOpenC} ohne Messwerte` : ''}${sm.nOpenI ? ` · ${sm.nOpenI} Prüfpunkte offen` : ''}</div></div>
+    <span class="badge ${sm.cls}">${sm.txt}</span></div></div>
+  <div class="card"><h2>Allgemein</h2>
+    <label class="fld"><span>Verteiler / Anlagenteil</span><input data-inp="t" data-k="name" value="${esc(t.name)}" autocomplete="off"></label>
+    <label class="fld"><span>Prüfart</span>${sel('kind', Object.entries(TEST_KIND))}</label>
+    <div class="grid2">
+      <label class="fld"><span>Datum</span><input type="date" data-inp="t" data-k="date" value="${esc(t.date)}"></label>
+      <label class="fld"><span>Netzform</span>${sel('netz', ['TN-C-S', 'TN-S', 'TN-C', 'TT'])}</label>
+      <label class="fld"><span>Prüfer</span><input data-inp="t" data-k="inspector" value="${esc(t.inspector)}" autocomplete="off"></label>
+      <label class="fld"><span>Messgerät</span><input data-inp="t" data-k="device" value="${esc(t.device)}" placeholder="Typ / Ser.-Nr." autocomplete="off"></label>
+    </div></div>
+  <div class="card"><h2>Besichtigung <span class="sp"></span><button class="btn sm" data-act="allOk" data-g="b">offene ✓</button></h2>${chk(INSP_ITEMS)}</div>
+  <div class="card"><h2>Erprobung <span class="sp"></span><button class="btn sm" data-act="allOk" data-g="e">offene ✓</button></h2>${chk(ERPR_ITEMS)}</div>
+  <div class="card"><h2>Messung je Stromkreis <span class="sp"></span><button class="btn sm primary" data-act="addC">${I.plus} Stromkreis</button></h2>
+    ${t.circuits.length ? t.circuits.map(circ).join('') : '<p class="muted small">Lege die Stromkreise des Verteilers an und trage die Messwerte ein. Mit „Speichern &amp; nächster“ geht es zügig durch die ganze Verteilung.</p>'}</div>
+  <div class="card"><h2>Bemerkungen / Mängel</h2><textarea data-inp="t" data-k="notes" rows="4" placeholder="z. B. festgestellte Mängel, Maßnahmen, Termin Nachprüfung">${esc(t.notes || '')}</textarea></div>
+  <div class="note">Grenzwerte: RISO ≥ 1 MΩ (Prüfspannung 500 V) · Zs nach 2/3-Regel ≤ 2/3 · U0 / Ia mit Ia = 5·In (B), 10·In (C), 20·In (D), bei gG aus Kennlinie · RCD: tA ≤ 300 ms (selektiv 130–500 ms), IA 0,5–1,0 · IΔn, UB ≤ 50 V.</div>
+  <div class="btns"><button class="btn primary" data-act="print">${I.print} Protokoll als PDF</button><button class="btn" data-act="dupTest">${I.copy} Als Vorlage kopieren</button><button class="btn danger" data-act="delTest">${I.trash} Löschen</button></div>`;
+
+  INP.t = el => { t[el.dataset.k] = el.value; if (el.dataset.k === 'device') LS.set('device', el.value); saveDeb(); };
+  CHG.tsel = el => { t[el.dataset.k] = el.value; if (el.dataset.k === 'netz') LS.set('netz', el.value); save(); };
+  ACT.insp = d => { t.insp[d.k] = t.insp[d.k] === d.v ? '' : d.v; save(); };
+  ACT.allOk = d => { (d.g === 'b' ? INSP_ITEMS : ERPR_ITEMS).forEach(([k]) => { if (!t.insp[k]) t.insp[k] = 'ok'; }); save(); };
+  ACT.addC = () => editCircuit(-1);
+  ACT.editC = d => editCircuit(+d.i);
+  ACT.dupC = d => {
+    const c = t.circuits[+d.i];
+    const n = { ...c, no: nextNo(c.no, ''), desc: '', rlo: '', riso: '', zs: '', ik: '', rcdT: '', rcdIa: '', rcdUb: '', defect: false, note: '' };
+    t.circuits.splice(+d.i + 1, 0, n); save(); toast('Stromkreis kopiert (ohne Messwerte)');
+  };
+  async function editCircuit(idx) {
+    const isNew = idx < 0, prev = t.circuits[t.circuits.length - 1];
+    const c = isNew ? { no: nextNo(prev && prev.no, 'F1'), typ: prev ? prev.typ : 'B', in: prev ? prev.in : '16', cable: prev ? prev.cable : '', rcdIdn: prev ? prev.rcdIdn : '', rcdTyp: prev ? prev.rcdTyp : 'A' } : t.circuits[idx];
+    const r = await formDialog({ title: isNew ? 'Neuer Stromkreis' : 'Stromkreis ' + (c.no || ''), del: !isNew, more: [['next', 'Speichern & nächster']], fields: [
+      { name: 'no', label: 'Nr.', half: true, value: c.no, req: true, ph: 'F1' },
+      { name: 'typ', label: 'Schutzorgan', type: 'select', half: true, value: c.typ || 'B', options: [['B', 'LS B'], ['C', 'LS C'], ['D', 'LS D'], ['gG', 'gG / NH'], ['-', '–']] },
+      { name: 'desc', label: 'Bezeichnung', value: c.desc, ph: 'z. B. Steckdosen Küche' },
+      { name: 'in', label: 'Nennstrom', type: 'select', half: true, value: String(c.in || '16'), options: IN_LIST.map(x => [String(x), x + ' A']) },
+      { name: 'ia', label: 'Ia (nur gG)', half: true, value: c.ia, im: 'decimal', unit: 'A' },
+      { name: 'cable', label: 'Leitung', value: c.cable, list: 'cableTypes', ph: 'z. B. NYM-J 3x2,5' },
+      { type: 'section', label: 'Messwerte' },
+      { name: 'rlo', label: 'RLO Schutzleiter', half: true, value: c.rlo, im: 'decimal', unit: 'Ω' },
+      { name: 'riso', label: 'RISO Isolation', half: true, value: c.riso, unit: 'MΩ', ph: 'z. B. >999' },
+      { name: 'zs', label: 'Zs Schleife L–PE', half: true, value: c.zs, im: 'decimal', unit: 'Ω' },
+      { name: 'ik', label: 'Ik (optional)', half: true, value: c.ik, im: 'decimal', unit: 'A' },
+      { type: 'section', label: 'Fehlerstrom-Schutzeinrichtung (RCD)' },
+      { name: 'rcdIdn', label: 'IΔn', type: 'select', half: true, value: String(c.rcdIdn || ''), options: [['', '– keine –'], ['10', '10 mA'], ['30', '30 mA'], ['100', '100 mA'], ['300', '300 mA'], ['500', '500 mA']] },
+      { name: 'rcdTyp', label: 'RCD-Typ', type: 'select', half: true, value: c.rcdTyp || 'A', options: ['A', 'F', 'B', 'AC', 'A-S', 'B-S'] },
+      { name: 'rcdT', label: 'tA Auslösezeit', half: true, value: c.rcdT, im: 'decimal', unit: 'ms' },
+      { name: 'rcdIa', label: 'IA Auslösestrom', half: true, value: c.rcdIa, im: 'decimal', unit: 'mA' },
+      { name: 'rcdUb', label: 'UB Berührungsspg.', half: true, value: c.rcdUb, im: 'decimal', unit: 'V' },
+      { type: 'section', label: 'Ergebnis' },
+      { name: 'defect', label: 'Mangel festgestellt', type: 'checkbox', value: !!c.defect },
+      { name: 'note', label: 'Bemerkung', type: 'textarea', rows: 2, value: c.note }] });
+    if (!r) return;
+    if (r.__del) { if (await confirmDlg('Stromkreis löschen?', `${c.no} ${c.desc || ''} mit allen Messwerten löschen?`)) { t.circuits.splice(idx, 1); await save(); } return; }
+    const btn = r.__btn; delete r.__btn;
+    Object.keys(r).forEach(k => { if (typeof r[k] === 'string') r[k] = r[k].trim(); });
+    Object.assign(c, r);
+    if (isNew) t.circuits.push(c);
+    await save();
+    if (btn === 'next' && ACT.addC) ACT.addC();
+  }
+  ACT.print = () => printTest(s, t);
+  ACT.dupTest = async () => {
+    const r = await formDialog({ title: 'Als Vorlage kopieren', ok: 'Kopieren', html: '<p class="muted small" style="margin-top:0">Stromkreise, Schutzorgane und Leitungen werden übernommen – Messwerte und Prüfpunkte nicht. Praktisch für die Wiederholungsprüfung.</p>',
+      fields: [{ name: 'name', label: 'Bezeichnung', value: t.name, req: true }, { name: 'date', label: 'Datum', type: 'date', value: todayISO() }] });
+    if (!r) return;
+    const f = await DB.get(sid);
+    const n = { ...structuredClone(t), id: uid(), name: r.name.trim(), date: r.date, insp: {}, notes: '', created: Date.now(), inspector: LS.get('name', t.inspector || '') };
+    n.circuits = n.circuits.map(c => ({ ...c, rlo: '', riso: '', zs: '', ik: '', rcdT: '', rcdIa: '', rcdUb: '', defect: false, note: '' }));
+    f.tests.push(n); await DB.put(f); location.hash = `#/baustelle/${sid}/pruefung/${n.id}`;
+  };
+  ACT.delTest = async () => {
+    if (!await confirmDlg('Prüfprotokoll löschen?', `„${t.name}“ mit allen Messwerten löschen?`)) return;
+    const f = await DB.get(sid); f.tests = f.tests.filter(x => x.id !== tid); await DB.put(f); location.hash = `#/baustelle/${sid}/pruefung`;
+  };
+}
+
+function printTest(s, t) {
+  const sm = testSummary(t), insp = t.insp || {};
+  const mark = v => v === 'ok' ? '<span class="ok">✓ i. O.</span>' : v === 'nok' ? '<span class="bad">✗ Mangel</span>' : v === 'na' ? 'entfällt' : '';
+  const rows = (t.circuits || []).map(c => {
+    const ev = evalCircuit(c, t), st = k => (ev.items.find(x => x.k === k) || {}).st === 'bad' ? 'bad' : '';
+    return `<tr><td>${esc(c.no)}</td><td>${esc(c.desc || '')}</td><td>${c.typ && c.typ !== '-' ? esc((c.typ === 'gG' ? 'gG ' : c.typ) + c.in + ' A') : ''}</td><td>${esc(c.cable || '')}</td>
+      <td class="${st('rlo')}">${esc(c.rlo || '')}</td><td class="${st('riso')}">${esc(c.riso || '')}</td><td class="${st('zs')}">${esc(c.zs || '')}</td><td>${isFinite(ev.zsMax) ? fmt(ev.zsMax, 2) : ''}</td><td>${esc(c.ik || '')}</td>
+      <td>${+c.rcdIdn ? esc(c.rcdIdn + ' mA ' + (c.rcdTyp || '')) : ''}</td><td class="${st('ta')}">${esc(c.rcdT || '')}</td><td class="${st('ia')}">${esc(c.rcdIa || '')}</td><td class="${st('ub')}">${esc(c.rcdUb || '')}</td>
+      <td class="${ev.bad ? 'bad' : 'ok'}">${ev.empty ? '' : ev.bad ? 'Mangel' : ev.warn ? 'prüfen' : 'i. O.'}</td><td>${esc(c.note || '')}</td></tr>`;
+  }).join('');
+  printHtml(`
+    <h1>Prüfprotokoll</h1><div style="margin-bottom:8px">${esc(TEST_KIND[t.kind] || '')}</div>
+    <table class="hd">
+      <tr><th>Baustelle</th><td>${esc([s.name, s.address].filter(Boolean).join(', '))}</td><th>Auftraggeber</th><td>${esc(s.client || '')}</td></tr>
+      <tr><th>Verteiler / Anlagenteil</th><td>${esc(t.name)}</td><th>Datum der Prüfung</th><td>${fmtDate(t.date)}</td></tr>
+      <tr><th>Netzform / Nennspannung</th><td>${esc(t.netz)} · 230/400 V</td><th>Prüfer</th><td>${esc(t.inspector || '')}</td></tr>
+      <tr><th>Messgerät</th><td colspan="3">${esc(t.device || '')}</td></tr></table>
+    <h2>Besichtigung</h2><table>${INSP_ITEMS.map(([k, l]) => `<tr><td>${esc(l)}</td><td style="width:90px">${mark(insp[k])}</td></tr>`).join('')}</table>
+    <h2>Erprobung</h2><table>${ERPR_ITEMS.map(([k, l]) => `<tr><td>${esc(l)}</td><td style="width:90px">${mark(insp[k])}</td></tr>`).join('')}</table>
+    <h2>Messungen</h2>
+    <table class="m"><tr><th>Nr.</th><th>Stromkreis</th><th>Schutz&shy;organ</th><th>Leitung</th><th>RLO<br>Ω</th><th>RISO<br>MΩ</th><th>Zs<br>Ω</th><th>Zs max<br>Ω</th><th>Ik<br>A</th><th>RCD</th><th>tA<br>ms</th><th>IA<br>mA</th><th>UB<br>V</th><th>Ergebnis</th><th>Bemerkung</th></tr>${rows || '<tr><td colspan="15">Keine Stromkreise erfasst.</td></tr>'}</table>
+    <div style="font-size:8pt;color:#555;margin-top:4px">Grenzwerte: RISO ≥ 1 MΩ (500 V DC) · Zs ≤ 2/3 · U0/Ia (Ia: B = 5·In, C = 10·In, D = 20·In) · RCD tA ≤ 300 ms (S: 130–500 ms), IA 0,5–1,0·IΔn, UB ≤ 50 V</div>
+    <h2>Ergebnis</h2>
+    <p class="${sm.cls}" style="font-size:12pt"><b>${sm.long}</b>${sm.nBadC || sm.nNok ? ` (${sm.nBadC} Stromkreis(e), ${sm.nNok} Prüfpunkt(e))` : ''}</p>
+    ${t.notes ? `<p style="white-space:pre-line"><b>Bemerkungen:</b>\n${esc(t.notes)}</p>` : ''}
+    <table style="margin-top:28px"><tr><td style="height:44px;width:50%;vertical-align:bottom">Ort, Datum</td><td style="vertical-align:bottom">Unterschrift Prüfer</td></tr></table>`, true);
+}
+
+/* =========================================================
+   AUFMASS PRO RAUM
+   ========================================================= */
+const AUF_CAT = [
+  ['Steckdosen', ['Steckdose 1-fach', 'Steckdose 2-fach', 'Steckdose 3-fach', 'Steckdose Feuchtraum / außen', 'Steckdose mit USB', 'Herdanschlussdose', 'Geräteanschlussdose']],
+  ['Schalter & Taster', ['Ausschalter', 'Wechselschalter', 'Kreuzschalter', 'Serienschalter', 'Taster', 'Dimmer', 'Bewegungsmelder', 'Rollladenschalter']],
+  ['Licht', ['Deckenauslass', 'Wandauslass', 'Einbauleuchte / Spot', 'LED-Band (m)']],
+  ['Daten & Sonstiges', ['Datendose RJ45', 'TV/SAT-Dose', 'Telefondose', 'Rauchmelder', 'Raumthermostat', 'Klingel / Sprechstelle', 'Leerdose', 'Abzweigdose']]
+];
+const AUF_ORDER = AUF_CAT.flatMap(x => x[1]);
+const aufKeys = o => Object.keys(o).sort((a, b) => { const ia = AUF_ORDER.indexOf(a), ib = AUF_ORDER.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.localeCompare(b); });
+function aufTotals(s) { const tot = {}; (s.rooms || []).forEach(r => Object.entries(r.items || {}).forEach(([k, v]) => { if (v > 0) tot[k] = (tot[k] || 0) + v; })); return tot; }
+
+function siteAufmass(s, tabs, save) {
+  s.rooms ||= [];
+  const tot = aufTotals(s);
+  const sumR = r => Object.values(r.items || {}).reduce((a, b) => a + (b || 0), 0);
+  main().innerHTML = tabs + `
+    <button class="btn primary block" data-act="addRoom">${I.plus} Raum hinzufügen</button><div style="height:12px"></div>
+    ${s.rooms.map((r, ri) => `<div class="card">
+      <h2>${esc(r.name)} <span class="badge">${sumR(r)}</span><span class="sp"></span><button class="ib" data-act="roomMenu" data-r="${ri}" aria-label="Raum bearbeiten">${I.edit}</button></h2>
+      ${r.note ? `<p class="muted small" style="margin:-4px 0 6px;white-space:pre-line">${esc(r.note)}</p>` : ''}
+      ${aufKeys(r.items || {}).map(k => `<div class="list-item"><div class="grow">${esc(k)}</div><div class="cnt">
+        <button data-act="cnt" data-r="${ri}" data-k="${esc(k)}" data-d="-1" aria-label="weniger">−</button><b>${r.items[k]}</b>
+        <button data-act="cnt" data-r="${ri}" data-k="${esc(k)}" data-d="1" aria-label="mehr">+</button></div></div>`).join('')}
+      <button class="btn sm" data-act="addPos" data-r="${ri}" style="margin-top:8px">${I.plus} Position</button></div>`).join('')}
+    ${s.rooms.length ? `<div class="card"><h2>Gesamt <span class="sp"></span><button class="btn sm" data-act="aufShare">${I.copy} Liste</button><button class="btn sm" data-act="aufPrint">${I.print} PDF</button></h2>
+      ${aufKeys(tot).map(k => `<div class="list-item"><div class="grow">${esc(k)}</div><b style="font-size:18px">${tot[k]}</b></div>`).join('') || '<p class="muted small">Noch nichts gezählt.</p>'}</div>`
+    : `<div class="empty"><p><b>Noch keine Räume</b></p><p class="small">Lege Räume an und zähle Steckdosen, Schalter, Auslässe usw. mit + und −. Die Summe über alle Räume ergibt die Materialliste.</p></div>`}`;
+
+  const pickItems = (title, have = {}) => new Promise(res => {
+    openDialog(`<form method="dialog"><h3>${esc(title)}</h3>
+      ${AUF_CAT.map(([cat, items]) => `<div class="fsec" style="margin-top:6px">${esc(cat)}</div><div class="pick">${items.map(it => `<label><input type="checkbox" value="${esc(it)}" ${have[it] != null ? 'checked disabled' : ''}><span>${esc(it)}</span></label>`).join('')}</div>`).join('')}
+      <label class="fld"><span>Eigene Position (optional)</span><input name="own" placeholder="z. B. Wallbox-Zuleitung" autocomplete="off"></label>
+      <div class="dlg-btns"><button value="ok" class="btn primary">Übernehmen</button><button value="cancel" class="btn">Abbrechen</button></div></form>`,
+      d => { if (d.returnValue !== 'ok') return res(null); res([...$$('.pick input:checked:not(:disabled)', d).map(x => x.value), d.querySelector('[name=own]').value.trim()].filter(Boolean)); });
+  });
+  ACT.addRoom = async () => {
+    const r = await formDialog({ title: 'Neuer Raum', ok: 'Weiter', fields: [{ name: 'name', label: 'Raum', req: true, ph: 'z. B. Küche, Büro 1.03' }, { name: 'note', label: 'Notiz (optional)', type: 'textarea', rows: 2 }] });
+    if (!r) return;
+    const room = { id: uid(), name: r.name.trim(), note: r.note.trim(), items: {} };
+    const items = await pickItems('Positionen für ' + room.name);
+    (items || []).forEach(k => room.items[k] = 1);
+    s.rooms.push(room); save();
+  };
+  ACT.addPos = async d => {
+    const room = s.rooms[+d.r];
+    const items = await pickItems('Positionen für ' + room.name, room.items || {}); if (!items) return;
+    room.items ||= {}; items.forEach(k => { if (room.items[k] == null) room.items[k] = 1; }); save();
+  };
+  ACT.cnt = d => {
+    const room = s.rooms[+d.r], k = d.k, v = (room.items[k] || 0) + (+d.d);
+    if (v < 0) delete room.items[k]; else room.items[k] = v;
+    save();
+  };
+  ACT.roomMenu = async d => {
+    const room = s.rooms[+d.r];
+    const v = await choiceDialog(room.name, 'Was möchtest du mit diesem Raum machen?\n(Eine Position mit 0 entfernst du mit einem weiteren Tipp auf −.)',
+      [['edit', 'Umbenennen / Notiz', 'primary'], ['dup', 'Duplizieren (gleiche Ausstattung)', ''], ['del', 'Raum löschen', 'danger'], ['cancel', 'Abbrechen', '']]);
+    if (v === 'edit') {
+      const r = await formDialog({ title: 'Raum bearbeiten', fields: [{ name: 'name', label: 'Raum', value: room.name, req: true }, { name: 'note', label: 'Notiz', type: 'textarea', rows: 2, value: room.note }] });
+      if (r) { room.name = r.name.trim(); room.note = r.note.trim(); save(); }
+    } else if (v === 'dup') {
+      const r = await formDialog({ title: 'Raum duplizieren', ok: 'Anlegen', fields: [{ name: 'name', label: 'Name des neuen Raums', value: nextNo(room.name, room.name + ' (2)'), req: true }] });
+      if (r) { s.rooms.splice(+d.r + 1, 0, { ...structuredClone(room), id: uid(), name: r.name.trim() }); save(); }
+    } else if (v === 'del') {
+      if (await confirmDlg('Raum löschen?', `„${room.name}“ mit allen Positionen löschen?`)) { s.rooms.splice(+d.r, 1); save(); }
+    }
+  };
+  ACT.aufShare = () => {
+    const lines = aufKeys(tot).map(k => `${tot[k]}× ${k}`);
+    const per = s.rooms.map(r => `${r.name}: ${aufKeys(r.items || {}).filter(k => r.items[k] > 0).map(k => `${r.items[k]}× ${k}`).join(', ') || '–'}`);
+    shareText(`Aufmaß – ${s.name}\n\nGesamt:\n${lines.join('\n')}\n\nJe Raum:\n${per.join('\n')}`, 'Aufmaß ' + s.name);
+  };
+  ACT.aufPrint = () => {
+    const keys = aufKeys(tot);
+    printHtml(`<h1>Aufmaß – ${esc(s.name)}</h1><div>${esc([s.address, s.client ? 'Auftraggeber: ' + s.client : ''].filter(Boolean).join(' · '))}</div>
+      <div style="color:#555;font-size:9pt">Stand: ${fmtStamp(Date.now())}</div>
+      <h2>Gesamt</h2><table>${keys.map(k => `<tr><td>${esc(k)}</td><td style="width:80px;text-align:right"><b>${tot[k]}</b></td></tr>`).join('')}</table>
+      <h2>Je Raum</h2>${s.rooms.map(r => `<div class="pe"><b>${esc(r.name)}</b>${r.note ? `<p>${esc(r.note)}</p>` : ''}
+        <table>${aufKeys(r.items || {}).filter(k => r.items[k] > 0).map(k => `<tr><td>${esc(k)}</td><td style="width:80px;text-align:right">${r.items[k]}</td></tr>`).join('')}</table></div>`).join('')}`, false);
+  };
+}
+
+/* =========================================================
+   FOTO MARKIEREN
+   ========================================================= */
+function photoEditor(src) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onerror = () => res(null);
+    img.onload = () => {
+      const d = document.createElement('dialog'); d.className = 'pe';
+      const colors = ['#ff2d2d', '#ffd400', '#22c55e', '#2f8cff', '#ffffff', '#111111'];
+      d.innerHTML = `<div class="pe-wrap"><div class="pe-bar">
+        ${[['arrow', '➜', 'Pfeil'], ['pen', '✎', 'Stift'], ['rect', '▭', 'Rechteck'], ['circle', '◯', 'Kreis'], ['text', 'T', 'Text']].map(([k, sym, l]) => `<button type="button" data-tool="${k}" aria-label="${l}" title="${l}">${sym}</button>`).join('')}
+        <button type="button" data-w="1" aria-label="Strichstärke" title="Dicker Strich">●</button>
+        <span style="flex:1"></span>
+        <button type="button" data-cmd="undo" aria-label="Rückgängig" title="Rückgängig">↶</button>
+        <div style="flex-basis:100%;height:0"></div>
+        ${colors.map(c => `<button type="button" class="sw" data-col="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('')}
+        <span style="flex:1"></span>
+        <button type="button" class="txtb" data-cmd="cancel">Abbrechen</button>
+        <button type="button" class="txtb" data-cmd="save" style="background:var(--acc);color:#1b1f24;border-color:var(--acc)">Speichern</button>
+      </div><div class="pe-stage"><canvas></canvas></div></div>`;
+      document.body.appendChild(d); d.showModal();
+      const cv = d.querySelector('canvas'), ctx = cv.getContext('2d');
+      cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      const base = Math.max(cv.width, cv.height) / 140;
+      let tool = 'arrow', color = colors[0], thick = false, shapes = [], cur = null, result = null;
+      const lw = () => base * (thick ? 2.2 : 1.2);
+      function drawShape(s) {
+        ctx.save(); ctx.strokeStyle = s.c; ctx.fillStyle = s.c; ctx.lineWidth = s.w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (s.t === 'pen') { ctx.beginPath(); s.p.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); }
+        else if (s.t === 'rect') ctx.strokeRect(Math.min(s.x1, s.x2), Math.min(s.y1, s.y2), Math.abs(s.x2 - s.x1), Math.abs(s.y2 - s.y1));
+        else if (s.t === 'circle') { ctx.beginPath(); ctx.ellipse((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2, Math.abs(s.x2 - s.x1) / 2, Math.abs(s.y2 - s.y1) / 2, 0, 0, Math.PI * 2); ctx.stroke(); }
+        else if (s.t === 'arrow') {
+          const a = Math.atan2(s.y2 - s.y1, s.x2 - s.x1), h = s.w * 4.5;
+          ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2 - Math.cos(a) * h * 0.6, s.y2 - Math.sin(a) * h * 0.6); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(s.x2, s.y2); ctx.lineTo(s.x2 - h * Math.cos(a - 0.45), s.y2 - h * Math.sin(a - 0.45)); ctx.lineTo(s.x2 - h * Math.cos(a + 0.45), s.y2 - h * Math.sin(a + 0.45)); ctx.closePath(); ctx.fill();
+        } else if (s.t === 'text') {
+          const fs = s.w * 6; ctx.font = `bold ${fs}px system-ui,sans-serif`; ctx.textBaseline = 'top';
+          ctx.lineWidth = fs / 6; ctx.strokeStyle = s.c === '#111111' ? '#fff' : '#000'; ctx.strokeText(s.txt, s.x1, s.y1); ctx.fillText(s.txt, s.x1, s.y1);
+        }
+        ctx.restore();
+      }
+      const redraw = () => { ctx.drawImage(img, 0, 0); shapes.forEach(drawShape); if (cur) drawShape(cur); };
+      redraw();
+      const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+      cv.addEventListener('pointerdown', async e => {
+        e.preventDefault();
+        const [x, y] = pos(e);
+        if (tool === 'text') {
+          const r = await formDialog({ title: 'Text einfügen', ok: 'Einfügen', fields: [{ name: 'txt', label: 'Beschriftung', req: true, ph: 'z. B. Leerdose, hier 2× Steckdose' }] });
+          if (r && r.txt.trim()) { shapes.push({ t: 'text', c: color, w: lw(), x1: x, y1: y, txt: r.txt.trim() }); redraw(); }
+          return;
+        }
+        try { cv.setPointerCapture(e.pointerId); } catch {}
+        cur = tool === 'pen' ? { t: 'pen', c: color, w: lw(), p: [[x, y]] } : { t: tool, c: color, w: lw(), x1: x, y1: y, x2: x, y2: y };
+      });
+      cv.addEventListener('pointermove', e => { if (!cur) return; const [x, y] = pos(e); if (cur.t === 'pen') cur.p.push([x, y]); else { cur.x2 = x; cur.y2 = y; } redraw(); });
+      const end = () => { if (!cur) return; const tiny = cur.t !== 'pen' && Math.hypot(cur.x2 - cur.x1, cur.y2 - cur.y1) < base * 2; if (!tiny) shapes.push(cur); cur = null; redraw(); };
+      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      const bar = d.querySelector('.pe-bar');
+      const mark = () => {
+        bar.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
+        bar.querySelectorAll('[data-col]').forEach(b => b.classList.toggle('on', b.dataset.col === color));
+        bar.querySelector('[data-w]').classList.toggle('on', thick);
+      };
+      mark();
+      bar.addEventListener('click', async e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.tool) tool = b.dataset.tool;
+        else if (b.dataset.col) color = b.dataset.col;
+        else if (b.dataset.w) thick = !thick;
+        else if (b.dataset.cmd === 'undo') { shapes.pop(); redraw(); }
+        else if (b.dataset.cmd === 'cancel') { if (!shapes.length || await confirmDlg('Markierungen verwerfen?', 'Die Änderungen an diesem Foto gehen verloren.', 'Verwerfen')) d.close(); }
+        else if (b.dataset.cmd === 'save') { result = shapes.length ? cv.toDataURL('image/jpeg', 0.82) : null; d.close(); }
+        mark();
+      });
+      d.addEventListener('cancel', e => { if (shapes.length) e.preventDefault(); });
+      d.addEventListener('close', () => { d.remove(); res(result); });
+    };
+    img.src = src;
+  });
+}
+
 function printSite(s) {
   const entries = [...(s.diary || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   const open = (s.todos || []).filter(t => !t.done);
   const hours = entries.reduce((a, e) => a + (num(e.hours) || 0), 0);
-  $('#print').innerHTML = `
+  printHtml(`
     <h1>Bautagebuch – ${esc(s.name)}</h1>
     <div>${esc([s.address, s.client ? 'Auftraggeber: ' + s.client : '', s.contact].filter(Boolean).join(' · '))}</div>
     <div style="color:#555;font-size:9pt">Stand: ${fmtStamp(Date.now())} · ${entries.length} Tagesberichte · ${fmt(hours, 2)} Arbeitsstunden</div>
@@ -1199,8 +1872,7 @@ function printSite(s) {
       ${(e.photos || []).length ? `<div class="pp">${e.photos.map(p => `<img src="${p}">`).join('')}</div>` : ''}
       ${e.author ? `<p style="color:#666;font-size:9pt">Erfasst von: ${esc(e.author)}</p>` : ''}</div>`).join('') || '<p>Keine Einträge.</p>'}
     ${open.length ? `<h2>Offene Aufgaben</h2><table><tr><th>Aufgabe</th><th>Zuständig</th><th>Fällig</th></tr>${open.map(t => `<tr><td>${esc(t.text)}</td><td>${esc(t.assignee || '')}</td><td>${t.due ? fmtDate(t.due) : ''}</td></tr>`).join('')}</table>` : ''}
-    <p style="margin-top:30px">Unterschrift: ______________________________</p>`;
-  setTimeout(() => window.print(), 300);
+    <p style="margin-top:30px">Unterschrift: ______________________________</p>`, false);
 }
 
 function shrinkImage(file, max = 1280, q = 0.72) {
@@ -1239,7 +1911,7 @@ async function viewDiaryEntry(sid, eid) {
   <div class="card">
     <h2>Fotos <span class="sp"></span><label class="btn sm primary">${I.cam} Foto<input type="file" accept="image/*" multiple hidden id="phIn"></label></h2>
     <div class="photos" id="phList"></div>
-    <p class="muted small" style="margin:0">Fotos werden verkleinert (max. 1280 px) und lokal gespeichert.</p>
+    <p class="muted small" style="margin:0">Fotos werden verkleinert (max. 1280 px) und lokal gespeichert. Mit ✎ zeichnest du Pfeile, Kreise und Text ins Foto.</p>
   </div>
   <p class="muted small" id="saveState">Wird automatisch gespeichert.</p>
   <button class="btn danger" data-act="delEntry">${I.trash} Tagesbericht löschen</button>`;
@@ -1252,7 +1924,7 @@ async function viewDiaryEntry(sid, eid) {
   const saveDeb = debounce(persist, 500);
   INP.e = el => { e[el.dataset.k] = el.value; saveDeb(); };
   function renderPhotos() {
-    $('#phList').innerHTML = e.photos.map((p, i) => `<div class="ph"><img src="${p}" data-act="viewPh" data-i="${i}" alt="Foto ${i + 1}"><button data-act="delPh" data-i="${i}" aria-label="Foto löschen">×</button></div>`).join('');
+    $('#phList').innerHTML = e.photos.map((p, i) => `<div class="ph"><img src="${p}" data-act="viewPh" data-i="${i}" alt="Foto ${i + 1}"><button class="mk" data-act="markPh" data-i="${i}" aria-label="Foto markieren">✎</button><button data-act="delPh" data-i="${i}" aria-label="Foto löschen">×</button></div>`).join('');
   }
   renderPhotos();
   $('#phIn').addEventListener('change', async ev => {
@@ -1262,12 +1934,167 @@ async function viewDiaryEntry(sid, eid) {
     ev.target.value = ''; renderPhotos(); await persist(); toast(files.length + ' Foto(s) hinzugefügt');
   });
   ACT.viewPh = d => showImage(e.photos[d.i]);
+  ACT.markPh = async d => { const out = await photoEditor(e.photos[+d.i]); if (out) { e.photos[+d.i] = out; renderPhotos(); await persist(); toast('Foto gespeichert'); } };
   ACT.delPh = async d => { if (await confirmDlg('Foto löschen?', 'Dieses Foto aus dem Tagesbericht entfernen?')) { e.photos.splice(d.i, 1); renderPhotos(); persist(); } };
   ACT.delEntry = async () => {
     if (!await confirmDlg('Tagesbericht löschen?', `Bericht vom ${fmtDate(e.date)} löschen?`)) return;
     const fresh = await DB.get(sid); fresh.diary = fresh.diary.filter(x => x.id !== eid); await DB.put(fresh);
     location.hash = `#/baustelle/${sid}/tagebuch`;
   };
+}
+
+/* =========================================================
+   5) WISSEN: Installationszonen & Spickzettel
+   ========================================================= */
+function zonesSvg() {
+  const z = (x, y, w, h, o = .38) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--acc)" opacity="${o}"/>`;
+  const vt = (x, t) => `<text x="${x}" y="112" transform="rotate(-90 ${x} 112)" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="var(--fg)">${t}</text>`;
+  return `<svg viewBox="0 0 400 262" role="img" aria-label="Installationszonen an einer Wand mit Tür und Fenster">
+    <rect x="20" y="20" width="360" height="210" fill="var(--chip)" stroke="var(--muted)" stroke-width="1"/>
+    ${z(20, 32.6, 360, 25.2)}${z(20, 192.2, 360, 25.2)}
+    <rect x="20" y="120.8" width="90" height="25.2" fill="var(--acc)" opacity=".22" stroke="var(--acc)" stroke-dasharray="3 2"/>
+    ${z(28.4, 20, 16.8, 210)}${z(354.8, 20, 16.8, 210)}
+    ${z(84.8, 20, 16.8, 210)}${z(192.4, 20, 16.8, 210)}
+    ${z(224.8, 20, 16.8, 210)}${z(325.4, 20, 16.8, 210)}
+    <rect x="110" y="62" width="74" height="168" fill="var(--card)" stroke="var(--fg)" stroke-width="1.4"/>
+    <text x="147" y="150" text-anchor="middle" font-size="10" fill="var(--muted)">Tür</text>
+    <rect x="250" y="45.2" width="67" height="113.4" fill="var(--card)" stroke="var(--fg)" stroke-width="1.4"/>
+    <text x="283.5" y="106" text-anchor="middle" font-size="10" fill="var(--muted)">Fenster</text>
+    <rect x="196" y="136.5" width="10" height="10" rx="1.5" fill="var(--card)" stroke="var(--fg)" stroke-width="1.3"/>
+    <circle cx="65" cy="204.8" r="6" fill="var(--card)" stroke="var(--fg)" stroke-width="1.3"/><circle cx="63" cy="204.8" r="1" fill="var(--fg)"/><circle cx="67" cy="204.8" r="1" fill="var(--fg)"/>
+    <circle cx="95" cy="133.4" r="6" fill="var(--card)" stroke="var(--fg)" stroke-width="1.3"/><circle cx="93" cy="133.4" r="1" fill="var(--fg)"/><circle cx="97" cy="133.4" r="1" fill="var(--fg)"/>
+    <text x="58" y="48.5" font-size="9" font-weight="700" fill="var(--fg)">ZW-o</text>
+    <text x="215" y="208.5" font-size="9" font-weight="700" fill="var(--fg)">ZW-u</text>
+    <text x="49" y="137" font-size="9" font-weight="700" fill="var(--fg)">ZW-m</text>
+    ${vt(36.8, 'ZS-e')}${vt(363.2, 'ZS-e')}${vt(93.2, 'ZS-t')}${vt(200.8, 'ZS-t')}${vt(233.2, 'ZS-f')}${vt(333.8, 'ZS-f')}
+    <text x="20" y="14" font-size="9" fill="var(--muted)">Decke</text>
+    <text x="20" y="243" font-size="9" fill="var(--muted)">FFB (Fertigfußboden)</text>
+    <g font-size="9" fill="var(--muted)">
+      <rect x="20" y="250" width="10" height="8" fill="var(--acc)" opacity=".38"/><text x="34" y="257">Installationszone</text>
+      <rect x="128" y="249" width="9" height="9" rx="1.5" fill="none" stroke="var(--fg)"/><text x="141" y="257">Schalter 105 cm</text>
+      <circle cx="238" cy="253.5" r="4.5" fill="none" stroke="var(--fg)"/><text x="246" y="257">Steckdose 30 / 115 cm</text>
+    </g>
+  </svg>`;
+}
+
+function viewKnowledge() {
+  setHeader('Wissen');
+  const open = LS.get('kopen', ['zonen']);
+  const sec = (id, title, sub, body) => `<details class="calc-card kbs" data-id="${id}" ${open.includes(id) ? 'open' : ''}><summary><div>${title}<small>${sub}</small></div></summary><div class="body kb">${body}</div></details>`;
+  main().innerHTML = `
+  <div class="card" style="padding:10px"><input id="kbq" type="search" placeholder="Suchen, z. B. IP44, Schutzleiter, grau …" autocomplete="off"></div>
+
+  ${sec('zonen', 'Installationszonen', 'DIN 18015-3 – wo Leitungen in der Wand liegen dürfen', `
+    <div class="zones">${zonesSvg()}</div>
+    <table class="k"><tr><th>Zone</th><th>Lage</th><th>Vorzugsmaß</th></tr>
+      <tr><td><b>ZW-o</b></td><td>waagerecht, 15–45 cm unter fertiger Decke</td><td>30 cm</td></tr>
+      <tr><td><b>ZW-m</b></td><td>waagerecht, 100–130 cm über FFB – nur an Wänden mit Arbeitsflächen (z. B. Küche)</td><td>115 cm</td></tr>
+      <tr><td><b>ZW-u</b></td><td>waagerecht, 15–45 cm über FFB</td><td>30 cm</td></tr>
+      <tr><td><b>ZS-t</b></td><td>senkrecht, 10–30 cm neben Rohbaukanten von Türen</td><td>15 cm</td></tr>
+      <tr><td><b>ZS-f</b></td><td>senkrecht, 10–30 cm neben Rohbaukanten von Fenstern</td><td>15 cm</td></tr>
+      <tr><td><b>ZS-e</b></td><td>senkrecht, 10–30 cm neben Rohbauecken</td><td>15 cm</td></tr></table>
+    <ul>
+      <li>Leitungen nur <b>waagerecht oder senkrecht</b> innerhalb der Zonen führen – nie schräg.</li>
+      <li>Schalter möglichst in der senkrechten Zone neben der Tür, Vorzugsmaß <b>105 cm</b> über FFB.</li>
+      <li>Steckdosen und Auslässe in den waagerechten Zonen: <b>30 cm</b> über FFB, über Arbeitsflächen <b>115 cm</b>.</li>
+      <li>Auslässe außerhalb der Zonen (z. B. Wandleuchte) mit einer <b>senkrechten Stichleitung</b> aus der nächsten waagerechten Zone anfahren.</li>
+      <li>Vor dem Bohren und Dübeln: Leitungen in den Zonen erwarten – auch beim Kunden darauf hinweisen.</li>
+    </ul>`)}
+
+  ${sec('ip', 'IP-Schutzarten', 'DIN EN 60529 – Fremdkörper- und Wasserschutz', `
+    <h4>1. Ziffer – Berührungs- und Fremdkörperschutz</h4>
+    <table class="k">${[['0', 'kein Schutz'], ['1', 'Fremdkörper > 50 mm (Handrücken)'], ['2', 'Fremdkörper > 12,5 mm (Finger)'], ['3', 'Fremdkörper > 2,5 mm (Werkzeug)'], ['4', 'Fremdkörper > 1 mm (Draht)'], ['5', 'staubgeschützt'], ['6', 'staubdicht']].map(([a, b]) => `<tr><td style="width:40px"><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>
+    <h4>2. Ziffer – Wasserschutz</h4>
+    <table class="k">${[['0', 'kein Schutz'], ['1', 'senkrecht fallendes Tropfwasser'], ['2', 'Tropfwasser bis 15° Neigung'], ['3', 'Sprühwasser bis 60° gegen die Senkrechte'], ['4', 'Spritzwasser aus allen Richtungen'], ['5', 'Strahlwasser (Düse)'], ['6', 'starkes Strahlwasser'], ['7', 'zeitweiliges Untertauchen'], ['8', 'dauerndes Untertauchen'], ['9K', 'Hochdruck- / Dampfstrahlreinigung']].map(([a, b]) => `<tr><td style="width:40px"><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>
+    <h4>Typische Anwendungen</h4>
+    <ul><li><b>IP20</b> – trockene Innenräume</li><li><b>IPX4 / IP44</b> – Bad Bereich 1 und 2, überdachter Außenbereich</li><li><b>IPX5</b> – Bad Bereich 1/2, wenn mit Strahlwasser gereinigt wird (z. B. öffentliche Duschen)</li>
+      <li><b>IP54 / IP55</b> – Außenbereich, Garage, Werkstatt</li><li><b>IP65</b> – Außenleuchten, staubige Bereiche, Abspritzen</li><li><b>IPX7</b> – Bad Bereich 0 · <b>IP67 / IP68</b> – Bodeneinbau, Unterwasser</li></ul>`)}
+
+  ${sec('bad', 'Badbereiche', 'DIN VDE 0100-701 – Räume mit Badewanne oder Dusche', `
+    <table class="k"><tr><th>Bereich</th><th>Ausdehnung</th><th>Anforderungen</th></tr>
+      <tr><td><b>0</b></td><td>Innenraum von Wanne bzw. Duschtasse</td><td>mind. IPX7, nur fest angebrachte Verbraucher mit SELV ≤ 12 V AC / 30 V DC</td></tr>
+      <tr><td><b>1</b></td><td>über Wanne/Dusche bis 2,25 m über FFB; bei Duschen ohne Wanne 1,20 m um den Wasserauslass</td><td>mind. IPX4 (IPX5 bei Strahlwasser); nur fest angeschlossene Geräte (z. B. Leuchte, Warmwasserbereiter, Lüfter); keine Schalter und Steckdosen (außer SELV/PELV ≤ 12 V AC / 30 V DC)</td></tr>
+      <tr><td><b>2</b></td><td>60 cm waagerecht neben Bereich 1, bis 2,25 m Höhe</td><td>mind. IPX4 (IPX5 bei Strahlwasser); keine Steckdosen (Ausnahme: Rasiersteckdose mit Trenntrafo, SELV)</td></tr></table>
+    <ul><li>Alle Stromkreise im Bad: <b>RCD ≤ 30 mA</b>.</li><li>Steckdosen erst außerhalb von Bereich 2, also mind. 60 cm vom Rand der Wanne/Dusche.</li><li>Leitungen für Bereich 0–2 nur zur Versorgung der dort zulässigen Geräte; Verlegung in Wänden möglichst senkrecht von oben bzw. von der Rückseite.</li></ul>`)}
+
+  ${sec('farben', 'Aderfarben', 'DIN VDE 0293-308 / HD 308 S2', `
+    <table class="k"><tr><th>Leiter</th><th>Farbe</th></tr>
+      <tr><td>L1</td><td><span class="dot" style="background:#7a4a24"></span>braun</td></tr>
+      <tr><td>L2</td><td><span class="dot" style="background:#111"></span>schwarz</td></tr>
+      <tr><td>L3</td><td><span class="dot" style="background:#8a8f96"></span>grau</td></tr>
+      <tr><td>N</td><td><span class="dot" style="background:#2f6fd6"></span>blau</td></tr>
+      <tr><td>PE</td><td><span class="dot" style="background:linear-gradient(90deg,#1f9d3a 50%,#f2d01b 50%)"></span>grün-gelb</td></tr></table>
+    <h4>Mehradrige Leitungen (aktuell)</h4>
+    <ul><li><b>3-adrig -J:</b> gn-ge · blau · braun</li><li><b>4-adrig -J (ohne N):</b> gn-ge · braun · schwarz · grau</li><li><b>5-adrig -J:</b> gn-ge · blau · braun · schwarz · grau</li><li><b>2-adrig -O:</b> blau · braun</li></ul>
+    <h4>Altanlagen</h4>
+    <ul><li>Bis ca. 2006: 5-adrig <b>gn-ge · blau · braun · schwarz · schwarz</b> – Außenleiter nicht sicher an der Farbe erkennbar.</li>
+      <li>Sehr alte Anlagen (vor ca. 1965): andere Farben, z. B. Schutzleiter <b>rot</b>, Neutralleiter <b>grau</b> – nie auf Farben verlassen, immer messen.</li>
+      <li>Blau darf als Außenleiter nur verwendet werden, wenn kein N vorhanden ist, und muss dann an den Enden gekennzeichnet werden. Grün-gelb ausschließlich für PE/PEN.</li></ul>`)}
+
+  ${sec('leitung', 'Leitungstypen & Kurzzeichen', 'Was wofür – NYM, NYY, H07RN-F …', `
+    <table class="k"><tr><th>Typ</th><th>Einsatz</th></tr>
+      <tr><td><b>NYM</b></td><td>Mantelleitung für Innenräume: auf, im und unter Putz, trocken/feucht/nass; nicht im Erdreich, nicht in gerüttelten/gestampften Beton</td></tr>
+      <tr><td><b>NYY</b></td><td>Kabel für Erde, Wasser, Beton, innen und außen</td></tr>
+      <tr><td><b>NAYY</b></td><td>wie NYY, Aluminiumleiter (Zuleitungen, Hausanschluss)</td></tr>
+      <tr><td><b>NYCWY</b></td><td>Erdkabel mit konzentrischem Leiter (PE/PEN als Schirm)</td></tr>
+      <tr><td><b>NHXMH</b></td><td>halogenfreie Mantelleitung – Rettungswege, öffentliche Gebäude</td></tr>
+      <tr><td><b>(N)HXH E30/E90</b></td><td>mit Funktionserhalt – Sicherheitsbeleuchtung, Brandmelde-/Rauchabzugsanlagen</td></tr>
+      <tr><td><b>H07V-U / -R / -K</b></td><td>Aderleitung ein-/mehr-/feindrähtig – nur in Rohr, Kanal, Verteiler</td></tr>
+      <tr><td><b>H05VV-F</b></td><td>leichte PVC-Schlauchleitung für Haushaltsgeräte</td></tr>
+      <tr><td><b>H07RN-F</b></td><td>schwere Gummischlauchleitung – Baustelle, außen, mechanisch belastet</td></tr>
+      <tr><td><b>J-Y(St)Y</b></td><td>Fernmelde-/Installationskabel: Klingel, Sprechanlage; grüner Mantel für KNX/EIB-Bus</td></tr>
+      <tr><td><b>Cat 6A / Cat 7</b></td><td>Datennetz (Verlegekabel)</td></tr></table>
+    <h4>Kurzzeichen</h4>
+    <ul><li><b>N</b> = nationale (VDE-)Norm · <b>H</b> = harmonisierter Typ</li><li><b>03 / 05 / 07</b> = 300/300 V · 300/500 V · 450/750 V</li>
+      <li><b>Y</b> = PVC · <b>R</b> = Gummi · <b>N</b> (nach Isolierung) = Polychloropren · <b>X</b> = vernetzt · <b>H</b> = halogenfrei</li>
+      <li><b>M</b> = Mantelleitung · <b>A</b> = Aluminium · <b>C</b> = konzentrischer Leiter/Schirm · <b>(St)</b> = statischer Schirm</li>
+      <li><b>-J</b> = mit grün-gelbem Schutzleiter · <b>-O</b> = ohne</li><li><b>-U</b> eindrähtig · <b>-R</b> mehrdrähtig · <b>-K</b> feindrähtig (feste Verlegung) · <b>-F</b> feindrähtig (flexibel)</li></ul>`)}
+
+  ${sec('quer', 'Mindestquerschnitte & Schutzleiter', 'VDE 0100-520 / -540, DIN 18015-1, DIN 18014', `
+    <ul><li>Feste Verlegung, Leistungs- und Lichtstromkreise: <b>1,5 mm² Cu</b></li><li>Melde- und Steuerstromkreise: <b>0,5 mm² Cu</b></li>
+      <li>Hauptleitung im Wohngebäude (DIN 18015-1): mind. <b>10 mm² Cu</b></li><li>PEN-Leiter fest verlegt: mind. <b>10 mm² Cu</b> bzw. <b>16 mm² Al</b></li></ul>
+    <h4>Schutzleiter (VDE 0100-540)</h4>
+    <table class="k"><tr><th>Außenleiter S</th><th>Schutzleiter</th></tr><tr><td>≤ 16 mm²</td><td>wie S</td></tr><tr><td>25 / 35 mm²</td><td>16 mm²</td></tr><tr><td>&gt; 35 mm²</td><td>S / 2</td></tr></table>
+    <ul><li>Einzeln verlegter PE (nicht in der Leitung): <b>2,5 mm²</b> mit mechanischem Schutz, sonst <b>4 mm²</b> Cu</li></ul>
+    <h4>Potentialausgleich</h4>
+    <ul><li>Schutzpotentialausgleich (Haupt-PA): mind. halber Querschnitt des größten PE, mind. <b>6 mm² Cu</b>, max. erforderlich 25 mm² Cu</li>
+      <li>Zusätzlicher Schutzpotentialausgleich: <b>2,5 mm²</b> geschützt / <b>4 mm²</b> ungeschützt Cu</li>
+      <li>Fundament-/Ringerder (DIN 18014): Rundstahl mind. <b>10 mm</b> oder Bandstahl <b>30 × 3,5 mm</b></li></ul>`)}
+
+  ${sec('schutz', 'Abschaltzeiten & Schutzeinrichtungen', 'VDE 0100-410, -420', `
+    <table class="k"><tr><th>System (U0 = 230 V)</th><th>Endstromkreise ≤ 32 A</th><th>Verteiler / &gt; 32 A</th></tr>
+      <tr><td>TN</td><td>0,4 s</td><td>5 s</td></tr><tr><td>TT</td><td>0,2 s</td><td>1 s</td></tr></table>
+    <h4>Auslösestrom Ia (sofortige Abschaltung LS)</h4>
+    <ul><li>Typ B: 5 · In · Typ C: 10 · In · Typ D: 20 · In</li><li>gG-Sicherungen: Ia aus Zeit-Strom-Kennlinie für 0,4 s bzw. 5 s</li></ul>
+    <h4>RCD 30 mA gefordert (Auswahl)</h4>
+    <ul><li>Steckdosen bis 32 A für die Benutzung durch Laien und zur allgemeinen Verwendung</li><li>Endstromkreise im Außenbereich für tragbare Betriebsmittel bis 32 A</li>
+      <li>Beleuchtungsstromkreise in Wohnungen</li><li>Alle Stromkreise in Räumen mit Badewanne/Dusche</li></ul>
+    <h4>Brandschutzschalter (AFDD)</h4>
+    <ul><li>Nach VDE 0100-420 in bestimmten Räumen gefordert (z. B. Schlafräume in Kinder- und Seniorenheimen, feuergefährdete Betriebsstätten), sonst empfohlen.</li></ul>`)}
+
+  ${sec('pruef', 'Prüfgrenzwerte', 'Erstprüfung DIN VDE 0100-600', `
+    <table class="k"><tr><th>Messung</th><th>Grenzwert</th></tr>
+      <tr><td>Durchgängigkeit Schutzleiter RLO</td><td>niederohmig, plausibel zur Leitungslänge (Messstrom ≥ 200 mA)</td></tr>
+      <tr><td>Isolationswiderstand RISO</td><td>≥ 1 MΩ bei 500 V DC (SELV/PELV: ≥ 0,5 MΩ bei 250 V)</td></tr>
+      <tr><td>Schleifenimpedanz Zs</td><td>Zs ≤ 2/3 · U0 / Ia (2/3-Regel für Messung am kalten Leiter)</td></tr>
+      <tr><td>RCD Auslösezeit tA bei IΔn</td><td>≤ 300 ms (selektiv S: 130–500 ms)</td></tr>
+      <tr><td>RCD Auslösestrom IA</td><td>0,5 … 1,0 · IΔn (Wechselstrom)</td></tr>
+      <tr><td>Berührungsspannung UB</td><td>≤ 50 V (in Sonderbereichen 25 V)</td></tr>
+      <tr><td>TT-System</td><td>RA · IΔn ≤ 50 V</td></tr></table>
+    <ul><li>Reihenfolge: Besichtigung → Erprobung → Messung. Ergebnisse dokumentieren (Prüfprotokoll im Baustellen-Tab).</li></ul>`)}
+
+  <div class="note">Kurzfassung als Gedächtnisstütze. Maßgeblich sind die jeweils gültigen Normen und Herstellerangaben.</div>`;
+
+  $$('details.kbs').forEach(d => d.addEventListener('toggle', () => { if (!$('#kbq').value) LS.set('kopen', $$('details.kbs[open]').map(x => x.dataset.id)); }));
+  $('#kbq').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    const stored = LS.get('kopen', ['zonen']);
+    $$('details.kbs').forEach(d => {
+      if (!q) { d.hidden = false; d.open = stored.includes(d.dataset.id); return; }
+      const hit = d.textContent.toLowerCase().includes(q);
+      d.hidden = !hit; d.open = hit;
+    });
+  });
 }
 
 /* =========================================================
