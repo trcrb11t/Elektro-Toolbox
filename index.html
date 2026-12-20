@@ -225,7 +225,7 @@ table.k td:first-child{white-space:nowrap}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -1373,18 +1373,136 @@ function viewXsec() {
   calc();
 }
 
+/* ---------- Baustellen-Speicher: lokal (IndexedDB) oder gemeinsam über den Lager-Server ---------- */
+const stableStr = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x);
+const SITE_ARR = { diary: 'diary', todo: 'todos', test: 'tests', room: 'rooms' };
+const Sites = {
+  snap: {},
+  remote() { return !!Lager.cfg(); },
+  base() { return Lager.cfg().url.replace(/\/+$/, ''); },
+  toUrl(p) { return typeof p === 'string' && p.startsWith('img:') ? `${this.base()}/img/${p.slice(4)}.jpg` : p; },
+  toKey(p) { const m = typeof p === 'string' && p.match(/\/img\/([0-9a-f]{20})\.jpg(\?.*)?$/); return m ? 'img:' + m[1] : p; },
+  siteFields(s) { const o = {}; Object.keys(s).forEach(k => { if (!['id', 'type', 'updated', 'diary', 'todos', 'tests', 'rooms'].includes(k) && k[0] !== '_') o[k] = s[k]; }); return o; },
+  docData(kind, o) { const { id, ...rest } = o; if (kind === 'diary') rest.photos = (rest.photos || []).map(p => this.toKey(p)); return rest; },
+  offlineNote(t) { if (Date.now() - (this._lastNote || 0) > 60000) { this._lastNote = Date.now(); toast(`Offline – Stand vom ${fmtStamp(t)}. Änderungen werden nicht gespeichert.`, 4500); } },
+  async all() {
+    if (!this.remote()) return DB.all('site');
+    try {
+      const d = await Lager.api('GET', '/api/sites');
+      const list = d.sites.map(x => ({ ...x.data, id: x.id, type: 'site', updated: x.updated, _by: x.updated_by, _nDiary: x.n_diary, _open: x.n_open, _nTests: x.n_tests, _nRooms: x.n_rooms }));
+      LS.set('siteListCache', { list, t: Date.now() });
+      this._listOnline = true;
+      return list;
+    } catch (e) {
+      this._listOnline = false; this._listErr = e.message;
+      const c = LS.get('siteListCache', null);
+      if (c) this.offlineNote(c.t);
+      return c ? c.list : [];
+    }
+  },
+  async get(sid) {
+    if (!this.remote()) return DB.get(sid);
+    let d;
+    try {
+      d = await Lager.api('GET', '/api/sites/' + encodeURIComponent(sid));
+      d.t = Date.now();
+      try {
+        const ids = LS.get('siteCacheIds', []).filter(x => x !== sid); ids.unshift(sid);
+        ids.slice(15).forEach(x => localStorage.removeItem('etb_siteCache_' + x));
+        LS.set('siteCacheIds', ids.slice(0, 15)); LS.set('siteCache_' + sid, d);
+      } catch {}
+    } catch (e) {
+      if (/nicht gefunden/i.test(e.message)) return null;
+      d = LS.get('siteCache_' + sid, null);
+      if (!d) { toast(e.message, 4000); return null; }
+      this.offlineNote(d.t);
+    }
+    const s = { ...d.site.data, id: d.site.id, type: 'site', updated: d.site.updated, _by: d.site.updated_by, diary: [], todos: [], tests: [], rooms: [] };
+    const snap = { site: stableStr(this.siteFields(s)), siteRev: d.site.rev, docs: {} };
+    for (const x of d.docs) {
+      const o = { ...x.data, id: x.id };
+      if (x.kind === 'diary') o.photos = (o.photos || []).map(p => this.toUrl(p));
+      if (x.kind === 'diary') { o._by = x.updated_by; o._upd = x.updated; }
+      s[SITE_ARR[x.kind]].push(o);
+      snap.docs[x.id] = { kind: x.kind, json: stableStr(this.docData(x.kind, x.data)), rev: x.rev };
+    }
+    this.snap[s.id] = snap;
+    return s;
+  },
+  async put(s) {
+    if (!this.remote()) { await DB.put(s); return true; }
+    const sid = s.id, create = !this.snap[sid];
+    const snap = this.snap[sid] || { site: '', siteRev: null, docs: {} };
+    try {
+      for (const e of s.diary || []) {
+        e.photos ||= [];
+        for (let i = 0; i < e.photos.length; i++) {
+          const p = e.photos[i];
+          if (typeof p === 'string' && p.startsWith('data:')) { const r = await Lager.api('POST', '/api/photos', { site_id: sid, full: p }); e.photos[i] = this.toUrl('img:' + r.key); }
+        }
+      }
+      const clean = o => { const c = {}; Object.keys(o).forEach(k => { if (k[0] !== '_') c[k] = o[k]; }); return c; };
+      const body = { site: null, upsert: [], delete: [], create };
+      const sf = this.siteFields(s);
+      if (create || stableStr(sf) !== snap.site) body.site = { data: sf, rev: snap.siteRev };
+      const seen = new Set();
+      for (const [kind, key] of Object.entries(SITE_ARR)) for (const o of s[key] || []) {
+        const data = this.docData(kind, clean(o)), js = stableStr(data), old = snap.docs[o.id];
+        seen.add(o.id);
+        if (!old || old.json !== js) body.upsert.push({ id: o.id, kind, data, rev: old ? old.rev : null });
+      }
+      Object.entries(snap.docs).forEach(([id, old]) => { if (!seen.has(id)) body.delete.push({ id, rev: old.rev }); });
+      const keysOf = j => j.match(/img:[0-9a-f]{20}/g) || [];
+      const oldKeys = Object.values(snap.docs).filter(d => d.kind === 'diary').flatMap(d => keysOf(d.json));
+      const newKeys = new Set((s.diary || []).flatMap(e => (e.photos || []).map(p => this.toKey(p))));
+      if (body.site || body.upsert.length || body.delete.length) {
+        const r = await Lager.api('POST', `/api/sites/${encodeURIComponent(sid)}/sync`, body);
+        if (body.site) { snap.site = stableStr(body.site.data); snap.siteRev = r.site_rev; }
+        body.upsert.forEach(u => { snap.docs[u.id] = { kind: u.kind, json: stableStr(u.data), rev: r.revs[u.id] }; });
+        body.delete.forEach(d => { delete snap.docs[d.id]; });
+        this.snap[sid] = snap;
+      }
+      oldKeys.filter(k => !newKeys.has(k)).forEach(k => Lager.api('DELETE', '/api/photos/' + k.slice(4)).catch(() => {}));
+      return true;
+    } catch (e) {
+      toast(/geändert/.test(e.message) ? e.message + ' – die Ansicht wurde neu geladen. Bitte Änderung ggf. wiederholen.' : 'Nicht gespeichert: ' + e.message, 5000);
+      return false;
+    }
+  },
+  async del(sid) {
+    if (!this.remote()) return DB.del(sid);
+    try { await Lager.api('DELETE', '/api/sites/' + encodeURIComponent(sid)); delete this.snap[sid]; return true; }
+    catch (e) { toast('Nicht gelöscht: ' + e.message, 4000); return false; }
+  },
+  async migrate(local) {
+    // lokale Baustelle (mit eingebetteten Fotos) auf den Server übertragen – gleiche IDs, daher wiederholbar
+    delete this.snap[local.id];
+    return this.put(structuredClone(local));
+  }
+};
+
 /* =========================================================
    4) BAUSTELLE: BAUTAGEBUCH & TO-DOS
    ========================================================= */
 async function viewSiteList() {
-  setHeader('Baustellen', null, `<button class="ib" data-act="imp" aria-label="Importieren">${I.imp}</button>`);
-  const list = await DB.all('site');
+  const myHash = location.hash, remote = Sites.remote();
+  setHeader('Baustellen', null, `${remote ? `<button class="ib" data-act="sRefresh" aria-label="Aktualisieren">${I.refresh}</button>` : ''}<button class="ib" data-act="imp" aria-label="Importieren">${I.imp}</button>`);
+  if (remote) main().innerHTML = '<div class="empty"><p>Lade Baustellen …</p></div>';
+  const list = await Sites.all();
+  if (location.hash !== myHash) return;
+  const migrated = LS.get('sitesMigrated', []);
+  const local = remote ? (await DB.all('site')).filter(x => !migrated.includes(x.id)) : [];
   main().innerHTML = `
+    ${remote ? (Sites._listOnline ? `<div class="muted small" style="margin:0 2px 8px"><span class="ok">●</span> Firmen-Server · alle Mitarbeiter sehen diese Baustellen</div>`
+      : `<div class="note" style="border-color:var(--bad)"><b>Offline:</b> ${esc(Sites._listErr || '')}<br>Angezeigt wird der letzte bekannte Stand. Änderungen sind erst wieder online möglich.</div>`) : ''}
+    ${local.length ? `<div class="card"><h2>📤 Baustellen von diesem Handy übertragen</h2>
+      <p class="small" style="margin-top:0">Auf diesem Gerät liegen noch ${local.length} Baustelle(n), die nur du siehst: ${esc(local.map(x => x.name).join(', '))}. Übertrage sie auf den Firmen-Server, damit alle Mitarbeiter sie sehen.</p>
+      <div class="btns"><button class="btn primary" data-act="migrate">Jetzt übertragen</button><button class="btn" data-act="migrateSkip">Nicht übertragen</button></div></div>` : ''}
     <button class="btn primary block" data-act="new">${I.plus} Neue Baustelle</button>
     <div style="height:12px"></div>
-    ${list.length ? `<div class="card">${list.map(s => { const open = (s.todos || []).filter(t => !t.done).length; return `
+    ${list.length ? `<div class="card">${list.map(s => { const open = s._open ?? (s.todos || []).filter(t => !t.done).length; return `
       <a class="tile list-item" href="#/baustelle/${s.id}">
-        <div class="grow"><b>${esc(s.name)}</b><div class="muted small">${esc(s.address || '')}${s.address ? ' · ' : ''}${(s.diary || []).length} Einträge · ${fmtStamp(s.updated)}</div></div>
+        <div class="grow"><b>${esc(s.name)}</b><div class="muted small">${esc(s.address || '')}${s.address ? ' · ' : ''}${s._nDiary ?? (s.diary || []).length} Einträge · ${fmtStamp(s.updated)}${s._by ? ' · ' + esc(s._by) : ''}</div></div>
         ${open ? `<span class="badge">${open} offen</span>` : ''}
       </a>`; }).join('')}</div>`
     : `<div class="empty">${I.site}<p><b>Noch keine Baustellen</b></p><p class="small">Führe pro Baustelle ein Bautagebuch mit Fotos und eine To-Do-Liste – und teile beides mit Kollegen.</p></div>`}`;
@@ -1396,15 +1514,30 @@ async function viewSiteList() {
       { name: 'client', label: 'Auftraggeber' }] });
     if (!r) return;
     const s = { id: uid(), type: 'site', name: r.name.trim(), address: r.address.trim(), client: r.client.trim(), contact: '', notes: '', diary: [], todos: [], created: Date.now() };
-    await DB.put(s); location.hash = `#/baustelle/${s.id}`;
+    if (await Sites.put(s)) location.hash = `#/baustelle/${s.id}`;
+  };
+  ACT.sRefresh = () => rerender();
+  if (remote) POLL = setInterval(() => { if (!document.hidden && location.hash === myHash && !$('dialog[open]')) rerender(); }, 30000);
+  ACT.migrateSkip = async () => {
+    if (!await confirmDlg('Nicht übertragen?', 'Die Baustellen bleiben nur auf diesem Gerät gespeichert (in der Datensicherung unter Einstellungen enthalten), werden hier aber nicht mehr angezeigt.', 'Nicht übertragen', 'primary')) return;
+    LS.set('sitesMigrated', [...migrated, ...local.map(x => x.id)]); rerender();
+  };
+  ACT.migrate = async () => {
+    let ok = 0;
+    for (const x of local) {
+      toast(`Übertrage „${x.name}“ …`, 8000);
+      if (await Sites.migrate(x)) { ok++; migrated.push(x.id); LS.set('sitesMigrated', migrated); }
+    }
+    toast(ok === local.length ? `${ok} Baustelle(n) übertragen` : `${ok} von ${local.length} übertragen – bitte erneut versuchen`, 4000);
+    rerender();
   };
 }
 
 async function viewSite(id, tab) {
-  const s = await DB.get(id);
+  const s = await Sites.get(id);
   if (!s) { location.hash = '#/baustelle'; return; }
   s.diary ||= []; s.todos ||= [];
-  const save = async (re = true) => { await DB.put(s); if (re) await rerender(); };
+  const save = async (re = true) => { await Sites.put(s); if (re) await rerender(); };
   setHeader(s.name, '#/baustelle', `<button class="ib" data-act="print" aria-label="Drucken / PDF">${I.print}</button><button class="ib" data-act="share" aria-label="Teilen">${I.share}</button>`);
   const nOpen = s.todos.filter(t => !t.done).length;
   const tabs = `<div class="seg sm">${[['tagebuch', 'Tagebuch'], ['todos', `To-Dos${nOpen ? ' (' + nOpen + ')' : ''}`], ['pruefung', 'Prüfung'], ['aufmass', 'Aufmaß'], ['infos', 'Infos']].map(([k, l]) => `<a href="#/baustelle/${s.id}/${k}" class="${tab === k ? 'on' : ''}">${l}</a>`).join('')}</div>`;
@@ -1473,13 +1606,22 @@ async function viewSite(id, tab) {
       ${f('notes', 'Notizen (Zugang, Schlüssel, Besonderheiten …)', 'textarea')}
       <p class="muted small" style="margin:0">Wird automatisch gespeichert.</p></div>
       <button class="btn danger" data-act="delSite">${I.trash} Baustelle löschen</button>`;
-    const saveInfo = debounce(async () => { await DB.put(s); setHeader(s.name, '#/baustelle', $('#hdrActions').innerHTML); }, 500);
+    const saveInfo = debounce(async () => { await Sites.put(s); setHeader(s.name, '#/baustelle', $('#hdrActions').innerHTML); }, 500);
     INP.info = el => { s[el.dataset.k] = el.value; saveInfo(); };
-    ACT.delSite = async () => { if (await confirmDlg('Baustelle löschen?', `„${s.name}“ mit Bautagebuch, Fotos und To-Dos löschen? Das kann nicht rückgängig gemacht werden.`)) { await DB.del(s.id); location.hash = '#/baustelle'; } };
+    ACT.delSite = async () => { if (await confirmDlg('Baustelle löschen?', `„${s.name}“ mit Bautagebuch, Fotos, To-Dos, Prüfprotokollen und Aufmaß löschen?${Sites.remote() ? ' Sie wird für alle Mitarbeiter gelöscht.' : ''} Das kann nicht rückgängig gemacht werden.`)) { if (await Sites.del(s.id) !== false) location.hash = '#/baustelle'; } };
   }
 
   ACT.share = async () => {
-    const fresh = await DB.get(s.id);
+    const fresh = await Sites.get(s.id);
+    if (!fresh) return;
+    if (Sites.remote()) {
+      const open = fresh.todos.filter(t => !t.done);
+      const v = await choiceDialog('Baustelle teilen', `„${fresh.name}“ liegt auf dem Firmen-Server – alle Mitarbeiter mit Zugang sehen sie automatisch in der App.`,
+        [['todo', 'Offene To-Dos als Text senden', 'primary'], ['print', 'Bautagebuch als PDF', ''], ['cancel', 'Schließen', '']]);
+      if (v === 'todo') shareText(`To-Dos – ${fresh.name}\n\n${open.map(t => `☐ ${t.text}${t.assignee ? ' (' + t.assignee + ')' : ''}${t.due ? ' – bis ' + fmtDate(t.due) : ''}`).join('\n') || 'Keine offenen Aufgaben'}`, 'To-Dos ' + fresh.name);
+      if (v === 'print') printSite(fresh);
+      return;
+    }
     const nPh = fresh.diary.reduce((a, e) => a + (e.photos || []).length, 0);
     const v = await choiceDialog('Baustelle teilen', `„${fresh.name}“ mit Bautagebuch (${fresh.diary.length}) und To-Dos (${fresh.todos.length}) an Kollegen senden.${nPh ? `\nEnthält ${nPh} Foto(s).` : ''}`,
       [['file', nPh ? 'Als Datei (mit Fotos)' : 'Als Datei teilen', 'primary'], ...(nPh ? [['filenp', 'Als Datei (ohne Fotos)', '']] : []), ['link', 'Als Link (ohne Fotos)', ''], ['todo', 'Offene To-Dos als Text', ''], ['cancel', 'Abbrechen', '']]);
@@ -1492,7 +1634,7 @@ async function viewSite(id, tab) {
       shareText(`To-Dos – ${fresh.name}\n\n${open.map(t => `☐ ${t.text}${t.assignee ? ' (' + t.assignee + ')' : ''}${t.due ? ' – bis ' + fmtDate(t.due) : ''}`).join('\n') || 'Keine offenen Aufgaben'}`, 'To-Dos ' + fresh.name);
     }
   };
-  ACT.print = async () => printSite(await DB.get(s.id));
+  ACT.print = async () => { const f = await Sites.get(s.id); if (f) printSite(f); };
 }
 
 /* ---------- Drucken (PDF) ---------- */
@@ -1593,15 +1735,15 @@ function siteTests(s, tabs) {
     if (!r) return;
     LS.set('netz', r.netz);
     const t = { id: uid(), name: r.name.trim(), kind: r.kind, netz: r.netz, date: r.date, inspector: LS.get('name', ''), device: LS.get('device', ''), insp: {}, circuits: [], notes: '', created: Date.now() };
-    s.tests.push(t); await DB.put(s); location.hash = `#/baustelle/${s.id}/pruefung/${t.id}`;
+    s.tests.push(t); await Sites.put(s); location.hash = `#/baustelle/${s.id}/pruefung/${t.id}`;
   };
 }
 
 async function viewTest(sid, tid) {
-  const s = await DB.get(sid), t = s && (s.tests || []).find(x => x.id === tid);
+  const s = await Sites.get(sid), t = s && (s.tests || []).find(x => x.id === tid);
   if (!t) { location.hash = sid ? `#/baustelle/${sid}/pruefung` : '#/baustelle'; return; }
   t.insp ||= {}; t.circuits ||= [];
-  const persist = async () => { const f = await DB.get(sid); const i = (f.tests || []).findIndex(x => x.id === tid); if (i < 0) return; f.tests[i] = t; await DB.put(f); };
+  const persist = async () => { const f = await Sites.get(sid); if (!f) return false; const i = (f.tests || []).findIndex(x => x.id === tid); if (i < 0) return false; f.tests[i] = t; return Sites.put(f); };
   const save = async () => { await persist(); await rerender(); };
   const saveDeb = debounce(persist, 500);
   const sm = testSummary(t);
@@ -1695,14 +1837,14 @@ async function viewTest(sid, tid) {
     const r = await formDialog({ title: 'Als Vorlage kopieren', ok: 'Kopieren', html: '<p class="muted small" style="margin-top:0">Stromkreise, Schutzorgane und Leitungen werden übernommen – Messwerte und Prüfpunkte nicht. Praktisch für die Wiederholungsprüfung.</p>',
       fields: [{ name: 'name', label: 'Bezeichnung', value: t.name, req: true }, { name: 'date', label: 'Datum', type: 'date', value: todayISO() }] });
     if (!r) return;
-    const f = await DB.get(sid);
+    const f = await Sites.get(sid);
     const n = { ...structuredClone(t), id: uid(), name: r.name.trim(), date: r.date, insp: {}, notes: '', created: Date.now(), inspector: LS.get('name', t.inspector || '') };
     n.circuits = n.circuits.map(c => ({ ...c, rlo: '', riso: '', zs: '', ik: '', rcdT: '', rcdIa: '', rcdUb: '', defect: false, note: '' }));
-    f.tests.push(n); await DB.put(f); location.hash = `#/baustelle/${sid}/pruefung/${n.id}`;
+    f.tests.push(n); await Sites.put(f); location.hash = `#/baustelle/${sid}/pruefung/${n.id}`;
   };
   ACT.delTest = async () => {
     if (!await confirmDlg('Prüfprotokoll löschen?', `„${t.name}“ mit allen Messwerten löschen?`)) return;
-    const f = await DB.get(sid); f.tests = f.tests.filter(x => x.id !== tid); await DB.put(f); location.hash = `#/baustelle/${sid}/pruefung`;
+    const f = await Sites.get(sid); f.tests = f.tests.filter(x => x.id !== tid); await Sites.put(f); location.hash = `#/baustelle/${sid}/pruefung`;
   };
 }
 
@@ -1824,7 +1966,8 @@ function siteAufmass(s, tabs, save) {
 function photoEditor(src) {
   return new Promise(res => {
     const img = new Image();
-    img.onerror = () => res(null);
+    img.onerror = () => { toast('Foto konnte nicht geladen werden', 3500); res(null); };
+    img.crossOrigin = 'anonymous';
     img.onload = () => {
       const d = document.createElement('dialog'); d.className = 'pe';
       const colors = ['#ff2d2d', '#ffd400', '#22c55e', '#2f8cff', '#ffffff', '#111111'];
@@ -1897,7 +2040,7 @@ function photoEditor(src) {
       d.addEventListener('cancel', e => { if (shapes.length) e.preventDefault(); });
       d.addEventListener('close', () => { d.remove(); res(result); });
     };
-    img.src = src;
+    img.src = /^https?:/.test(src) ? src + (src.includes('?') ? '&' : '?') + 'cors=1' : src;
   });
 }
 
@@ -1936,7 +2079,7 @@ function shrinkImage(file, max = 1280, q = 0.72) {
 }
 
 async function viewDiaryEntry(sid, eid) {
-  const s = await DB.get(sid);
+  const s = await Sites.get(sid);
   const e = s && (s.diary || []).find(x => x.id === eid);
   if (!e) { location.hash = sid ? `#/baustelle/${sid}` : '#/baustelle'; return; }
   e.photos ||= [];
@@ -1963,8 +2106,11 @@ async function viewDiaryEntry(sid, eid) {
   <button class="btn danger" data-act="delEntry">${I.trash} Tagesbericht löschen</button>`;
 
   const persist = async () => {
-    const fresh = await DB.get(sid); const idx = fresh.diary.findIndex(x => x.id === eid);
-    if (idx < 0) return; fresh.diary[idx] = e; await DB.put(fresh);
+    const fresh = await Sites.get(sid); if (!fresh) return;
+    const idx = fresh.diary.findIndex(x => x.id === eid);
+    if (idx < 0) { toast('Dieser Tagesbericht wurde inzwischen gelöscht', 4000); return; }
+    fresh.diary[idx] = e;
+    if (!await Sites.put(fresh)) { $('#saveState') && ($('#saveState').innerHTML = '<span class="bad">Nicht gespeichert – Verbindung prüfen. Text bleibt hier stehen.</span>'); return; }
     $('#saveState') && ($('#saveState').textContent = 'Gespeichert ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }));
   };
   const saveDeb = debounce(persist, 500);
@@ -1984,7 +2130,7 @@ async function viewDiaryEntry(sid, eid) {
   ACT.delPh = async d => { if (await confirmDlg('Foto löschen?', 'Dieses Foto aus dem Tagesbericht entfernen?')) { e.photos.splice(d.i, 1); renderPhotos(); persist(); } };
   ACT.delEntry = async () => {
     if (!await confirmDlg('Tagesbericht löschen?', `Bericht vom ${fmtDate(e.date)} löschen?`)) return;
-    const fresh = await DB.get(sid); fresh.diary = fresh.diary.filter(x => x.id !== eid); await DB.put(fresh);
+    const fresh = await Sites.get(sid); if (!fresh) return; fresh.diary = fresh.diary.filter(x => x.id !== eid); await Sites.put(fresh);
     location.hash = `#/baustelle/${sid}/tagebuch`;
   };
 }
@@ -2150,6 +2296,7 @@ const LAGER_CATS = ['Kabel & Leitungen', 'Rohre & Kanäle', 'Dosen & Kleinmateri
 const LAGER_UNITS = ['Stk.', 'm', 'Ring', 'Rolle', 'Pkg.', 'Karton', 'kg', 'Satz'];
 let POLL = null;
 
+const deviceId = () => { let d = LS.get('device', ''); if (!d) { d = uid(); LS.set('device', d); } return d; };
 const Lager = {
   cfg() { const c = LS.get('lager', null); return c && c.url && c.pw ? c : null; },
   async api(method, path, body, cfg) {
@@ -2160,7 +2307,7 @@ const Lager = {
     try {
       r = await fetch(c.url.replace(/\/+$/, '') + path, {
         method, cache: 'no-store', signal: ctl.signal,
-        headers: Object.assign({ 'Authorization': 'Bearer ' + c.pw, 'X-User': encodeURIComponent(c.name || LS.get('name', '') || '') }, body ? { 'Content-Type': 'application/json' } : {}),
+        headers: Object.assign({ 'Authorization': 'Bearer ' + c.pw, 'X-User': encodeURIComponent(c.name || LS.get('name', '') || ''), 'X-Device': deviceId() }, body ? { 'Content-Type': 'application/json' } : {}),
         body: body ? JSON.stringify(body) : undefined
       });
     } catch (e) {
@@ -2197,7 +2344,7 @@ function ensureLagerLists(items) {
   setDatalist('lagerCats', [...LAGER_CATS, ...items.map(i => i.category)]);
   setDatalist('lagerSuppliers', items.map(i => i.supplier));
 }
-async function ensureSiteList() { try { setDatalist('lagerSites', (await DB.all('site')).map(s => s.name)); } catch {} }
+async function ensureSiteList() { try { setDatalist('lagerSites', (await Sites.all()).map(s => s.name)); } catch {} }
 
 function stockState(it) {
   const av = it.available ?? (it.qty - (it.reserved || 0));
@@ -2617,6 +2764,14 @@ async function viewSettings() {
   catch { main().innerHTML = '<div class="card bad">Speicher (IndexedDB) nicht verfügbar. Bitte nicht im privaten Modus öffnen.</div>'; return; }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
   window.addEventListener('hashchange', route);
+  // Gemeinsame Listen beim Zurückholen der App aktualisieren
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || $('dialog[open]')) return;
+    const h = location.hash.replace(/\/$/, '');
+    const ae = document.activeElement;
+    if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+    if (/^#\/(lager|baustelle)(\/[^/]+(\/(tagebuch|todos|pruefung|aufmass))?)?$/.test(h) && Lager.cfg()) rerender();
+  });
   route();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

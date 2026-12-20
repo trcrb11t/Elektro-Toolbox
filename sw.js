@@ -1,6 +1,6 @@
 // Elektro Toolbox – Service Worker (offline-fähig)
 // Bei jeder neuen Version die Nummer erhöhen, damit Geräte das Update laden.
-const CACHE = 'etoolbox-v5';
+const CACHE = 'etoolbox-v6';
 const ASSETS = [
   './',
   './index.html',
