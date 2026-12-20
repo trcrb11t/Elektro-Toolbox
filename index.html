@@ -155,6 +155,26 @@ table.k th{color:var(--muted);font-size:12.5px}
 table.k td:first-child{white-space:nowrap}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid rgba(127,127,127,.5);margin-right:5px}
 .kb ul{margin:6px 0;padding-left:20px}.kb li{margin:3px 0}.kb h4{margin:12px 0 4px;font-size:14px}
+.lthumb{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:none;background:var(--chip)}
+.limg{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:var(--chip);margin-bottom:10px;cursor:zoom-in}
+.ltab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px;box-shadow:var(--sh)}
+.lhead,.lrow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,.55fr) auto;gap:8px;align-items:center;padding:0 10px}
+.lhead.noimg,.lrow.noimg{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) auto}
+.lhead{padding-top:9px;padding-bottom:9px}
+.lhead button{all:unset;display:block;cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.lhead button.on{color:var(--fg)}
+.lhead .r{text-align:right}
+.lrow{min-height:46px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:14.5px}
+.lrow:active{background:var(--chip)}
+.lrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.lrow .ic{margin-left:4px;font-size:12px;font-weight:400}
+.lrow .lo{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .qv{text-align:right;white-space:nowrap;min-width:62px;font-variant-numeric:tabular-nums}
+.lrow .qv small{color:var(--muted)}
+.lcat{padding:6px 10px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--chip);border-top:1px solid var(--line)}
+.th{width:34px;height:34px;border-radius:6px;object-fit:cover;background:var(--chip);display:block}
+.dotst{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dotst.bad{background:var(--bad)}.dotst.warn{background:var(--warn)}
 #print{display:none}
 @media print{
   body{background:#fff;color:#000}
@@ -205,7 +225,7 @@ table.k td:first-child{white-space:nowrap}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.4.0';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -244,6 +264,8 @@ const I = {
   refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
   server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>',
   history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
   cable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>',
   site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>'
@@ -2164,6 +2186,8 @@ const Lager = {
   }
 };
 
+const lagerImg = (it, thumb) => { const c = Lager.cfg(); return it && it.img && c ? `${c.url.replace(/\/+$/, '')}/img/${it.img}${thumb ? '_t' : ''}.jpg` : ''; };
+
 function setDatalist(id, values) {
   let dl = document.getElementById(id);
   if (!dl) { dl = document.createElement('datalist'); dl.id = id; document.body.appendChild(dl); }
@@ -2253,6 +2277,8 @@ async function viewStock() {
   if (location.hash !== myHash) return;
   const items = st.items;
   const f = Object.assign({ q: '', f: 'all' }, LS.get('lagerFilter', {}));
+  const view = LS.get('lagerView', 'cards');
+  const sortK = Object.assign({ k: 'name', d: 1 }, LS.get('lagerSort', {}));
   const cnt = {
     all: items.length,
     need: items.filter(i => { const s = stockState(i); return s.need && !s.ordered; }).length,
@@ -2260,7 +2286,7 @@ async function viewStock() {
     ord: items.filter(i => i.order_state === 'bestellt').length
   };
   main().innerHTML = `${lagerStatus(st)}
-    <div class="row" style="gap:8px;margin-bottom:10px"><input id="lq" type="search" class="grow" placeholder="Material, Artikelnr., Lagerort …" value="${esc(f.q)}" autocomplete="off"><button class="btn primary" data-act="lNew" aria-label="Material anlegen">${I.plus}</button></div>
+    <div class="row" style="gap:8px;margin-bottom:10px"><input id="lq" type="search" class="grow" placeholder="Material, Artikelnr., Lagerort …" value="${esc(f.q)}" autocomplete="off"><button class="btn" data-act="lView" aria-label="${view === 'list' ? 'Kartenansicht' : 'Listenansicht'}" title="${view === 'list' ? 'Kartenansicht' : 'Listenansicht'}">${view === 'list' ? I.cards : I.list}</button><button class="btn primary" data-act="lNew" aria-label="Material anlegen">${I.plus}</button></div>
     <div class="seg sm" id="lf">${[['all', 'Alle', cnt.all], ['need', 'Einkauf', cnt.need], ['res', 'Reserviert', cnt.res], ['ord', 'Bestellt', cnt.ord]].map(([k, l, n]) => `<button data-f="${k}" class="${f.f === k ? 'on' : ''}">${l}${n ? ' ' + n : ''}</button>`).join('')}</div>
     <div id="llist"></div>
     <div class="btns">
@@ -2269,8 +2295,15 @@ async function viewStock() {
       <button class="btn" data-act="lCsv">${I.imp} CSV / Excel</button>
     </div>`;
   const catOrder = c => { const i = LAGER_CATS.indexOf(c); return i < 0 ? 99 : i; };
+  const sortList = arr => [...arr].sort((a, b) => {
+    const d = sortK.d;
+    if (sortK.k === 'av') return (stockState(a).av - stockState(b).av) * d || a.name.localeCompare(b.name, 'de', { numeric: true });
+    const x = sortK.k === 'loc' ? (a.location || '') : a.name, y = sortK.k === 'loc' ? (b.location || '') : b.name;
+    return x.localeCompare(y, 'de', { numeric: true }) * d || a.name.localeCompare(b.name, 'de', { numeric: true });
+  });
   const row = it => { const s = stockState(it); return `
     <a class="tile list-item" href="#/lager/${it.id}">
+      ${it.img ? `<img class="lthumb" src="${lagerImg(it, true)}" loading="lazy" alt="">` : ''}
       <div class="grow"><b>${esc(it.name)}</b>
         ${it.artno || it.location ? `<div class="muted small">${esc([it.artno, it.location ? '📍 ' + it.location : ''].filter(Boolean).join(' · '))}</div>` : ''}
         ${stockBadges(it) ? `<div style="margin-top:3px">${stockBadges(it)}</div>` : ''}</div>
@@ -2289,13 +2322,35 @@ async function viewStock() {
     const groups = {};
     list.forEach(it => (groups[it.category || 'Ohne Kategorie'] ||= []).push(it));
     const cats = Object.keys(groups).sort((a, b) => catOrder(a) - catOrder(b) || a.localeCompare(b, 'de'));
+    if (list.length && view === 'list') {
+      const img = list.some(i => i.img), ni = img ? '' : ' noimg';
+      const crow = it => {
+        const s = stockState(it);
+        const dot = s.av < 0 || s.empty ? '<span class="dotst bad"></span>' : s.low ? '<span class="dotst warn"></span>' : '';
+        const ic = (it.order_state === 'nachkaufen' ? '🛒' : '') + (it.order_state === 'bestellt' ? '📦' : '') + (it.reserved > 0 ? '📌' : '');
+        return `<a class="lrow${ni}" href="#/lager/${it.id}">${img ? (it.img ? `<img class="th" src="${lagerImg(it, true)}" loading="lazy" alt="">` : '<span class="th"></span>') : ''}
+          <span class="nm">${dot}${esc(it.name)}${ic ? `<span class="ic">${ic}</span>` : ''}</span><span class="lo">${esc(it.location || '')}</span>
+          <span class="qv"><b class="${s.av < 0 || s.empty ? 'bad' : s.low ? 'warn' : ''}">${fmt(s.av, 2)}</b> <small>${esc(it.unit)}</small></span></a>`;
+      };
+      const hd = [['name', 'Material', ''], ['loc', 'Lagerort', ''], ['av', 'Verfügbar', 'r']].map(([k, l, c]) => `<button data-sort="${k}" class="${c} ${sortK.k === k ? 'on' : ''}">${l}${sortK.k === k ? (sortK.d > 0 ? ' ▲' : ' ▼') : ''}</button>`).join('');
+      $('#llist').innerHTML = `<div class="ltab"><div class="lhead${ni}">${img ? '<span></span>' : ''}${hd}</div>
+        ${cats.map(c => `<div class="lcat">${esc(c)} · ${groups[c].length}</div>${sortList(groups[c]).map(crow).join('')}`).join('')}</div>`;
+      return;
+    }
     $('#llist').innerHTML = list.length
-      ? cats.map(c => `<div class="card"><h2>${esc(c)} <span class="badge">${groups[c].length}</span></h2>${groups[c].map(row).join('')}</div>`).join('')
+      ? cats.map(c => `<div class="card"><h2>${esc(c)} <span class="badge">${groups[c].length}</span></h2>${sortList(groups[c]).map(row).join('')}</div>`).join('')
       : `<div class="empty">${items.length ? '<p>Nichts gefunden.</p>' : '<p><b>Das Lager ist noch leer</b></p><p class="small">Lege mit + das erste Material an – mit Bestand, Mindestbestand und Lagerort.</p>'}</div>`;
   }
   renderList();
   $('#lq').addEventListener('input', e => { f.q = e.target.value; LS.set('lagerFilter', f); renderList(); });
   $('#lf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f.f = b.dataset.f; LS.set('lagerFilter', f); $$('#lf button').forEach(x => x.classList.toggle('on', x === b)); renderList(); });
+ $('#llist').addEventListener('click', e => {
+    const b = e.target.closest('[data-sort]'); if (!b) return;
+    e.preventDefault();
+    if (sortK.k === b.dataset.sort) sortK.d = -sortK.d; else { sortK.k = b.dataset.sort; sortK.d = b.dataset.sort === 'av' ? -1 : 1; }
+    LS.set('lagerSort', sortK); renderList();
+  });
+  ACT.lView = () => { LS.set('lagerView', view === 'list' ? 'cards' : 'list'); rerender(); };
   ACT.lRefresh = () => rerender();
   ACT.lNew = () => { if (!st.online) return toast('Offline – Anlegen nicht möglich'); editStockItem(null, items); };
   ACT.lCsv = async () => {
@@ -2329,6 +2384,7 @@ async function viewStockItem(id) {
   setHeader(it.name, '#/lager', `<button class="ib" data-act="lEdit" aria-label="Bearbeiten">${I.edit}</button>`);
   main().innerHTML = `${st.online ? '' : lagerStatus(st)}
     <div class="card">
+      ${it.img ? `<img class="limg" src="${lagerImg(it, false)}" alt="Foto ${esc(it.name)}" data-act="lPhView">` : ''}
       ${it.category || it.artno || it.supplier ? `<div class="muted small">${esc([it.category, it.artno && 'Art.-Nr. ' + it.artno, it.supplier].filter(Boolean).join(' · '))}</div>` : ''}
       ${it.location ? `<div style="margin-top:2px">📍 ${esc(it.location)}</div>` : ''}
       <div class="grid3" style="margin-top:12px;text-align:center">
@@ -2340,6 +2396,10 @@ async function viewStockItem(id) {
       ${stockBadges(it) ? `<div style="margin-top:8px;text-align:center">${stockBadges(it)}</div>` : ''}
       ${it.order_state ? `<div class="muted small" style="text-align:center;margin-top:4px">${it.order_state === 'bestellt' ? 'Bestellt' : 'Zum Nachkauf markiert'} von ${esc(it.order_by)} · ${fmtStamp(it.order_at)}</div>` : ''}
       ${it.note ? `<p class="small" style="white-space:pre-line;margin:10px 0 0">${esc(it.note)}</p>` : ''}
+      <div class="btns" style="justify-content:center">
+        <label class="btn sm">${I.cam} ${it.img ? 'Foto ändern' : 'Foto hinzufügen'}<input type="file" accept="image/*" hidden id="lPhIn"></label>
+        ${it.img ? '<button class="btn sm" data-act="lPhDel">Foto entfernen</button>' : ''}
+      </div>
     </div>
     <div class="grid2" style="gap:10px">
       <button class="btn block" data-act="lTake">➖ Entnehmen</button>
@@ -2364,6 +2424,21 @@ async function viewStockItem(id) {
   const getQ = v => { const q = num(v); if (!isFinite(q) || q <= 0) { toast('Bitte eine Menge größer 0 eingeben'); return null; } return q; };
 
   ACT.lEdit = () => { if (online()) editStockItem(it, st.items); };
+  ACT.lPhView = () => showImage(lagerImg(it, false));
+  ACT.lPhDel = async () => {
+    if (!online()) return;
+    if (!await confirmDlg('Foto entfernen?', `Das Foto von „${it.name}“ für alle löschen?`, 'Entfernen')) return;
+    lagerDo(() => Lager.api('DELETE', `/api/items/${it.id}/image`), 'Foto entfernt');
+  };
+  $('#lPhIn').addEventListener('change', async e => {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file || !online()) return;
+    toast('Foto wird hochgeladen …', 6000);
+    await lagerDo(async () => {
+      const full = await shrinkImage(file, 1024, 0.8), thumb = await shrinkImage(file, 200, 0.75);
+      await Lager.api('POST', `/api/items/${it.id}/image`, { full, thumb });
+    }, 'Foto gespeichert');
+  });
   ACT.lTake = async () => {
     if (!online()) return;
     const r = await formDialog({ title: it.name + ' entnehmen', ok: 'Entnehmen', html: avail, fields: [qtyField('Menge'), { name: 'info', label: 'Für Baustelle / Zweck', half: true, list: 'lagerSites' }] });
