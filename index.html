@@ -28,8 +28,8 @@ header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text
 header .ib{color:var(--hdr-fg)}
 main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap}
-nav.tabs a svg{width:24px;height:24px}
+nav.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs a svg{width:23px;height:23px}
 nav.tabs a.on{color:var(--fg)}
 nav.tabs a.on svg{color:var(--acc);filter:drop-shadow(0 0 0 var(--acc))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
@@ -39,6 +39,7 @@ nav.tabs a.on svg{color:var(--acc);filter:drop-shadow(0 0 0 var(--acc))}
 .row{display:flex;align-items:center;gap:10px}
 .row .grow{flex:1;min-width:0}
 .btn{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px}
+a.btn{text-decoration:none}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
 .btn.danger{color:var(--bad)}
 .btn.ghost{background:transparent}
@@ -51,6 +52,7 @@ nav.tabs a.on svg{color:var(--acc);filter:drop-shadow(0 0 0 var(--acc))}
 .list-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .list-item:first-of-type{border-top:0}
 a.tile{display:block;color:inherit;text-decoration:none}
+a.tile.list-item{display:flex}
 .big{font-size:22px;font-weight:700;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;font-size:14px}
@@ -182,10 +184,11 @@ table.k td:first-child{white-space:nowrap}
 </header>
 <main id="main"></main>
 <nav class="tabs">
-  <a href="#/kabel" data-tab="kabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>Kabelwege</a>
+  <a href="#/kabel" data-tab="kabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>Kabel</a>
   <a href="#/formeln" data-tab="formeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>Formeln</a>
   <a href="#/querschnitt" data-tab="querschnitt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><circle cx="12" cy="15.5" r="2"/></svg>Querschnitt</a>
   <a href="#/baustelle" data-tab="baustelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Baustelle</a>
+  <a href="#/lager" data-tab="lager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Lager</a>
   <a href="#/wissen" data-tab="wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Wissen</a>
 </nav>
 <div id="toast"></div>
@@ -202,7 +205,7 @@ table.k td:first-child{white-space:nowrap}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -238,6 +241,9 @@ const I = {
   print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
   cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
   xls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13l4 5M12 13l-4 5M15 13v5h2"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
+  server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>',
+  history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
   cable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>',
   site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>'
@@ -420,6 +426,7 @@ async function route() {
   }
   const p = h.split('/').filter(Boolean);
   ACT = {}; CHG = {}; INP = {};
+  if (POLL) { clearInterval(POLL); POLL = null; }
   setTab(p[0]);
   window.scrollTo(0, 0);
   switch (p[0]) {
@@ -433,6 +440,13 @@ async function route() {
       else await viewSiteList();
       break;
     case 'wissen': viewKnowledge(); break;
+    case 'lager':
+      if (!p[1]) await viewStock();
+      else if (p[1] === 'setup') viewStockSetup(false);
+      else if (p[1] === 'einkauf') await viewShopping();
+      else if (p[1] === 'verlauf') await viewStockLog();
+      else await viewStockItem(p[1]);
+      break;
     case 'einstellungen': await viewSettings(); break;
     default: location.hash = '#/kabel';
   }
@@ -529,6 +543,16 @@ async function viewCableProject(id) {
   const mat = {};
   p.cables.forEach(c => { const k = (c.ctype || '').trim() || 'ohne Kabeltyp'; mat[k] = (mat[k] || 0) + len(c); });
   const checks = p.cables.map(c => cableCheck(p, c, len(c)));
+  // Abgleich mit dem Lager (letzter bekannter Stand auf diesem Gerät)
+  const lc = Lager.cfg() ? LS.get('lagerCache', null) : null;
+  const lagerHint = (type, needM) => {
+    if (!lc) return '';
+    const key = type.toLowerCase().replace(/\s+/g, '');
+    const it = lc.items.find(i => i.name.toLowerCase().replace(/\s+/g, '') === key);
+    if (!it) return '';
+    const av = it.available ?? it.qty;
+    return `<div class="small ${av >= needM ? 'ok' : 'warn'}"><a href="#/lager/${it.id}" style="color:inherit">📦 Lager: ${fmt(av, 1)} ${esc(it.unit)} verfügbar${av >= needM ? ' ✓' : ''}</a></div>`;
+  };
   const nBad = checks.filter(x => x && x.status === 'bad').length;
 
   setHeader(p.name, '#/kabel', `<button class="ib" data-act="share" aria-label="Teilen">${I.share}</button>`);
@@ -569,7 +593,7 @@ async function viewCableProject(id) {
 
   ${p.cables.length ? `<div class="card">
     <h2>Materialbedarf <span class="sp"></span><button class="btn sm" data-act="copyMat">${I.copy} Liste</button></h2>
-    ${Object.entries(mat).sort().map(([k, v]) => `<div class="list-item"><div class="grow">${esc(k)}</div><div class="muted small">${fmt(v, 1)} m +${fmt(+p.reserve || 0, 0)} %</div><div class="big" style="font-size:18px">${fmt(Math.ceil(v * res), 0)} m</div></div>`).join('')}
+    ${Object.entries(mat).sort().map(([k, v]) => `<div class="list-item"><div class="grow">${esc(k)}${lagerHint(k, Math.ceil(v * res))}</div><div class="muted small">${fmt(v, 1)} m +${fmt(+p.reserve || 0, 0)} %</div><div class="big" style="font-size:18px">${fmt(Math.ceil(v * res), 0)} m</div></div>`).join('')}
     <div class="list-item"><div class="grow"><b>Gesamt</b></div><div class="big">${fmt(Math.ceil(total * res), 0)} m</div></div>
     <p class="muted small" style="margin:6px 0 0">Netto ${fmt(total, 1)} m · Zuschlag ${fmt(+p.reserve || 0, 1)} % (aufgerundet je Kabeltyp)</p>
   </div>` : ''}
@@ -2095,6 +2119,392 @@ function viewKnowledge() {
       d.hidden = !hit; d.open = hit;
     });
   });
+}
+
+/* =========================================================
+   6) LAGER – gemeinsamer Bestand über den Lager-Server (NAS)
+   ========================================================= */
+const LAGER_CATS = ['Kabel & Leitungen', 'Rohre & Kanäle', 'Dosen & Kleinmaterial', 'Schalter & Steckdosen', 'Verteiler & Schutzgeräte', 'Leuchten & Leuchtmittel', 'Daten- & Netzwerktechnik', 'Befestigung', 'Verbrauchsmaterial', 'Werkzeug & Messgeräte', 'Sonstiges'];
+const LAGER_UNITS = ['Stk.', 'm', 'Ring', 'Rolle', 'Pkg.', 'Karton', 'kg', 'Satz'];
+let POLL = null;
+
+const Lager = {
+  cfg() { const c = LS.get('lager', null); return c && c.url && c.pw ? c : null; },
+  async api(method, path, body, cfg) {
+    const c = cfg || this.cfg();
+    if (!c) throw new Error('Lager-Server ist nicht eingerichtet');
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    let r;
+    try {
+      r = await fetch(c.url.replace(/\/+$/, '') + path, {
+        method, cache: 'no-store', signal: ctl.signal,
+        headers: Object.assign({ 'Authorization': 'Bearer ' + c.pw, 'X-User': encodeURIComponent(c.name || LS.get('name', '') || '') }, body ? { 'Content-Type': 'application/json' } : {}),
+        body: body ? JSON.stringify(body) : undefined
+      });
+    } catch (e) {
+      throw new Error(e.name === 'AbortError' ? 'Zeitüberschreitung – der Server antwortet nicht' : 'Server nicht erreichbar – Internetverbindung und Adresse prüfen');
+    } finally { clearTimeout(to); }
+    if (r.ok && /\.csv(\?|$)/.test(path)) return r.blob();
+    let data = null; try { data = await r.json(); } catch {}
+    if (!r.ok) throw new Error((data && data.error) || 'Serverfehler ' + r.status);
+    if (data == null) throw new Error('Unerwartete Antwort – ist das der Lager-Server?');
+    return data;
+  },
+  async load() {
+    try {
+      const d = await this.api('GET', '/api/items');
+      LS.set('lagerCache', { items: d.items, t: Date.now() });
+      ensureLagerLists(d.items);
+      return { items: d.items, online: true, t: Date.now() };
+    } catch (e) {
+      const c = LS.get('lagerCache', null);
+      if (c) ensureLagerLists(c.items);
+      return { items: c ? c.items : [], online: false, err: e.message, t: c && c.t };
+    }
+  }
+};
+
+function setDatalist(id, values) {
+  let dl = document.getElementById(id);
+  if (!dl) { dl = document.createElement('datalist'); dl.id = id; document.body.appendChild(dl); }
+  dl.innerHTML = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de')).map(v => `<option value="${esc(v)}">`).join('');
+}
+function ensureLagerLists(items) {
+  setDatalist('lagerCats', [...LAGER_CATS, ...items.map(i => i.category)]);
+  setDatalist('lagerSuppliers', items.map(i => i.supplier));
+}
+async function ensureSiteList() { try { setDatalist('lagerSites', (await DB.all('site')).map(s => s.name)); } catch {} }
+
+function stockState(it) {
+  const av = it.available ?? (it.qty - (it.reserved || 0));
+  const empty = av <= 0;
+  const low = !empty && it.min > 0 && av <= it.min;
+  return { av, empty, low, need: empty || low || it.order_state === 'nachkaufen', ordered: it.order_state === 'bestellt' };
+}
+function stockBadges(it) {
+  const s = stockState(it), b = [];
+  if (s.av < 0) b.push('<span class="badge bad">überbucht</span>');
+  else if (s.empty) b.push('<span class="badge bad">leer</span>');
+  else if (s.low) b.push('<span class="badge warn">knapp</span>');
+  if (it.order_state === 'nachkaufen') b.push('<span class="badge warn">🛒 nachkaufen</span>');
+  if (it.order_state === 'bestellt') b.push('<span class="badge ok">📦 bestellt</span>');
+  if (it.reserved > 0) b.push(`<span class="badge">📌 ${fmt(it.reserved, 2)} reserviert</span>`);
+  return b.join(' ');
+}
+const lagerSugg = it => { const s = stockState(it); return it.order_qty > 0 ? it.order_qty : Math.max(Math.ceil(it.min * 2 - s.av), 1); };
+function lagerStatus(st) {
+  if (st.online) return `<div class="muted small" style="margin:0 2px 8px"><span class="ok">●</span> Online · ${st.items.length} Materialien · Stand ${new Date(st.t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</div>`;
+  return `<div class="note" style="border-color:var(--bad)"><b>Offline:</b> ${esc(st.err || '')}<br>${st.t ? `Angezeigt wird der Stand vom ${fmtStamp(st.t)}.` : 'Noch keine Daten auf diesem Gerät.'} Änderungen sind erst wieder online möglich. <a href="#/lager/setup">Verbindung prüfen</a></div>`;
+}
+function lagerLogRow(l, showItem) {
+  const sign = l.delta != null && l.delta > 0 && /Zugang|Inventur|angelegt/.test(l.action) ? '+' : '';
+  const amount = l.delta != null && l.action !== 'gelöscht' ? ` <b>${sign}${fmt(l.delta, 2)}</b>` : '';
+  return `<div class="list-item small" style="display:block">
+    <div>${showItem ? `<b>${esc(l.item_name)}</b> · ` : ''}${esc(l.action)}${amount}${l.info ? ` · ${esc(l.info)}` : ''}</div>
+    <div class="muted">${esc(l.user)} · ${fmtStamp(l.ts)}${l.qty_after != null && l.action !== 'gelöscht' ? ` · Bestand danach ${fmt(l.qty_after, 2)}` : ''}</div></div>`;
+}
+async function lagerDo(fn, okMsg) {
+  try { await fn(); if (okMsg) toast(okMsg); }
+  catch (e) { toast(e.message, 4000); }
+  await rerender();
+}
+
+async function editStockItem(it, items) {
+  const isNew = !it;
+  it = it || { unit: 'Stk.', category: LS.get('lagerLastCat', '') };
+  const units = LAGER_UNITS.includes(it.unit) ? LAGER_UNITS : [...LAGER_UNITS, it.unit];
+  const r = await formDialog({ title: isNew ? 'Material anlegen' : 'Material bearbeiten', ok: isNew ? 'Anlegen' : 'Speichern', del: !isNew, fields: [
+    { name: 'name', label: 'Bezeichnung', value: it.name, req: true, ph: 'z. B. NYM-J 3x1,5', list: 'cableTypes' },
+    { name: 'category', label: 'Kategorie', value: it.category, list: 'lagerCats', ph: 'z. B. Kabel & Leitungen' },
+    ...(isNew ? [{ name: 'qty', label: 'Bestand jetzt', half: true, value: '', im: 'decimal', req: true }] : []),
+    { name: 'unit', label: 'Einheit', type: 'select', half: true, value: it.unit, options: units },
+    { name: 'min', label: 'Mindestbestand', half: true, value: it.min ? fmtIn(it.min) : '', im: 'decimal', ph: 'leer = keine Warnung' },
+    { name: 'order_qty', label: 'Übliche Bestellmenge', half: true, value: it.order_qty ? fmtIn(it.order_qty) : '', im: 'decimal', ph: 'optional' },
+    { name: 'location', label: 'Lagerort', half: true, value: it.location, ph: 'z. B. Regal 3 / B' },
+    { name: 'artno', label: 'Artikelnummer', half: true, value: it.artno },
+    { name: 'supplier', label: 'Lieferant / Großhandel', value: it.supplier, list: 'lagerSuppliers' },
+    { name: 'note', label: 'Notiz', type: 'textarea', rows: 2, value: it.note }] });
+  if (!r) return;
+  if (r.__del) {
+    if (!await confirmDlg('Material löschen?', `„${it.name}“ mit allen Reservierungen für alle Mitarbeiter löschen?`)) return;
+    try { await Lager.api('DELETE', '/api/items/' + it.id); toast('Gelöscht'); location.hash = '#/lager'; } catch (e) { toast(e.message, 4000); }
+    return;
+  }
+  const n = v => { const x = num(v); return isFinite(x) && x >= 0 ? x : 0; };
+  const payload = { name: r.name.trim(), category: r.category.trim(), unit: r.unit, min: n(r.min), order_qty: n(r.order_qty), location: r.location.trim(), artno: r.artno.trim(), supplier: r.supplier.trim(), note: r.note.trim() };
+  if (payload.category) LS.set('lagerLastCat', payload.category);
+  if (isNew) {
+    const q = num(r.qty); if (!isFinite(q) || q < 0) return toast('Bitte einen gültigen Bestand eingeben');
+    payload.qty = q;
+    const dup = (items || []).find(x => x.name.trim().toLowerCase() === payload.name.toLowerCase());
+    if (dup && !await confirmDlg('Gibt es schon', `„${dup.name}“ ist bereits im Lager (${fmt(dup.qty, 2)} ${dup.unit}). Trotzdem neu anlegen?`, 'Trotzdem anlegen', 'primary')) return;
+    try { const it2 = await Lager.api('POST', '/api/items', payload); toast('Material angelegt'); location.hash = '#/lager/' + it2.id; } catch (e) { toast(e.message, 4000); }
+  } else {
+    await lagerDo(() => Lager.api('PUT', '/api/items/' + it.id, payload), 'Gespeichert');
+  }
+}
+
+async function viewStock() {
+  const myHash = location.hash;
+  setHeader('Lager', null, `<button class="ib" data-act="lRefresh" aria-label="Aktualisieren">${I.refresh}</button><a class="ib" href="#/lager/setup" aria-label="Server-Verbindung">${I.server}</a>`);
+  if (!Lager.cfg()) return viewStockSetup(true);
+  main().innerHTML = '<div class="empty"><p>Lade Lagerbestand …</p></div>';
+  const st = await Lager.load();
+  if (location.hash !== myHash) return;
+  const items = st.items;
+  const f = Object.assign({ q: '', f: 'all' }, LS.get('lagerFilter', {}));
+  const cnt = {
+    all: items.length,
+    need: items.filter(i => { const s = stockState(i); return s.need && !s.ordered; }).length,
+    res: items.filter(i => i.reserved > 0).length,
+    ord: items.filter(i => i.order_state === 'bestellt').length
+  };
+  main().innerHTML = `${lagerStatus(st)}
+    <div class="row" style="gap:8px;margin-bottom:10px"><input id="lq" type="search" class="grow" placeholder="Material, Artikelnr., Lagerort …" value="${esc(f.q)}" autocomplete="off"><button class="btn primary" data-act="lNew" aria-label="Material anlegen">${I.plus}</button></div>
+    <div class="seg sm" id="lf">${[['all', 'Alle', cnt.all], ['need', 'Einkauf', cnt.need], ['res', 'Reserviert', cnt.res], ['ord', 'Bestellt', cnt.ord]].map(([k, l, n]) => `<button data-f="${k}" class="${f.f === k ? 'on' : ''}">${l}${n ? ' ' + n : ''}</button>`).join('')}</div>
+    <div id="llist"></div>
+    <div class="btns">
+      <a class="btn" href="#/lager/einkauf">🛒 Einkaufsliste${cnt.need ? ' (' + cnt.need + ')' : ''}</a>
+      <a class="btn" href="#/lager/verlauf">${I.history} Verlauf</a>
+      <button class="btn" data-act="lCsv">${I.imp} CSV / Excel</button>
+    </div>`;
+  const catOrder = c => { const i = LAGER_CATS.indexOf(c); return i < 0 ? 99 : i; };
+  const row = it => { const s = stockState(it); return `
+    <a class="tile list-item" href="#/lager/${it.id}">
+      <div class="grow"><b>${esc(it.name)}</b>
+        ${it.artno || it.location ? `<div class="muted small">${esc([it.artno, it.location ? '📍 ' + it.location : ''].filter(Boolean).join(' · '))}</div>` : ''}
+        ${stockBadges(it) ? `<div style="margin-top:3px">${stockBadges(it)}</div>` : ''}</div>
+      <div style="text-align:right;flex:none"><div class="big ${s.empty ? 'bad' : s.low ? 'warn' : ''}" style="font-size:19px">${fmt(s.av, 2)}</div>
+        <div class="muted small">${esc(it.unit)}${it.reserved > 0 ? ` · von ${fmt(it.qty, 2)}` : ''}</div></div>
+    </a>`; };
+  function renderList() {
+    const q = f.q.trim().toLowerCase();
+    const list = items.filter(it => {
+      const s = stockState(it);
+      if (f.f === 'need' && !(s.need && !s.ordered)) return false;
+      if (f.f === 'res' && !(it.reserved > 0)) return false;
+      if (f.f === 'ord' && it.order_state !== 'bestellt') return false;
+      return !q || [it.name, it.artno, it.location, it.category, it.supplier, it.note].join(' ').toLowerCase().includes(q);
+    });
+    const groups = {};
+    list.forEach(it => (groups[it.category || 'Ohne Kategorie'] ||= []).push(it));
+    const cats = Object.keys(groups).sort((a, b) => catOrder(a) - catOrder(b) || a.localeCompare(b, 'de'));
+    $('#llist').innerHTML = list.length
+      ? cats.map(c => `<div class="card"><h2>${esc(c)} <span class="badge">${groups[c].length}</span></h2>${groups[c].map(row).join('')}</div>`).join('')
+      : `<div class="empty">${items.length ? '<p>Nichts gefunden.</p>' : '<p><b>Das Lager ist noch leer</b></p><p class="small">Lege mit + das erste Material an – mit Bestand, Mindestbestand und Lagerort.</p>'}</div>`;
+  }
+  renderList();
+  $('#lq').addEventListener('input', e => { f.q = e.target.value; LS.set('lagerFilter', f); renderList(); });
+  $('#lf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f.f = b.dataset.f; LS.set('lagerFilter', f); $$('#lf button').forEach(x => x.classList.toggle('on', x === b)); renderList(); });
+  ACT.lRefresh = () => rerender();
+  ACT.lNew = () => { if (!st.online) return toast('Offline – Anlegen nicht möglich'); editStockItem(null, items); };
+  ACT.lCsv = async () => {
+    try {
+      const blob = await Lager.api('GET', '/api/export.csv');
+      const name = `Lagerbestand_${todayISO()}.csv`, file = new File([blob], name, { type: 'text/csv' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      download(blob, name); toast('CSV gespeichert (Downloads)');
+    } catch (e) { toast(e.message, 4000); }
+  };
+  POLL = setInterval(() => {
+    if (document.hidden || location.hash !== myHash || $('dialog[open]') || (document.activeElement && document.activeElement.id === 'lq')) return;
+    rerender();
+  }, 30000);
+}
+
+async function viewStockItem(id) {
+  const myHash = location.hash;
+  setHeader('Material', '#/lager');
+  if (!Lager.cfg()) { location.hash = '#/lager'; return; }
+  main().innerHTML = '<div class="empty"><p>Lade …</p></div>';
+  const st = await Lager.load();
+  if (location.hash !== myHash) return;
+  const it = st.items.find(x => x.id === id);
+  if (!it) { main().innerHTML = `<div class="empty"><p>Material nicht gefunden – evtl. gelöscht.</p><a class="btn" href="#/lager">Zur Liste</a></div>`; return; }
+  let log = [];
+  if (st.online) { try { log = (await Lager.api('GET', `/api/log?item=${encodeURIComponent(id)}&limit=30`)).log; } catch {} }
+  if (location.hash !== myHash) return;
+  await ensureSiteList();
+  const s = stockState(it), u = esc(it.unit), today = todayISO();
+  setHeader(it.name, '#/lager', `<button class="ib" data-act="lEdit" aria-label="Bearbeiten">${I.edit}</button>`);
+  main().innerHTML = `${st.online ? '' : lagerStatus(st)}
+    <div class="card">
+      ${it.category || it.artno || it.supplier ? `<div class="muted small">${esc([it.category, it.artno && 'Art.-Nr. ' + it.artno, it.supplier].filter(Boolean).join(' · '))}</div>` : ''}
+      ${it.location ? `<div style="margin-top:2px">📍 ${esc(it.location)}</div>` : ''}
+      <div class="grid3" style="margin-top:12px;text-align:center">
+        <div><div class="muted small">Bestand</div><div class="big">${fmt(it.qty, 2)}</div><div class="muted small">${u}</div></div>
+        <div><div class="muted small">reserviert</div><div class="big">${fmt(it.reserved, 2)}</div><div class="muted small">${u}</div></div>
+        <div><div class="muted small">verfügbar</div><div class="big ${s.empty ? 'bad' : s.low ? 'warn' : 'ok'}">${fmt(s.av, 2)}</div><div class="muted small">${u}</div></div>
+      </div>
+      <div class="muted small" style="margin-top:8px;text-align:center">${it.min > 0 ? `Mindestbestand ${fmt(it.min, 2)} ${u}` : 'Kein Mindestbestand festgelegt'}${it.order_qty > 0 ? ` · Bestellmenge ${fmt(it.order_qty, 2)} ${u}` : ''}</div>
+      ${stockBadges(it) ? `<div style="margin-top:8px;text-align:center">${stockBadges(it)}</div>` : ''}
+      ${it.order_state ? `<div class="muted small" style="text-align:center;margin-top:4px">${it.order_state === 'bestellt' ? 'Bestellt' : 'Zum Nachkauf markiert'} von ${esc(it.order_by)} · ${fmtStamp(it.order_at)}</div>` : ''}
+      ${it.note ? `<p class="small" style="white-space:pre-line;margin:10px 0 0">${esc(it.note)}</p>` : ''}
+    </div>
+    <div class="grid2" style="gap:10px">
+      <button class="btn block" data-act="lTake">➖ Entnehmen</button>
+      <button class="btn block" data-act="lAdd">➕ Zugang</button>
+      <button class="btn block" data-act="lRes">📌 Reservieren</button>
+      <button class="btn block" data-act="lOrder">🛒 ${it.order_state === 'nachkaufen' ? 'Nachkauf …' : it.order_state === 'bestellt' ? 'Bestellt …' : 'Nachkaufen'}</button>
+    </div>
+    <div class="card" style="margin-top:12px"><h2>Reservierungen <span class="badge">${it.reservations.length}</span></h2>
+      ${it.reservations.length ? it.reservations.map(r => `<div class="list-item" style="display:block">
+        <div><b>${fmt(r.qty, 2)} ${u}</b> · ${esc(r.site || 'ohne Baustelle')}</div>
+        <div class="muted small">${esc(r.who)} · ${fmtStamp(r.created)}${r.until ? ` · <span class="${r.until < today ? 'bad' : ''}">bis ${fmtDate(r.until)}</span>` : ''}</div>
+        ${r.note ? `<div class="small">${esc(r.note)}</div>` : ''}
+        <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="lResTake" data-r="${r.id}">Entnommen</button><button class="btn sm" data-act="lResDel" data-r="${r.id}">Freigeben</button></div>
+      </div>`).join('') : '<p class="muted small" style="margin:0">Keine Reservierungen.</p>'}
+    </div>
+    <div class="card"><h2>Verlauf</h2>${log.length ? log.map(l => lagerLogRow(l, false)).join('') : `<p class="muted small" style="margin:0">${st.online ? 'Noch keine Einträge.' : 'Offline – Verlauf nicht verfügbar.'}</p>`}</div>
+    <div class="btns"><button class="btn" data-act="lInv">📋 Inventur: Bestand korrigieren</button></div>`;
+
+  const online = () => { if (!st.online) { toast('Offline – Änderung nicht möglich'); return false; } return true; };
+  const qtyField = (label, value) => ({ name: 'qty', label, value: value != null ? fmtIn(value) : '', im: 'decimal', req: true, unit: it.unit, half: true });
+  const avail = `<p class="muted small" style="margin-top:0">Verfügbar: <b>${fmt(s.av, 2)} ${u}</b> (Bestand ${fmt(it.qty, 2)}, davon ${fmt(it.reserved, 2)} reserviert)</p>`;
+  const getQ = v => { const q = num(v); if (!isFinite(q) || q <= 0) { toast('Bitte eine Menge größer 0 eingeben'); return null; } return q; };
+
+  ACT.lEdit = () => { if (online()) editStockItem(it, st.items); };
+  ACT.lTake = async () => {
+    if (!online()) return;
+    const r = await formDialog({ title: it.name + ' entnehmen', ok: 'Entnehmen', html: avail, fields: [qtyField('Menge'), { name: 'info', label: 'Für Baustelle / Zweck', half: true, list: 'lagerSites' }] });
+    if (!r) return; const q = getQ(r.qty); if (q == null) return;
+    if (q > s.av && q <= it.qty && !await confirmDlg('Reserviertes Material', `Es sind nur ${fmt(s.av, 2)} ${it.unit} frei. Du greifst auf Material zu, das für andere reserviert ist.`, 'Trotzdem entnehmen', 'primary')) return;
+    lagerDo(() => Lager.api('POST', `/api/items/${it.id}/adjust`, { delta: -q, info: r.info.trim() }), `${fmt(q, 2)} ${it.unit} entnommen`);
+  };
+  ACT.lAdd = async () => {
+    if (!online()) return;
+    const r = await formDialog({ title: 'Zugang: ' + it.name, ok: 'Buchen', fields: [qtyField('Menge', it.order_state === 'bestellt' ? lagerSugg(it) : null), { name: 'info', label: 'Herkunft', half: true, ph: 'z. B. Lieferung, Rücklauf' }] });
+    if (!r) return; const q = getQ(r.qty); if (q == null) return;
+    lagerDo(() => Lager.api('POST', `/api/items/${it.id}/adjust`, { delta: q, info: r.info.trim() }), `${fmt(q, 2)} ${it.unit} eingebucht`);
+  };
+  ACT.lInv = async () => {
+    if (!online()) return;
+    const r = await formDialog({ title: 'Inventur: ' + it.name, ok: 'Übernehmen', html: '<p class="muted small" style="margin-top:0">Tatsächlich gezählten Bestand eintragen. Die Differenz wird im Verlauf festgehalten.</p>',
+      fields: [{ name: 'qty', label: 'Gezählter Bestand', value: fmtIn(it.qty), im: 'decimal', req: true, unit: it.unit }] });
+    if (!r) return; const q = num(r.qty); if (!isFinite(q) || q < 0) return toast('Ungültiger Bestand');
+    lagerDo(() => Lager.api('POST', `/api/items/${it.id}/adjust`, { set: q, info: 'Inventur' }), 'Bestand korrigiert');
+  };
+  ACT.lRes = async () => {
+    if (!online()) return;
+    const r = await formDialog({ title: it.name + ' reservieren', ok: 'Reservieren', html: avail, fields: [
+      qtyField('Menge'), { name: 'until', label: 'Benötigt bis', type: 'date', half: true },
+      { name: 'site', label: 'Baustelle', list: 'lagerSites', req: true, ph: 'z. B. EFH Schmidt' },
+      { name: 'note', label: 'Notiz', ph: 'optional' }] });
+    if (!r) return; const q = getQ(r.qty); if (q == null) return;
+    lagerDo(() => Lager.api('POST', `/api/items/${it.id}/reserve`, { qty: q, site: r.site.trim(), until: r.until, note: r.note.trim() }), 'Reserviert');
+  };
+  ACT.lOrder = async () => {
+    if (!online()) return;
+    const v = await choiceDialog('Nachkauf', `${it.name}\nVerfügbar ${fmt(s.av, 2)} ${it.unit}${it.min > 0 ? ', Mindestbestand ' + fmt(it.min, 2) : ''}. Vorschlag: ${fmt(lagerSugg(it), 2)} ${it.unit} bestellen.`,
+      [...(it.order_state !== 'nachkaufen' ? [['nachkaufen', '🛒 Zum Nachkaufen markieren', 'primary']] : []), ...(it.order_state !== 'bestellt' ? [['bestellt', '📦 Ist bestellt', '']] : []),
+        ...(it.order_state ? [['clear', 'Markierung entfernen', '']] : []), ['cancel', 'Abbrechen', '']]);
+    if (v === 'cancel') return;
+    lagerDo(() => Lager.api('POST', `/api/items/${it.id}/order`, { state: v === 'clear' ? '' : v }), v === 'clear' ? 'Markierung entfernt' : v === 'bestellt' ? 'Als bestellt markiert' : 'Auf die Einkaufsliste gesetzt');
+  };
+  ACT.lResTake = async d => {
+    if (!online()) return;
+    const res = it.reservations.find(x => x.id === d.r); if (!res) return;
+    const r = await formDialog({ title: 'Reserviertes Material entnehmen', ok: 'Entnehmen', html: `<p class="muted small" style="margin-top:0">${esc(res.site || '')} · reserviert ${fmt(res.qty, 2)} ${u}. Weniger eintragen, wenn nur ein Teil mitgenommen wird.</p>`,
+      fields: [{ name: 'qty', label: 'Menge', value: fmtIn(res.qty), im: 'decimal', req: true, unit: it.unit }] });
+    if (!r) return; const q = getQ(r.qty); if (q == null) return;
+    lagerDo(() => Lager.api('POST', `/api/reservations/${res.id}/take`, { qty: q }), 'Entnahme gebucht');
+  };
+  ACT.lResDel = async d => {
+    if (!online()) return;
+    const res = it.reservations.find(x => x.id === d.r); if (!res) return;
+    if (!await confirmDlg('Reservierung freigeben?', `${fmt(res.qty, 2)} ${it.unit} für „${res.site || 'ohne Baustelle'}“ wieder freigeben?`, 'Freigeben', 'primary')) return;
+    lagerDo(() => Lager.api('DELETE', '/api/reservations/' + res.id), 'Freigegeben');
+  };
+}
+
+async function viewShopping() {
+  const myHash = location.hash;
+  setHeader('Einkaufsliste', '#/lager', `<button class="ib" data-act="shShare" aria-label="Liste teilen">${I.share}</button>`);
+  if (!Lager.cfg()) { location.hash = '#/lager'; return; }
+  main().innerHTML = '<div class="empty"><p>Lade …</p></div>';
+  const st = await Lager.load();
+  if (location.hash !== myHash) return;
+  const need = st.items.filter(i => { const s = stockState(i); return s.need && !s.ordered; });
+  const ord = st.items.filter(i => i.order_state === 'bestellt');
+  const bySup = list => { const g = {}; list.forEach(i => (g[i.supplier || 'Ohne Lieferant'] ||= []).push(i)); return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0], 'de')); };
+  const row = (it, mode) => { const s = stockState(it); return `<div class="list-item">
+      <div class="grow"><a href="#/lager/${it.id}" style="color:inherit"><b>${esc(it.name)}</b></a>
+        <div class="muted small">verfügbar <span class="${s.empty ? 'bad' : 'warn'}">${fmt(s.av, 2)}</span>${it.min > 0 ? ` / min. ${fmt(it.min, 2)}` : ''} ${esc(it.unit)}${it.artno ? ' · Art.-Nr. ' + esc(it.artno) : ''}</div>
+        ${mode === 'need' ? `<div class="small">Vorschlag: <b>${fmt(lagerSugg(it), 2)} ${esc(it.unit)}</b>${it.order_state === 'nachkaufen' ? ` · markiert von ${esc(it.order_by)}` : ''}</div>` : `<div class="muted small">bestellt von ${esc(it.order_by)} · ${fmtStamp(it.order_at)}</div>`}</div>
+      ${mode === 'need' ? `<button class="btn sm" data-act="shOrd" data-id="${it.id}">📦 bestellt</button>` : `<button class="btn sm" data-act="shGot" data-id="${it.id}">Geliefert</button>`}</div>`; };
+  main().innerHTML = `${st.online ? '' : lagerStatus(st)}
+    <div class="card"><h2>Zu bestellen <span class="badge ${need.length ? 'warn' : ''}">${need.length}</span></h2>
+      ${need.length ? bySup(need).map(([sup, l]) => `<div class="fsec" style="margin-top:8px">${esc(sup)}</div>${l.map(i => row(i, 'need')).join('')}`).join('') : '<p class="muted small" style="margin:0">Alles ausreichend da 👍</p>'}
+      <p class="muted small" style="margin:10px 0 0">Hier landet alles, was leer, knapp (verfügbar ≤ Mindestbestand) oder von Hand markiert ist. Vorschlag = übliche Bestellmenge bzw. Auffüllen auf den doppelten Mindestbestand.</p></div>
+    <div class="card"><h2>Bestellt <span class="badge">${ord.length}</span></h2>
+      ${ord.length ? ord.map(i => row(i, 'ord')).join('') : '<p class="muted small" style="margin:0">Keine offenen Bestellungen.</p>'}</div>`;
+  const find = id => st.items.find(x => x.id === id);
+  ACT.shOrd = d => { if (!st.online) return toast('Offline'); lagerDo(() => Lager.api('POST', `/api/items/${d.id}/order`, { state: 'bestellt' }), 'Als bestellt markiert'); };
+  ACT.shGot = async d => {
+    if (!st.online) return toast('Offline');
+    const it = find(d.id);
+    const r = await formDialog({ title: 'Lieferung einbuchen', ok: 'Einbuchen', html: `<p class="muted small" style="margin-top:0">${esc(it.name)}</p>`,
+      fields: [{ name: 'qty', label: 'Gelieferte Menge', value: fmtIn(lagerSugg(it)), im: 'decimal', req: true, unit: it.unit }] });
+    if (!r) return; const q = num(r.qty); if (!isFinite(q) || q <= 0) return toast('Ungültige Menge');
+    lagerDo(async () => {
+      const after = await Lager.api('POST', `/api/items/${it.id}/adjust`, { delta: q, info: 'Lieferung' });
+      if (after.order_state) await Lager.api('POST', `/api/items/${it.id}/order`, { state: '' });
+    }, `${fmt(q, 2)} ${it.unit} eingebucht`);
+  };
+  ACT.shShare = () => {
+    if (!need.length) return toast('Nichts zu bestellen');
+    shareText(`Einkaufsliste Lager – ${fmtDate(todayISO())}\n` + bySup(need).map(([sup, l]) => `\n${sup}:\n` + l.map(i => `• ${fmt(lagerSugg(i), 2)} ${i.unit} ${i.name}${i.artno ? ' (Art.-Nr. ' + i.artno + ')' : ''}`).join('\n')).join('\n'), 'Einkaufsliste Lager');
+  };
+}
+
+async function viewStockLog() {
+  const myHash = location.hash;
+  setHeader('Lager-Verlauf', '#/lager');
+  if (!Lager.cfg()) { location.hash = '#/lager'; return; }
+  main().innerHTML = '<div class="empty"><p>Lade …</p></div>';
+  let log = null, err = '';
+  try { log = (await Lager.api('GET', '/api/log?limit=300')).log; } catch (e) { err = e.message; }
+  if (location.hash !== myHash) return;
+  if (!log) { main().innerHTML = `<div class="note" style="border-color:var(--bad)">${esc(err)}</div>`; return; }
+  const days = {};
+  log.forEach(l => { const d = new Date(l.ts); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); (days[d.toISOString().slice(0, 10)] ||= []).push(l); });
+  main().innerHTML = log.length ? Object.entries(days).map(([d, l]) => `<div class="card"><h2>${fmtDate(d)}</h2>${l.map(x => lagerLogRow(x, true)).join('')}</div>`).join('') + '<p class="muted small" style="text-align:center">Die letzten 300 Änderungen</p>'
+    : '<div class="empty"><p>Noch keine Änderungen.</p></div>';
+}
+
+function viewStockSetup(first) {
+  setHeader(first ? 'Lager' : 'Lager-Server', first ? null : '#/lager');
+  const c = LS.get('lager', {}) || {};
+  main().innerHTML = `${first ? `<div class="card"><h2>📦 Gemeinsamer Lagerbestand</h2><p class="small" style="margin:0">Hier sehen alle Mitarbeiter, welches Material in der Firma liegt, was für welche Baustelle reserviert ist und was nachgekauft werden muss. Die Daten liegen auf eurem Lager-Server (NAS). Einmal pro Handy verbinden:</p></div>` : ''}
+    <div class="card"><h2>Verbindung</h2>
+      <label class="fld"><span>Server-Adresse</span><input id="lUrl" type="url" inputmode="url" value="${esc(c.url || '')}" placeholder="https://lager.deinefirma.de" autocomplete="off"></label>
+      <label class="fld"><span>Team-Passwort</span><input id="lPw" type="password" value="${esc(c.pw || '')}" autocomplete="current-password"></label>
+      <label class="fld"><span>Dein Name (erscheint im Verlauf)</span><input id="lName" value="${esc(c.name || LS.get('name', ''))}" placeholder="z. B. Sebastian E." autocomplete="off"></label>
+      <div class="btns"><button class="btn primary" data-act="lConnect">Verbinden</button>${c.url ? '<button class="btn danger" data-act="lDisconnect">Trennen</button>' : ''}</div>
+      <p class="small" id="lMsg" style="margin:8px 0 0"></p></div>
+    <div class="note">Der Lager-Server wird einmalig auf der NAS eingerichtet (Docker + Cloudflare Tunnel, siehe Anleitung im Server-Paket). Adresse und Passwort bekommst du vom Chef. Das Passwort bleibt nur auf diesem Gerät gespeichert.</div>`;
+  const msg = (t, cls = 'bad') => { $('#lMsg').innerHTML = `<span class="${cls}">${esc(t)}</span>`; };
+  ACT.lConnect = async () => {
+    let url = $('#lUrl').value.trim().replace(/\/+$/, '');
+    if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+    const pw = $('#lPw').value, name = $('#lName').value.trim();
+    if (!url || !pw) return msg('Bitte Adresse und Passwort eingeben.');
+    if (!name) return msg('Bitte deinen Namen eintragen – er erscheint im Verlauf.');
+    if (location.protocol === 'https:' && /^http:/i.test(url)) return msg('Die Adresse muss mit https:// beginnen.');
+    msg('Verbinde …', 'muted');
+    try {
+      await Lager.api('GET', '/api/items', null, { url, pw, name });
+      LS.set('lager', { url, pw, name });
+      if (!LS.get('name', '')) LS.set('name', name);
+      toast('Mit dem Lager verbunden');
+      if (location.hash === '#/lager') route(); else location.hash = '#/lager';
+    } catch (e) { msg(e.message); }
+  };
+  ACT.lDisconnect = async () => {
+    if (!await confirmDlg('Verbindung trennen?', 'Adresse und Passwort werden von diesem Gerät entfernt. Der Lagerbestand auf dem Server bleibt erhalten.', 'Trennen')) return;
+    try { localStorage.removeItem('etb_lager'); localStorage.removeItem('etb_lagerCache'); } catch {}
+    location.hash = '#/lager';
+  };
 }
 
 /* =========================================================
