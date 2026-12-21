@@ -28,7 +28,7 @@ header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text
 header .ib{color:var(--hdr-fg)}
 main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.tabs a svg{width:23px;height:23px}
 nav.tabs a.on{color:var(--fg)}
 nav.tabs a.on svg{color:var(--acc);filter:drop-shadow(0 0 0 var(--acc))}
@@ -175,6 +175,12 @@ table.k td:first-child{white-space:nowrap}
 .th{width:34px;height:34px;border-radius:6px;object-fit:cover;background:var(--chip);display:block}
 .dotst{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .dotst.bad{background:var(--bad)}.dotst.warn{background:var(--warn)}
+.hseg{display:flex;gap:2px;background:rgba(255,255,255,.09);border-radius:10px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.hseg::-webkit-scrollbar{display:none}
+.hseg a{flex:1;text-align:center;color:#c9d1da;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 8px;border-radius:8px;white-space:nowrap}
+.hseg a.on{background:var(--acc);color:#1b1f24}
+#raumHost{position:fixed;left:0;right:0;top:0;bottom:64px;z-index:5;background:#14171c;padding-top:env(safe-area-inset-top)}
+#raumHost iframe{width:100%;height:100%;border:0;display:block}
 #print{display:none}
 @media print{
   body{background:#fff;color:#000}
@@ -203,13 +209,13 @@ table.k td:first-child{white-space:nowrap}
   <a class="ib" href="#/einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </header>
 <main id="main"></main>
+<div id="raumHost" hidden></div>
 <nav class="tabs">
-  <a href="#/kabel" data-tab="kabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>Kabel</a>
-  <a href="#/formeln" data-tab="formeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>Formeln</a>
-  <a href="#/querschnitt" data-tab="querschnitt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><circle cx="12" cy="15.5" r="2"/></svg>Querschnitt</a>
   <a href="#/baustelle" data-tab="baustelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Baustelle</a>
   <a href="#/lager" data-tab="lager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Lager</a>
-  <a href="#/wissen" data-tab="wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Wissen</a>
+  <a href="#/kabel" data-tab="kabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>Kabelwege</a>
+  <a href="#/raum" data-tab="raum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2a10 10 0 0 0 0 20"/></svg>360°</a>
+  <a href="#/werkzeuge" data-tab="werkzeuge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Wissen</a>
 </nav>
 <div id="toast"></div>
 <div id="print"></div>
@@ -225,7 +231,7 @@ table.k td:first-child{white-space:nowrap}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.1';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -436,10 +442,27 @@ function setHeader(title, back, actions = '') {
   $('#hdrActions').innerHTML = actions;
 }
 function setTab(t) { $$('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === t)); }
+const TOOLS = [['formeln', 'Formeln'], ['querschnitt', 'Querschnitt'], ['wissen', 'Nachschlagen']];
+function setToolHeader(active) {
+  $('#title').innerHTML = `<nav class="hseg" aria-label="Werkzeuge">${TOOLS.map(([k, l]) => `<a href="#/${k}" class="${k === active ? 'on' : ''}">${l}</a>`).join('')}</nav>`;
+}
+function layoutRaum() {
+  const host = $('#raumHost'); if (host.hidden) return;
+  host.style.top = '0px';
+  host.style.bottom = Math.round($('nav.tabs').getBoundingClientRect().height) + 'px';
+}
+window.addEventListener('resize', layoutRaum);
+function viewRaum() {
+  setHeader('', null);
+  const host = $('#raumHost');
+  // Die 360°-App bleibt geladen, auch wenn du den Tab wechselst – offene Projekte gehen so nicht verloren
+  if (!host.querySelector('iframe')) host.innerHTML = '<iframe src="raumnotizen.html" title="360° Raumnotizen" allow="fullscreen"></iframe>';
+  requestAnimationFrame(layoutRaum);
+}
 const main = () => $('#main');
 
 async function route() {
-  const h = location.hash.slice(1) || '/kabel';
+  const h = location.hash.slice(1) || '/baustelle';
   if (h.startsWith('import=')) {
     const code = h.slice(7);
     history.replaceState(null, '', location.pathname + '#/kabel');
@@ -449,9 +472,15 @@ async function route() {
   const p = h.split('/').filter(Boolean);
   ACT = {}; CHG = {}; INP = {};
   if (POLL) { clearInterval(POLL); POLL = null; }
-  setTab(p[0]);
+  const isTool = TOOLS.some(t => t[0] === p[0]);
+  setTab(isTool ? 'werkzeuge' : p[0]);
+  if (isTool) LS.set('toolLast', p[0]);
+  const isRaum = p[0] === 'raum';
+  $('#raumHost').hidden = !isRaum; main().hidden = isRaum; $('header').hidden = isRaum;
   window.scrollTo(0, 0);
   switch (p[0]) {
+    case 'werkzeuge': location.hash = '#/' + LS.get('toolLast', 'formeln'); return;
+    case 'raum': viewRaum(); break;
     case 'kabel': p[1] ? await viewCableProject(p[1]) : await viewCableList(); break;
     case 'formeln': viewFormulas(); break;
     case 'querschnitt': viewXsec(); break;
@@ -470,8 +499,9 @@ async function route() {
       else await viewStockItem(p[1]);
       break;
     case 'einstellungen': await viewSettings(); break;
-    default: location.hash = '#/kabel';
+    default: location.hash = '#/baustelle';
   }
+  if (isTool) setToolHeader(p[0]);
 }
 // Re-Render ohne nach oben zu springen
 async function rerender() { const y = window.scrollY; const h = location.hash; await route(); if (location.hash === h) window.scrollTo(0, y); }
@@ -2734,7 +2764,7 @@ function viewStockSetup(first) {
    ========================================================= */
 async function viewSettings() {
   setTab('');
-  setHeader('Einstellungen', '#/kabel');
+  setHeader('Einstellungen', '#/baustelle');
   const all = await DB.all();
   let est = '';
   try { const e = await navigator.storage.estimate(); est = `${fmt(e.usage / 1048576, 1)} MB belegt`; } catch {}
