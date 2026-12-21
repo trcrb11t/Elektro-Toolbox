@@ -211,8 +211,8 @@ table.k td:first-child{white-space:nowrap}
 <main id="main"></main>
 <div id="raumHost" hidden></div>
 <nav class="tabs">
-  <a href="#/baustelle" data-tab="baustelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Baustelle</a>
   <a href="#/lager" data-tab="lager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Lager</a>
+  <a href="#/baustelle" data-tab="baustelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Baustelle</a>
   <a href="#/kabel" data-tab="kabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>Kabelwege</a>
   <a href="#/raum" data-tab="raum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2a10 10 0 0 0 0 20"/></svg>360°</a>
   <a href="#/werkzeuge" data-tab="werkzeuge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Wissen</a>
@@ -231,7 +231,7 @@ table.k td:first-child{white-space:nowrap}
    Alle Daten liegen lokal auf dem Gerät (IndexedDB).
    Teilen per Datei oder Link (ohne Server).
    ========================================================= */
-const APP_VERSION = '1.6.1';
+const APP_VERSION = '1.7.0';
 
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -462,7 +462,7 @@ function viewRaum() {
 const main = () => $('#main');
 
 async function route() {
-  const h = location.hash.slice(1) || '/baustelle';
+  const h = location.hash.slice(1) || '/lager';
   if (h.startsWith('import=')) {
     const code = h.slice(7);
     history.replaceState(null, '', location.pathname + '#/kabel');
@@ -499,7 +499,7 @@ async function route() {
       else await viewStockItem(p[1]);
       break;
     case 'einstellungen': await viewSettings(); break;
-    default: location.hash = '#/baustelle';
+    default: location.hash = '#/lager';
   }
   if (isTool) setToolHeader(p[0]);
 }

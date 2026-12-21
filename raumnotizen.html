@@ -116,6 +116,23 @@ input[type=checkbox]{width:22px;height:22px}
 #drawBar .sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
 #drawBar select{width:auto;padding:5px 6px}
 #drawBar input[type=color]{width:34px;height:32px;padding:0;border:0;background:none}
+/* Gesichter verpixeln */
+#blurBar{position:absolute;left:8px;right:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(20,23,28,.94);border:1px solid var(--line);border-radius:10px;padding:6px 8px;z-index:3}
+#blurBar[hidden]{display:none}
+#blurBar button{min-height:34px;padding:5px 10px}
+#blurBar select{width:auto;padding:5px 6px}
+#blurBar .t{flex:1 1 100%;font-size:13px;color:var(--muted)}
+#stage.blur{cursor:crosshair}
+#faceWrap{z-index:40}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:10px 0;max-height:50vh;overflow:auto}
+.fgrid .fc{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:3px solid var(--accent);cursor:pointer;background:#000}
+.fgrid .fc canvas{width:100%;height:100%;display:block;object-fit:cover}
+.fgrid .fc.off{border-color:var(--line);opacity:.45}
+.fgrid .fc span{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;line-height:22px;text-align:center;font-weight:700}
+.fgrid .fc.off span{background:#555}
+.fgrid .fc.off span::after{content:''}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
 </style>
 </head>
 <body>
@@ -136,6 +153,12 @@ input[type=checkbox]{width:22px;height:22px}
         <input type="color" id="dColor" value="#ff3b30" title="Eigene Farbe">
         <select id="dWidth" title="Linienstärke"><option value="2">Dünn</option><option value="4" selected>Mittel</option><option value="7">Dick</option></select>
         <button id="dUndo">Rückgängig</button>
+      </div>
+      <div id="blurBar" hidden>
+        <span class="t">Verpixeln: Stelle im Bild antippen. Zum Zielen vorher heranzoomen.</span>
+        <select id="bSize" title="Größe"><option value="18">Klein</option><option value="32" selected>Mittel</option><option value="60">Groß</option></select>
+        <button id="bUndo" disabled>Rückgängig</button>
+        <button id="bDone" class="primary">Fertig</button>
       </div>
       <div id="card" hidden></div>
     <div id="empty">
@@ -207,12 +230,28 @@ input[type=checkbox]{width:22px;height:22px}
     <button id="btnPng">Aktuelle Ansicht als Bild (PNG)</button>
     <button id="btnCsv">Markerliste als Tabelle (CSV)</button>
   </section>
+  <section class="stack">
+    <div class="lbl">Datenschutz</div>
+    <label class="chk"><input type="checkbox" id="faceAuto"> <span>Gesichter beim Hinzufügen von Fotos automatisch erkennen und verpixeln<br><span class="small muted">gilt für 360°-Fotos und Detailfotos an Markern</span></span></label>
+    <button id="btnFaces">Gesichter in diesem Raum suchen …</button>
+    <button id="btnBlurHand">Bereich von Hand verpixeln</button>
+  </section>
   <section class="small muted">
     <b>Bedienung:</b> Wischen = umsehen · zwei Finger = zoomen · „Bearbeiten“ = Marker setzen, verschieben und ändern · Wegpunkte antippen = Raum wechseln · „Zeichnen“ = Linien und Freihand, eine Linie antippen = beschriften, Farbe ändern oder löschen.<br><br>
     <b>Speichern:</b> Das Projekt wird als .json-Datei gespeichert, mit allen 360°-Fotos, Markern und Detailfotos. Du kannst es auch am PC in der Desktop-Version öffnen und umgekehrt.<br><br>
     Alles wird lokal auf deinem Gerät verarbeitet.
   </section>
 </aside>
+
+<div id="faceWrap" class="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="faceTitle">
+    <h2 id="faceTitle">Gesichter verpixeln</h2>
+    <p class="small muted" id="faceInfo" style="margin:0"></p>
+    <div id="faceGrid" class="fgrid"></div>
+    <p class="small muted" style="margin:0">Etwas übersehen? Danach im Menü „Bereich von Hand verpixeln“. Das Verpixeln ist endgültig – das Original wird nicht gespeichert.</p>
+    <div class="btns"><button id="faceSkip">Nicht verpixeln</button><span class="spacer"></span><button id="faceOk" class="primary">Verpixeln</button></div>
+  </div>
+</div>
 
 <div id="dlgWrap" class="modal" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -452,7 +491,7 @@ function layoutOverlay(W,H){
 /* ---------- Bedienung: Umsehen / Zoomen ---------- */
 const ptrs=new Map(); let gesture=null, pinch=null;
 stage.addEventListener('pointerdown',e=>{
-  if(!cur()||e.target.closest('#card')||e.target.closest('#empty')||e.target.closest('#drawBar')) return;
+  if(!cur()||e.target.closest('#card')||e.target.closest('#empty')||e.target.closest('#drawBar')||e.target.closest('#blurBar')) return;
   const mkEl=e.target.closest('.mk');
   if(st.mode==='edit'&&mkEl) return;
   stage.setPointerCapture(e.pointerId);
@@ -488,6 +527,7 @@ function endPtr(e){
     const g=gesture; gesture=null;
     if(g.draw){ if(g.moved&&!g.cancel&&e.type==='pointerup') drawFinish(); else { stroke=null; requestRender(); if(!g.moved&&g.dr&&e.type==='pointerup') openDrawDialog(g.dr); } return; }
     if(!g.moved&&e.type==='pointerup'){
+      if(st.blurMode){ manualBlurAt(e.clientX,e.clientY); return; }
       if(st.mode==='edit') newMarkerAt(e.clientX,e.clientY);
       else if(g.mk){ const m=findMarker(g.mk); if(m&&m.type==='wegpunkt') goToLink(m); else showCard(g.mk); }
       else hideCard();
@@ -648,7 +688,7 @@ async function prepPhoto(file){
 }
 async function addPhotos(files){
   if(!files.length) return; busy(true,'Foto wird eingefügt …');
-  try{ for(const f of files){ try{ dlgPhotos.push(await prepPhoto(f)); }catch(err){ console.error(err); toast('„'+f.name+'“ konnte nicht gelesen werden.'); } } renderPhotoGrid(); }
+  try{ for(const f of files){ try{ const ph=await prepPhoto(f); ph.blob=await faceReview(ph.blob,false); dlgPhotos.push(ph); }catch(err){ console.error(err); toast('„'+f.name+'“ konnte nicht gelesen werden.'); } } renderPhotoGrid(); }
   finally{ busy(false); }
 }
 $('#addPhoto').onclick=()=>{ $('#photoIn').value=''; $('#photoIn').click(); };
@@ -796,7 +836,7 @@ $('#fishApply').onclick=async()=>{
   const s=cur(); if(!s||!s.src) return;
   s.src.fov=+$('#fishFov').value; s.src.swap=$('#fishSwap').checked; s.src.rot=+$('#fishRot').value;
   busy(true,'Rohbild wird umgerechnet …');
-  try{ s.blob=await convertFisheye(s.src); markDirty(); await switchScene(st.cur); }
+  try{ s.blob=await convertFisheye(s.src); s.blob=await faceReview(s.blob,true); markDirty(); await switchScene(st.cur); }
   catch(err){ console.error(err); toast('Umrechnung fehlgeschlagen.'); }
   finally{ busy(false); }
 };
@@ -873,6 +913,7 @@ async function addImageFile(file){
     const sc={id:uid(),name:file.name.replace(/\.[^.]+$/,''),markers:[],drawings:[],kind:'pano',view:{yaw:0,pitch:0,fov:stage.clientWidth<stage.clientHeight?95:80,fx:.5,fy:.5,z:1}};
     if(isInsp){ sc.src={blob:new Blob([file],{type:'image/jpeg'}),fov:200,swap:false,rot:0}; sc.blob=await convertFisheye(sc.src); }
     else { const r=await prepImage(file); sc.blob=r.blob; sc.kind=r.kind; }
+    sc.blob=await faceReview(sc.blob,sc.kind==='pano');
     st.scenes.push(sc); markDirty(); await switchScene(st.scenes.length-1);
     if(isInsp) toast('Rohbild umgerechnet. Falls es verdreht oder doppelt wirkt: Einstellungen unter „Rohbild-Umrechnung“ anpassen.',7000);
   }catch(err){
@@ -1057,6 +1098,159 @@ $('#btnCsv').onclick=()=>{
 /* ---------- Hilfen ---------- */
 let toastT=0;
 function toast(msg,ms){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,ms||3500); }
+/* ---------- Gesichter verpixeln ---------- */
+const FACE_AUTO_KEY='rn_faceAuto';
+const faceAuto=()=>{ try{ return localStorage.getItem(FACE_AUTO_KEY)!=='0'; }catch(_){ return true; } };
+const Faces={
+  ready:null,
+  load(){
+    if(!this.ready){
+      this.ready=(async()=>{
+        if(!window.faceapi) await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='face/face-api.js'; s.onload=res; s.onerror=()=>rej(new Error('Gesichtserkennung konnte nicht geladen werden (offline?)')); document.head.appendChild(s); });
+        try{ await faceapi.tf.setBackend('webgl'); }catch(_){ try{ await faceapi.tf.setBackend('cpu'); }catch(__){} }
+        await faceapi.tf.ready();
+        await faceapi.nets.ssdMobilenetv1.loadFromUri('face');
+      })();
+      this.ready.catch(()=>{ this.ready=null; });
+    }
+    return this.ready;
+  },
+  async detect(src,pano,prog){
+    await this.load();
+    const W=src.width,H=src.height, found=[];
+    const opts=new faceapi.SsdMobilenetv1Options({minConfidence:0.3,maxResults:200});
+    const mk=(w,h)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; };
+    const run=async(c,ox,oy,s)=>{ const r=await faceapi.detectAllFaces(c,opts); for(const d of r){ const b=d.box; found.push({x:ox+b.x/s,y:oy+b.y/s,w:b.width/s,h:b.height/s,score:d.score}); } };
+    // 1) ganzes Bild verkleinert – große, nahe Gesichter
+    const s1=Math.min(1,1024/Math.max(W,H)); const c1=mk(Math.round(W*s1),Math.round(H*s1)); c1.getContext('2d').drawImage(src,0,0,c1.width,c1.height);
+    await run(c1,0,0,s1);
+    // 2) Kacheln in voller Auflösung – kleine, entfernte Gesichter; bei 360° auch über die Bildnaht
+    if(Math.max(W,H)>1024){
+      const T=640, step=480, totW=pano?W+(T-step):W, xs=[], ys=[];
+      for(let x=0;;x+=step){ xs.push(Math.max(0,Math.min(x,totW-T))); if(x+T>=totW) break; }
+      for(let y=0;;y+=step){ ys.push(Math.max(0,Math.min(y,H-T))); if(y+T>=H) break; }
+      const tc=mk(Math.min(T,totW),Math.min(T,H)), tx=tc.getContext('2d'); let n=0; const tot=xs.length*ys.length;
+      for(const y of ys) for(const x of xs){
+        tx.clearRect(0,0,tc.width,tc.height);
+        const w1=Math.min(tc.width,W-x); if(w1>0) tx.drawImage(src,x,y,w1,tc.height,0,0,w1,tc.height);
+        if(pano&&x+tc.width>W){ const w2=x+tc.width-Math.max(W,x); tx.drawImage(src,Math.max(0,x-W),y,w2,tc.height,tc.width-w2,0,w2,tc.height); }
+        await run(tc,x,y,1); n++; if(prog) prog(n/tot); await new Promise(r=>setTimeout(r,0));
+      }
+    }
+    // doppelte Treffer zusammenfassen
+    found.sort((a,b)=>b.score-a.score);
+    const keep=[];
+    const ov=(a,b,shift)=>{ const ax=a.x+shift; const ix=Math.max(0,Math.min(ax+a.w,b.x+b.w)-Math.max(ax,b.x)), iy=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)); const i=ix*iy; return Math.max(i/(a.w*a.h+b.w*b.h-i), i/Math.min(a.w*a.h,b.w*b.h)); };
+    for(const f of found){
+      if(pano){ f.x=((f.x%W)+W)%W; }
+      if(f.w<6||f.h<6) continue;
+      // überlappende Treffer zu einem gemeinsamen Rahmen vereinigen (z. B. ganzes Gesicht + Teilausschnitt)
+      let best=null, bs=0, bShift=0;
+      for(const k of keep) for(const sh of pano?[0,W,-W]:[0]){ const o=ov(f,k,sh); if(o>bs){ bs=o; best=k; bShift=sh; } }
+      if(best&&bs>0.3){
+        const fx=f.x+bShift, x0=Math.min(best.x,fx), y0=Math.min(best.y,f.y);
+        best.w=Math.max(best.x+best.w,fx+f.w)-x0; best.h=Math.max(best.y+best.h,f.y+f.h)-y0; best.x=x0; best.y=y0;
+        if(pano) best.x=((best.x%W)+W)%W;
+      } else keep.push(f);
+    }
+    return keep;
+  }
+};
+// Rechteck im Bild verpixeln (bei 360° auch über die Naht hinweg)
+function pixelateRegions(c,boxes,pano,pad){
+  const x=c.getContext('2d'), W=c.width, H=c.height; pad=pad==null?0.3:pad;
+  const mosaic=(rx,ry,rw,rh,cell)=>{
+    rx=Math.max(0,Math.floor(rx)); ry=Math.max(0,Math.floor(ry)); rw=Math.min(W-rx,Math.ceil(rw)); rh=Math.min(H-ry,Math.ceil(rh)); if(rw<1||rh<1) return;
+    const sw=Math.max(1,Math.round(rw/cell)), sh=Math.max(1,Math.round(rh/cell));
+    const t=document.createElement('canvas'); t.width=sw; t.height=sh; const tx=t.getContext('2d'); tx.imageSmoothingQuality='low'; tx.drawImage(c,rx,ry,rw,rh,0,0,sw,sh);
+    x.save(); x.imageSmoothingEnabled=false; x.drawImage(t,0,0,sw,sh,rx,ry,rw,rh); x.restore();
+  };
+  for(const b of boxes){
+    const w=b.w*(1+pad), h=b.h*(1+pad*1.2), bx=b.x-(w-b.w)/2, by=b.y-(h-b.h)*0.6;
+    const cell=Math.max(5,Math.round(Math.max(w,h)/7));
+    if(pano){ let sx=((bx%W)+W)%W; if(sx+w>W){ mosaic(sx,by,W-sx,h,cell); mosaic(0,by,sx+w-W,h,cell); } else mosaic(sx,by,w,h,cell); }
+    else mosaic(bx,by,w,h,cell);
+  }
+}
+// Kontrollansicht: erkannte Gesichter als Ausschnitte, antippen = ab-/anwählen
+function faceDialog(src,boxes,pano){
+  return new Promise(res=>{
+    const wrap=$('#faceWrap'), grid=$('#faceGrid'); grid.innerHTML='';
+    const on=boxes.map(()=>true);
+    boxes.forEach((b,i)=>{
+      const d=document.createElement('div'); d.className='fc'; const cv=document.createElement('canvas'); cv.width=cv.height=96;
+      const m=Math.max(b.w,b.h)*1.6, cx=b.x+b.w/2, cy=b.y+b.h/2, g=cv.getContext('2d');
+      let sx=cx-m/2; const sy=Math.max(0,Math.min(src.height-m,cy-m/2));
+      if(pano){ sx=((sx%src.width)+src.width)%src.width; const w1=Math.min(m,src.width-sx); g.drawImage(src,sx,sy,w1,m,0,0,96*w1/m,96); if(w1<m) g.drawImage(src,0,sy,m-w1,m,96*w1/m,0,96*(m-w1)/m,96); }
+      else g.drawImage(src,Math.max(0,Math.min(src.width-m,sx)),sy,m,m,0,0,96,96);
+      const t=document.createElement('span'); t.textContent='✓'; d.append(cv,t);
+      d.onclick=()=>{ on[i]=!on[i]; d.classList.toggle('off',!on[i]); t.textContent=on[i]?'✓':''; upd(); };
+      grid.appendChild(d);
+    });
+    const upd=()=>{ const n=on.filter(Boolean).length; $('#faceOk').textContent=n?n+' verpixeln':'Fertig'; };
+    $('#faceInfo').textContent=boxes.length+(boxes.length===1?' Gesicht':' Gesichter')+' erkannt. Antippen, um einzelne auszunehmen (z. B. Fehlerkennungen wie Steckdosen oder Muster).';
+    upd(); wrap.hidden=false;
+    const done=v=>{ wrap.hidden=true; $('#faceOk').onclick=$('#faceSkip').onclick=null; res(v); };
+    $('#faceOk').onclick=()=>done(boxes.filter((b,i)=>on[i]));
+    $('#faceSkip').onclick=()=>done(null);
+  });
+}
+// Bild prüfen, Gesichter auswählen lassen, verpixeltes Bild zurückgeben (oder das Original)
+async function faceReview(blob,pano,force){
+  if(!force&&!faceAuto()) return blob;
+  let src;
+  try{
+    busy(true,'Gesichtserkennung wird geladen …');
+    await Faces.load();
+    src=await createImageBitmap(blob);
+    busy(true,'Suche Gesichter …');
+    const boxes=await Faces.detect(src,pano,p=>busy(true,'Suche Gesichter … '+Math.round(p*100)+' %'));
+    busy(false);
+    if(!boxes.length){ toast('Keine Gesichter erkannt. Übersehenes kannst du im Menü mit „Bereich von Hand verpixeln“ unkenntlich machen.',6000); return blob; }
+    const sel=await faceDialog(src,boxes,pano);
+    if(!sel||!sel.length) return blob;
+    busy(true,'Gesichter werden verpixelt …');
+    const c=document.createElement('canvas'); c.width=src.width; c.height=src.height; c.getContext('2d').drawImage(src,0,0);
+    pixelateRegions(c,sel,pano);
+    const out=await canvasToBlob(c,'image/jpeg',0.92);
+    toast(sel.length+(sel.length===1?' Gesicht':' Gesichter')+' verpixelt.');
+    return out;
+  }catch(err){ console.error(err); toast('Gesichtserkennung nicht möglich: '+(err.message||err),6000); return blob; }
+  finally{ busy(false); if(src&&src.close) src.close(); }
+}
+// Verpixeln von Hand: Stelle im Bild antippen
+const blurUndo=[];
+function setBlurMode(on){
+  st.blurMode=!!on; $('#blurBar').hidden=!st.blurMode; stage.classList.toggle('blur',st.blurMode);
+  if(on){ setMode('view'); blurUndo.length=0; $('#bUndo').disabled=true; }
+}
+async function manualBlurAt(cx,cy){
+  const s=cur(); if(!s||!s.w) return;
+  const ll=screenToLL(cx,cy), r=stage.getBoundingClientRect(), R=+$('#bSize').value;
+  let px,py,rad;
+  if(isFlat(s)){ px=ll.lon*s.w; py=ll.lat*s.h; rad=R/flatScale(r.width,r.height); }
+  else { px=(ll.lon/360+0.5)*s.w; py=(0.5-ll.lat/180)*s.h; rad=R*(s.view.fov/r.height)*(s.w/360); }
+  busy(true,'Wird verpixelt …');
+  try{
+    const bmp=await createImageBitmap(s.blob); const c=document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height; c.getContext('2d').drawImage(bmp,0,0); if(bmp.close) bmp.close();
+    pixelateRegions(c,[{x:px-rad,y:py-rad,w:2*rad,h:2*rad}],!isFlat(s),0);
+    blurUndo.push({scene:s,blob:s.blob}); if(blurUndo.length>8) blurUndo.shift(); $('#bUndo').disabled=false;
+    s.blob=await canvasToBlob(c,'image/jpeg',0.92); markDirty(); await switchScene(st.cur);
+  }catch(err){ console.error(err); toast('Verpixeln fehlgeschlagen.'); }
+  finally{ busy(false); }
+}
+$('#bUndo').onclick=async()=>{ const u=blurUndo.pop(); if(!u) return; u.scene.blob=u.blob; markDirty(); const i=st.scenes.indexOf(u.scene); if(i>=0) await switchScene(i); $('#bUndo').disabled=!blurUndo.length; };
+$('#bDone').onclick=()=>setBlurMode(false);
+$('#faceAuto').checked=faceAuto();
+$('#faceAuto').onchange=e=>{ try{ localStorage.setItem(FACE_AUTO_KEY,e.target.checked?'1':'0'); }catch(_){} };
+$('#btnFaces').onclick=async()=>{
+  const s=cur(); if(!s){ toast('Zuerst ein Foto hinzufügen.'); return; }
+  closeSheets();
+  const nb=await faceReview(s.blob,!isFlat(s),true);
+  if(nb!==s.blob){ s.blob=nb; markDirty(); await switchScene(st.cur); }
+};
+$('#btnBlurHand').onclick=()=>{ if(!cur()){ toast('Zuerst ein Foto hinzufügen.'); return; } closeSheets(); setBlurMode(true); };
+
 function busy(on,txt){ $('#busy').hidden=!on; if(txt) $('#busyTxt').textContent=txt; }
 function updateTitle(){ document.title=(st.dirty?'• ':'')+st.name+' – 360° Raumnotizen'; }
 function markDirty(){ st.dirty=true; updateTitle(); renderPanel(); }

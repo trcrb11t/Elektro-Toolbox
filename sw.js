@@ -1,6 +1,6 @@
 // Elektro Toolbox – Service Worker (offline-fähig)
 // Bei jeder neuen Version die Nummer erhöhen, damit Geräte das Update laden.
-const CACHE = 'etoolbox-v8';
+const CACHE = 'etoolbox-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,10 @@ const ASSETS = [
   './apple-touch-icon.png',
   './jszip.min.js',
   './Kabelzugliste_Vorlage.xlsx',
-  './raumnotizen.html'
+  './raumnotizen.html',
+  './face/face-api.js',
+  './face/ssd_mobilenetv1_model-weights_manifest.json',
+  './face/ssd_mobilenetv1_model.bin'
 ];
 
 self.addEventListener('install', e => {
