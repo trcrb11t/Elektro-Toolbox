@@ -1,6 +1,6 @@
 // Elektro Toolbox – Service Worker (offline-fähig)
 // Bei jeder neuen Version die Nummer erhöhen, damit Geräte das Update laden.
-const CACHE = 'etoolbox-v9';
+const CACHE = 'etoolbox-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -11,14 +11,19 @@ const ASSETS = [
   './apple-touch-icon.png',
   './jszip.min.js',
   './Kabelzugliste_Vorlage.xlsx',
-  './raumnotizen.html',
-  './face/face-api.js',
-  './face/ssd_mobilenetv1_model-weights_manifest.json',
-  './face/ssd_mobilenetv1_model.bin'
+  './raumnotizen.html'
+];
+// Gesichtserkennung: im Ordner „face“ oder direkt im Hauptordner – was fehlt, wird übersprungen
+const OPTIONAL = [
+  './face/face-api.js', './face/ssd_mobilenetv1_model-weights_manifest.json', './face/ssd_mobilenetv1_model.bin',
+  './face-api.js', './ssd_mobilenetv1_model-weights_manifest.json', './ssd_mobilenetv1_model.bin'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(ASSETS);
+    await Promise.allSettled(OPTIONAL.map(u => c.add(u)));
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -39,7 +44,7 @@ self.addEventListener('fetch', e => {
       const network = fetch(req).then(res => {
         if (res && res.ok) cache.put(req, res.clone());
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached || Response.error());
       return cached || network;
     })
   );

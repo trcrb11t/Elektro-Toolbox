@@ -1106,10 +1106,17 @@ const Faces={
   load(){
     if(!this.ready){
       this.ready=(async()=>{
-        if(!window.faceapi) await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='face/face-api.js'; s.onload=res; s.onerror=()=>rej(new Error('Gesichtserkennung konnte nicht geladen werden (offline?)')); document.head.appendChild(s); });
+        // Dateien liegen im Ordner „face“ – oder direkt neben dieser Seite (z. B. nach Upload über die GitHub-Webseite)
+        const loadJs=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>{ s.remove(); rej(); }; document.head.appendChild(s); });
+        let base='face';
+        if(!window.faceapi){
+          try{ await loadJs('face/face-api.js'); }
+          catch(_){ try{ await loadJs('face-api.js'); base='.'; }catch(__){ throw new Error('Datei face-api.js nicht gefunden (Upload prüfen oder offline?)'); } }
+        }
         try{ await faceapi.tf.setBackend('webgl'); }catch(_){ try{ await faceapi.tf.setBackend('cpu'); }catch(__){} }
         await faceapi.tf.ready();
-        await faceapi.nets.ssdMobilenetv1.loadFromUri('face');
+        try{ await faceapi.nets.ssdMobilenetv1.loadFromUri(base); }
+        catch(_){ await faceapi.nets.ssdMobilenetv1.loadFromUri(base==='face'?'.':'face'); }
       })();
       this.ready.catch(()=>{ this.ready=null; });
     }
